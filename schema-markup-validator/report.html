@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Schema Markup Validation Report</title>
+  <style>
+    :root {
+      --blue: #0047ff;
+      --ink: #12161d;
+      --body: #414b5a;
+      --muted: #5d6777;
+      --line: #e2e6ed;
+      --soft: #f6f8fa;
+      --inset: 64px;
+      --mono: ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    body { margin: 0; background: #f2f4f7; color: var(--body); font: 16px/26px system-ui, sans-serif; }
+    :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    a { color: var(--blue); text-underline-offset: 4px; overflow-wrap: anywhere; }
+    h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+    h1 { margin: 0; font-size: 44px; line-height: 54px; }
+    h2 { margin: 0 0 20px; font-size: 26px; line-height: 36px; }
+    h3 { margin: 24px 0 8px; font-size: 18px; line-height: 28px; }
+    h4, h5, h6 { margin: 20px 0 8px; font-size: 16px; line-height: 24px; }
+    p, ol, ul { margin: 0 0 16px; }
+    ol, ul { padding-inline-start: 24px; }
+    li + li { margin-top: 4px; }
+    :is(.report-header, main, .report-footer) {
+      width: min(100%, 1040px);
+      margin-inline: auto;
+      background: white;
+      border-inline: 1px solid var(--line);
+    }
+    :is(.report-header, .cover, .executive-summary, .report-layout, .closing-page, .report-footer) {
+      padding-inline: var(--inset);
+    }
+    .report-header, .report-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 64px;
+      padding-block: 12px;
+    }
+    .report-header { border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+    .brand-link { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
+    .brand-link img { display: block; flex-shrink: 0; }
+    .brand-accent { color: var(--blue); }
+    .page-descriptor { margin-inline-start: auto; color: var(--muted); font: 12px/20px var(--mono); }
+    .print-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: white;
+      color: var(--body);
+      font: 500 14px/20px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .print-button:hover { background: var(--soft); }
+    .cover, .closing-page { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .cover { min-height: min(680px, calc(100svh - 64px)); padding-block: 64px 24px; }
+    .cover-content { margin-block: auto; }
+    .cover-meta { margin: 28px 0 0; color: var(--muted); font-size: 14px; line-height: 22px; }
+    .cover-meta time { display: block; color: var(--ink); font-family: var(--mono); }
+    .cover-bottom {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      width: 100%; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+      font-size: 14px; line-height: 22px;
+    }
+    .executive-summary { padding-block: 32px; background: var(--soft); border-block: 1px solid var(--line); }
+    .executive-summary > :last-child { margin-bottom: 0; }
+    .seo-scorecard { margin-bottom: 20px; }
+    .seo-score + .seo-score { margin-top: 16px; }
+    .seo-score h3 { margin: 0 0 4px; }
+    .seo-score h3 strong { color: var(--blue); white-space: nowrap; }
+    .seo-score p { margin-bottom: 4px; overflow-wrap: anywhere; }
+    .seo-score details { margin-top: 4px; }
+    .seo-scorecard > p { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+    .report-layout { position: relative; padding-top: 32px; }
+    .report-sidebar { margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .print-contents { display: none; }
+    .contents summary { padding: 12px 8px; color: var(--body); font: 500 12px/20px system-ui, sans-serif; cursor: pointer; }
+    :is(.contents, .print-contents) ol { list-style: none; margin: 0 0 8px; padding: 0; }
+    :is(.contents, .print-contents) li + li { margin-top: 0; }
+    .contents nav a, .print-contents a {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: 10px;
+      padding: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 18px;
+      text-decoration: none;
+    }
+    .contents nav a:is(:hover, :focus-visible, [aria-current="location"]) { background: #edf2ff; color: var(--blue); }
+    .nav-number { font: 10px/18px var(--mono); }
+    .back-cover { display: inline-block; margin: 16px 8px 8px; color: var(--muted); font-size: 12px; line-height: 18px; text-decoration: none; }
+    .back-cover:hover { text-decoration: underline; }
+    .chapter { padding-bottom: 32px; }
+    .chapter + .chapter { padding-top: 24px; border-top: 1px solid var(--line); }
+    .page-masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 44px;
+      margin-bottom: 24px;
+      padding-block: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-masthead .brand-link { color: var(--muted); font-size: 14px; line-height: 20px; }
+    .page-masthead .page-descriptor { font-size: 10px; }
+    .chapter-kicker { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; color: var(--muted); font-size: 12px; line-height: 20px; }
+    .chapter-number { flex-shrink: 0; color: var(--blue); font: 10px/20px var(--mono); }
+    .report-body, .source-register { min-width: 0; overflow-wrap: anywhere; }
+    .source-register { padding-block: 28px 40px; border-top: 1px solid var(--line); }
+    .source-register li { padding-block: 8px; border-bottom: 1px solid var(--line); }
+    blockquote { margin: 24px 0; padding-inline-start: 16px; border-inline-start: 2px solid #c5cfdf; color: var(--muted); }
+    pre, code { font: 14px/22px var(--mono); background: var(--soft); }
+    code { padding: 2px 4px; }
+    pre { padding: 16px; overflow: auto; }
+    pre code { padding: 0; }
+    .table-frame { margin: 24px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; }
+    th, td { min-width: 88px; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { text-align: start; color: var(--ink); background: var(--soft); }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .closing-page { min-height: min(520px, 80svh); padding-block: 40px; border-top: 1px solid var(--line); }
+    .closing-content { width: 100%; }
+    .closing-content h2 { margin-bottom: 16px; }
+    .closing-value { margin-bottom: 8px; color: var(--ink); font-weight: 600; }
+    .closing-capabilities, .closing-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+    .closing-capabilities { margin: 24px 0 28px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+    .closing-capabilities li { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+    .closing-capabilities svg { width: 16px; height: 16px; }
+    .closing-links { padding-top: 16px; margin-bottom: 12px; border-top: 1px solid var(--line); font-size: 12px; }
+    .closing-links a:first-child { font-size: 14px; }
+    .closing-handoff {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+      padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft);
+    }
+    .closing-handoff > div { min-width: 0; overflow-wrap: anywhere; }
+    .closing-handoff-label { display: block; color: var(--muted); font: 12px/20px var(--mono); text-transform: uppercase; }
+    .closing-handoff code { padding: 0; background: none; font-size: 12px; }
+    .closing-copy { color: var(--blue); }
+    .closing-contact { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .report-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 22px; }
+    @media screen and (min-width: 900px) {
+      :is(.report-header, main, .report-footer) {
+        width: min(1040px, calc(100% - 212px));
+        margin-left: max(196px, calc((100% - 1040px) / 2));
+      }
+      .report-sidebar { position: absolute; inset: 32px auto 0 -180px; width: 160px; margin: 0; border: 0; }
+      .contents { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: thin; }
+      .contents summary { list-style: none; }
+      .contents summary::-webkit-details-marker { display: none; }
+    }
+    @media screen and (max-width: 1100px) { :root { --inset: 40px; } }
+    @media screen and (max-width: 760px) {
+      :root { --inset: 24px; }
+      h1 { font-size: 34px; line-height: 44px; }
+      h2 { font-size: 24px; line-height: 32px; }
+      .cover { min-height: min(560px, calc(100svh - 64px)); padding-top: 40px; }
+      .report-layout { padding-top: 12px; }
+    }
+    @media screen and (max-width: 360px) { .report-header .page-descriptor { display: none; } }
+    @page {
+      size: A4;
+      margin: 16mm;
+      @top-left { content: "OpenAny"; font: 500 8pt/12pt system-ui, sans-serif; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+      @top-center { content: ""; border-bottom: 1px solid #e2e6ed; }
+      @top-right { content: "B2A Gateway"; font: 8pt/12pt ui-monospace, monospace; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+    }
+    @media print {
+      :root { --inset: 0; }
+      body { background: white; font-size: 12pt; line-height: 18pt; }
+      main { width: 100%; border: 0; }
+      .report-header, .report-footer, .report-sidebar, .cover-bottom, .closing-copy, .closing-copy-status, .page-masthead { display: none; }
+      .cover { min-height: 244mm; padding: 0; break-after: page; }
+      .executive-summary { background: white; padding-block: 0; border: 0; break-after: page; }
+      .report-layout { padding-top: 0; }
+      .print-contents { display: block; break-after: page; }
+      .chapter, .source-register { padding-block: 16px; }
+      .chapter-kicker, h2, h3, h4 { break-after: avoid; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+      .table-frame { overflow: visible; }
+      th, td { min-width: 0; }
+      pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+      .closing-page { min-height: 240mm; border: 0; break-before: page; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="report-header">
+    <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">
+      <img src="data:image/png;base64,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" width="20" height="20" alt="">
+      <span>Open<span class="brand-accent">Any</span></span>
+    </a>
+    <span class="page-descriptor">B2A Gateway</span>
+    <button class="print-button" id="print-report" type="button" title="Print / PDF" aria-label="Print report or save as PDF">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path>
+        <rect x="6" y="14" width="12" height="8" rx="1"></rect>
+      </svg>
+      <span>Print / PDF</span>
+    </button>
+  </header>
+  <main id="report-cover">
+    <section class="cover" aria-labelledby="report-title">
+      <div class="cover-content">
+        <h1 id="report-title">Schema Markup Validation Report</h1>
+        <p class="cover-meta">Report date <time datetime="2026-12-17">2026-12-17</time></p>
+      </div>
+      <div class="cover-bottom">
+        <a href="#executive-summary">Summary ↓</a>
+        <a href="https://openany.si" target="_blank" rel="noopener noreferrer">openany.si</a>
+      </div>
+    </section>
+    <section class="executive-summary" id="executive-summary">
+      <h2>Summary</h2>
+      <p><strong>Markup needs attention</strong></p><p>2 errors were found.</p><p>Complete within the validation limits.</p>
+    </section>
+    <div class="report-layout">
+      <aside class="report-sidebar">
+        <details class="contents" open>
+          <summary>Contents</summary>
+          <nav aria-label="Contents"><ol><li><a href="#validation-metrics"><span></span><span>Validation metrics</span></a></li><li><a href="#validation-findings"><span></span><span>Validation findings</span></a></li><li><a href="#validation-coverage"><span></span><span>Input and coverage</span></a></li><li><a href="#source-register"><span></span><span>Sources</span></a></li><li><a href="#closing-page"><span></span><span>About OpenAny</span></a></li></ol></nav>
+          <a class="back-cover" href="#report-cover">↑ Back to cover</a>
+        </details>
+      </aside>
+      <nav class="print-contents" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol><li><a href="#validation-metrics"><span></span><span>Validation metrics</span></a></li><li><a href="#validation-findings"><span></span><span>Validation findings</span></a></li><li><a href="#validation-coverage"><span></span><span>Input and coverage</span></a></li><li><a href="#source-register"><span></span><span>Sources</span></a></li><li><a href="#closing-page"><span></span><span>About OpenAny</span></a></li></ol>
+      </nav>
+      <article class="report-body" id="report-body">
+        <section class="chapter" id="validation-metrics" aria-labelledby="validation-metrics-title"><h2 id="validation-metrics-title">Validation metrics</h2>
+<div class="table-frame"><table><thead><tr><th scope="col">Metric</th><th scope="col" style="white-space: nowrap">Count</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row" style="white-space: nowrap">Entities</th><td>1</td><td>Typed objects checked in the top-level input and @graph entries.</td></tr><tr><th scope="row" style="white-space: nowrap">Recognized</th><td>1</td><td>Entities matched to one supported validation profile.</td></tr><tr><th scope="row" style="white-space: nowrap">Errors</th><td>2</td><td>Retained findings for syntax, required properties, failed checks, or oversized input.</td></tr><tr><th scope="row" style="white-space: nowrap">Warnings</th><td>3</td><td>Retained findings for recommended properties, unusual context, or reached report limits.</td></tr><tr><th scope="row" style="white-space: nowrap">Advice</th><td>0</td><td>Retained guidance about search features or types outside the supported profile.</td></tr></tbody></table></div><p>Detected types <code>Product</code> (1).</p>
+</section>
+<section class="chapter" id="validation-findings" aria-labelledby="validation-findings-title"><h2 id="validation-findings-title">Validation findings</h2>
+<ol><li data-severity="error" data-code="missing-required-property"><strong>error</strong> <code>missing-required-property</code> <code>entities.0.offers.priceCurrency</code><p>Product requires offers.priceCurrency in this profile.</p></li><li data-severity="error" data-code="missing-required-property"><strong>error</strong> <code>missing-required-property</code> <code>entities.0.offers.availability</code><p>Product requires offers.availability in this profile.</p></li><li data-severity="warning" data-code="missing-recommended-property"><strong>warning</strong> <code>missing-recommended-property</code> <code>entities.0.image</code><p>Product recommends image.</p></li><li data-severity="warning" data-code="missing-recommended-property"><strong>warning</strong> <code>missing-recommended-property</code> <code>entities.0.description</code><p>Product recommends description.</p></li><li data-severity="warning" data-code="missing-recommended-property"><strong>warning</strong> <code>missing-recommended-property</code> <code>entities.0.brand</code><p>Product recommends brand.</p></li></ol>
+</section>
+<section class="chapter" id="validation-coverage" aria-labelledby="validation-coverage-title"><h2 id="validation-coverage-title">Input and coverage</h2>
+<dl><dt>Input format</dt><dd>json</dd><dt>Input characters</dt><dd>116</dd><dt>Blocks checked</dt><dd>1</dd><dt>Profile</dt><dd><code>common-search-schema-types</code> (reviewed 2026-08-10)</dd><dt>Limits</dt><dd>500,000 characters, 50 blocks, 500 entities, 200 findings.</dd></dl><p>Google rich-result eligibility requires a separate check of the live page.</p>
+</section>
+      </article>
+      <section class="source-register" id="source-register">
+        <header class="page-masthead">
+          <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+          <span class="page-descriptor">B2A Gateway</span>
+        </header>
+        <div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Appendix</span></div>
+        <h2>Sources</h2>
+        <p>No source page was supplied.</p>
+      </section>
+    </div>
+    <section class="closing-page" id="closing-page" aria-labelledby="closing-title" lang="en">
+      <div class="closing-content">
+        <h2 id="closing-title">About OpenAny</h2>
+        <p>Give your agent access to models, data APIs, and tools to get real work done.</p>
+        <p class="closing-value">More capabilities. One key. Pay per use. No subscriptions.</p>
+        <p>One API key. One shared balance. Connect via MCP or REST.</p>
+        <ul class="closing-capabilities" aria-label="OpenAny capabilities">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z M9 13a4.5 4.5 0 0 0 3-4 M12 13h4m-4 5h6a2 2 0 0 1 2 2v1M12 8h8m-4 0V5a2 2 0 0 1 2-2"/></svg>Models</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1m8 0h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>Data APIs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Tools</li>
+        </ul>
+        <nav class="closing-links" aria-label="Explore OpenAny">
+          <a href="https://openany.si/">openany.si <span aria-hidden="true">↗</span></a>
+          <a href="https://openany.si/market/">Explore Market <span aria-hidden="true">→</span></a>
+          <a href="https://openany.si/docs/">Read Docs <span aria-hidden="true">→</span></a>
+        </nav>
+        <div class="closing-handoff">
+          <div>
+            <span class="closing-handoff-label">Give this to your agent</span>
+            <code id="openany-agent-instruction">Read https://openany.si/SKILL.md and connect OpenAny.</code>
+          </div>
+          <button class="print-button closing-copy" type="button" aria-label="Copy OpenAny agent instruction">Copy</button>
+        </div>
+        <p class="closing-contact">Questions? <a href="mailto:team@openany.si">team@openany.si</a> <span class="closing-copy-status" role="status"></span></p>
+      </div>
+    </section>
+  </main>
+  <footer class="report-footer"><span>Schema Markup Validation Report</span><a href="#report-cover">Back to cover ↑</a></footer>
+  <script>
+    const contents = document.querySelector('.contents');
+    const nav = contents.querySelector('nav');
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    let activeLink;
+    const syncCurrentChapter = () => {
+      const current = links.findLast((link) => document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top <= 160);
+      if (current === activeLink) return;
+      activeLink?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current', 'location');
+      activeLink = current;
+    };
+    const mobile = matchMedia('(max-width: 899px)');
+    const syncContents = () => { contents.open = !mobile.matches; };
+    syncContents();
+    mobile.addEventListener('change', syncContents);
+    contents.addEventListener('click', (event) => {
+      if (mobile.matches && event.target.closest('a[href^="#"]')) contents.open = false;
+    });
+    window.addEventListener('scroll', syncCurrentChapter, { passive: true });
+    syncCurrentChapter();
+    document.querySelector('#print-report').addEventListener('click', () => window.print());
+    document.querySelector('.closing-copy').addEventListener('click', async () => {
+      const command = document.getElementById('openany-agent-instruction');
+      const status = document.querySelector('.closing-copy-status');
+      try {
+        await navigator.clipboard.writeText(command.textContent);
+        status.textContent = 'Copied.';
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(command);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Copy the selected text.';
+      }
+    });
+  </script>
+</body>
+</html>

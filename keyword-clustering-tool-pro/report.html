@@ -1,0 +1,1747 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>openany.si keyword clusters and top 10 overlap (US desktop)</title>
+  <style>
+    :root {
+      --blue: #0047ff;
+      --ink: #12161d;
+      --body: #414b5a;
+      --muted: #5d6777;
+      --line: #e2e6ed;
+      --soft: #f6f8fa;
+      --inset: 64px;
+      --mono: ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    body { margin: 0; background: #f2f4f7; color: var(--body); font: 16px/26px system-ui, sans-serif; }
+    :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    a { color: var(--blue); text-underline-offset: 4px; overflow-wrap: anywhere; }
+    h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+    h1 { margin: 0; font-size: 44px; line-height: 54px; }
+    h2 { margin: 0 0 20px; font-size: 26px; line-height: 36px; }
+    h3 { margin: 24px 0 8px; font-size: 18px; line-height: 28px; }
+    h4, h5, h6 { margin: 20px 0 8px; font-size: 16px; line-height: 24px; }
+    p, ol, ul { margin: 0 0 16px; }
+    ol, ul { padding-inline-start: 24px; }
+    li + li { margin-top: 4px; }
+    :is(.report-header, main, .report-footer) {
+      width: min(100%, 1040px);
+      margin-inline: auto;
+      background: white;
+      border-inline: 1px solid var(--line);
+    }
+    :is(.report-header, .cover, .executive-summary, .report-layout, .closing-page, .report-footer) {
+      padding-inline: var(--inset);
+    }
+    .report-header, .report-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 64px;
+      padding-block: 12px;
+    }
+    .report-header { border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+    .brand-link { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
+    .brand-link img { display: block; flex-shrink: 0; }
+    .brand-accent { color: var(--blue); }
+    .page-descriptor { margin-inline-start: auto; color: var(--muted); font: 12px/20px var(--mono); }
+    .print-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: white;
+      color: var(--body);
+      font: 500 14px/20px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .print-button:hover { background: var(--soft); }
+    .cover, .closing-page { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .cover { min-height: min(680px, calc(100svh - 64px)); padding-block: 64px 24px; }
+    .cover-content { margin-block: auto; }
+    .cover-meta { margin: 28px 0 0; color: var(--muted); font-size: 14px; line-height: 22px; }
+    .cover-meta time { display: block; color: var(--ink); font-family: var(--mono); }
+    .cover-bottom {
+      width: 100%; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+      font-size: 14px; line-height: 22px;
+    }
+    .executive-summary { padding-block: 32px; background: var(--soft); border-block: 1px solid var(--line); }
+    .executive-summary > :last-child { margin-bottom: 0; }
+    .seo-scorecard { margin-bottom: 20px; }
+    .seo-score + .seo-score { margin-top: 16px; }
+    .seo-score h3 { margin: 0 0 4px; }
+    .seo-score h3 strong { color: var(--blue); white-space: nowrap; }
+    .seo-score p { margin-bottom: 4px; overflow-wrap: anywhere; }
+    .seo-score details { margin-top: 4px; }
+    .seo-scorecard > p { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+    .report-layout { position: relative; padding-top: 32px; }
+    .report-sidebar { margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .print-contents { display: none; }
+    .contents summary { padding: 12px 8px; color: var(--body); font: 500 12px/20px system-ui, sans-serif; cursor: pointer; }
+    :is(.contents, .print-contents) ol { list-style: none; margin: 0 0 8px; padding: 0; }
+    :is(.contents, .print-contents) li + li { margin-top: 0; }
+    .contents nav a, .print-contents a {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: 10px;
+      padding: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 18px;
+      text-decoration: none;
+    }
+    .contents nav a:is(:hover, :focus-visible, [aria-current="location"]) { background: #edf2ff; color: var(--blue); }
+    .nav-number { font: 10px/18px var(--mono); }
+    .back-cover { display: inline-block; margin: 16px 8px 8px; color: var(--muted); font-size: 12px; line-height: 18px; text-decoration: none; }
+    .back-cover:hover { text-decoration: underline; }
+    .chapter { padding-bottom: 32px; }
+    .chapter + .chapter { padding-top: 24px; border-top: 1px solid var(--line); }
+    .page-masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 44px;
+      margin-bottom: 24px;
+      padding-block: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-masthead .brand-link { color: var(--muted); font-size: 14px; line-height: 20px; }
+    .page-masthead .page-descriptor { font-size: 10px; }
+    .chapter-kicker { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; color: var(--muted); font-size: 12px; line-height: 20px; }
+    .chapter-number { flex-shrink: 0; color: var(--blue); font: 10px/20px var(--mono); }
+    .report-body, .source-register { min-width: 0; overflow-wrap: anywhere; }
+    .source-register { padding-block: 28px 40px; border-top: 1px solid var(--line); }
+    .source-register li { padding-block: 8px; border-bottom: 1px solid var(--line); }
+    blockquote { margin: 24px 0; padding-inline-start: 16px; border-inline-start: 2px solid #c5cfdf; color: var(--muted); }
+    pre, code { font: 14px/22px var(--mono); background: var(--soft); }
+    code { padding: 2px 4px; }
+    pre { padding: 16px; overflow: auto; }
+    pre code { padding: 0; }
+    .table-frame { margin: 24px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; }
+    th, td { min-width: 88px; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { text-align: start; color: var(--ink); background: var(--soft); }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .closing-page { min-height: min(520px, 80svh); padding-block: 40px; border-top: 1px solid var(--line); }
+    .closing-content { width: 100%; }
+    .closing-content h2 { margin-bottom: 16px; }
+    .closing-value { margin-bottom: 8px; color: var(--ink); font-weight: 600; }
+    .closing-capabilities, .closing-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+    .closing-capabilities { margin: 24px 0 28px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+    .closing-capabilities li { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+    .closing-capabilities svg { width: 16px; height: 16px; }
+    .closing-links { padding-top: 16px; margin-bottom: 12px; border-top: 1px solid var(--line); font-size: 12px; }
+    .closing-links a:first-child { font-size: 14px; }
+    .closing-handoff {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+      padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft);
+    }
+    .closing-handoff > div { min-width: 0; overflow-wrap: anywhere; }
+    .closing-handoff-label { display: block; color: var(--muted); font: 12px/20px var(--mono); text-transform: uppercase; }
+    .closing-handoff code { padding: 0; background: none; font-size: 12px; }
+    .closing-copy { color: var(--blue); }
+    .closing-contact { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .report-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 22px; }
+    @media screen and (min-width: 900px) {
+      :is(.report-header, main, .report-footer) {
+        width: min(1040px, calc(100% - 212px));
+        margin-left: max(196px, calc((100% - 1040px) / 2));
+      }
+      .report-sidebar { position: absolute; inset: 32px auto 0 -180px; width: 160px; margin: 0; border: 0; }
+      .contents { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: thin; }
+      .contents summary { list-style: none; }
+      .contents summary::-webkit-details-marker { display: none; }
+    }
+    @media screen and (max-width: 1100px) { :root { --inset: 40px; } }
+    @media screen and (max-width: 760px) {
+      :root { --inset: 24px; }
+      h1 { font-size: 34px; line-height: 44px; }
+      h2 { font-size: 24px; line-height: 32px; }
+      .cover { min-height: min(560px, calc(100svh - 64px)); padding-top: 40px; }
+      .report-layout { padding-top: 12px; }
+    }
+    @media screen and (max-width: 360px) { .report-header .page-descriptor { display: none; } }
+    @page {
+      size: A4;
+      margin: 16mm;
+      @top-left { content: "OpenAny"; font: 500 8pt/12pt system-ui, sans-serif; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+      @top-center { content: ""; border-bottom: 1px solid #e2e6ed; }
+      @top-right { content: "B2A Gateway"; font: 8pt/12pt ui-monospace, monospace; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+    }
+    @media print {
+      :root { --inset: 0; }
+      body { background: white; font-size: 12pt; line-height: 18pt; }
+      main { width: 100%; border: 0; }
+      .report-header, .report-footer, .report-sidebar, .cover-bottom, .closing-copy, .closing-copy-status, .page-masthead { display: none; }
+      .cover { min-height: 244mm; padding: 0; break-after: page; }
+      .executive-summary { background: white; padding-block: 0; border: 0; break-after: page; }
+      .report-layout { padding-top: 0; }
+      .print-contents { display: block; break-after: page; }
+      .chapter, .source-register { padding-block: 16px; }
+      .chapter-kicker, h2, h3, h4 { break-after: avoid; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+      .table-frame { overflow: visible; }
+      th, td { min-width: 0; }
+      pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+      .closing-page { min-height: 240mm; border: 0; break-before: page; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="report-header">
+    <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAGPUlEQVR4nO2bS2/TShiGPxfBolya8wvI2YHExRUCiQVqz5INlxUgFqT8gRrEhtVpxYIl6RYBbVdskE4X7JsKIUACNf0FDeoPOK56WfRmni+t2zixE9sZp0nVRxrP66TKzPfON/aM01iSMTnY3t4eotic2pZl5TzPy4tIXoJUeK/Cey66fOLECS1zLnCeGRbFOKdPn7apnlCGCUh1ajClTFUSkem1tTXVRjFmAAOd29zcfOJ5nsNpXrKhgiHFkydPTpMYLudtY1HagrhzGxsbo3TMIfgcL2UObbm0VTx16tQEPri8lJq2DCDVNc2LdCZH3XHUCCqHqTFNnQqLkhgGPU+6T3qeNyxdAEaUmBYjJENFEpLYgLNnz97b2dmZ9A5p1KPABLevr29kZWVlhtPYJDKAlJ/0PK8gXQxGFJkSz5CxiG1ALwTvgwlTmDCCbIlFaUl/f/9/VPcovcTM+vr6feqmtDSgl0a+njiZYFEi6eXgfTBhAhMcZCiRBujVnvW7pn7Pw57iftTdIdSAvfv8PKOf47TnIQtc1gmDYeuEUANI/VmvSxY5psCEElPhH2QAixKA4AsEP4k8cmDCCCZMSQ0BA0h93dEtekck9evBAJ0KfzMVXE6rBAzgfj8mIv9SjEPjsrq6igpCxnHsKOOsD8Zkj30DGPxMR79bDKAfgSzYN4COOAT/BpmaDx8+yNOnT1GN0HBXGKDQl2dcC4rIAwNI/0WqvKTk7du38vjxY1R4UDSayAD923Pnzgk7T87MQl/KGDCIFIuinbAZ/XlkKmqD9+EzOR5Ao9Wg6qn/O4XOcdxlYGBAtra2UGahP4O0U/YNKGLAKDIxFy5ckF+/fqEa4XM57kKDsQygUxyDcHkSrk8oc9CfCdpyfAN01WcjU3H9+nUplUpSD58pZ86cQVUbbGoADzOE5SoqHP/vTEF/qtPAwl19qPk/r7VFKxNoMNKAqPeUz58/y4MHD1Dm4aHqX5bJTY9t2/L161dUEDWBdkKD1NejRl6n19LSEiobdJNkcfUfE4OLn6hMSIpmRgcYVwNmEHcpxrhy5Yp8+/YNlQ69/ZGVqGxh6k1bOF0iRYc4N0raTKA/HDsDBsxpBiyi85IQ5g/H5ly7dk1mZ2dR8dCRT0vKjKmoAR4iMdxCOHYPaTPn2IBjA44N6K+IyHmKcW7fvi2fPn1CtYY7UXXF2GF+Z3Yb1OWrPh9ICv3h2Bn826DxhdCdO3fk48ePqHR0ygQMmFYDxsTgUjjtyNfTIRPGjW6GooJnilU3PWGboVu3bsmXL19QjWRtAou5+8a2ww8fPpT379+jgugjLQ2edAs1QIO8ceNG6IpRjcvywljdDlNrJ8o0dhWZikePHsm7d+9QQfzglWYGKJcvX5bv37+jgtCvTEygPwvcym3fgCINjSITc+nSJfnx4wcqSG3wCg02NUCJ+iz6ZtwE+jOBAY5vgE0j88hUvHjxQsbHx1G78FkNHabBlgYoFy9elJ8/f6IOqP8bE9CfQQwoW+gq3A0q0saC6Pnz5/Lq1StUeIdpMJYBSq0JYe+3C31ZIHgbKfsG0JDDyL1Bpubly5fy+vVrVCM0GtsA5ebNm209VGkGfXmGAUXkgQHcDPSrsQomDHBqHBpNZEBW0I9lvhrL882Yy+mBAQrTYEwMLopqoeGuMADCvxxVSIJMs+CwYRACo68EDFAYkQIGTCKPHBjQ/B8kfDChhAlDyCMDwc8R/LDUEWoAMyHPVChjwpGYCgSvqW+7cf9JSmEVZ2yTdNjopodvn2aQDUQaoDAVimTBKLJnYfQnSH0HGUpTAxRMmMKEJ8ieg+CnCb4gTWhpgML6YIbqLqVniBO8EssApZcyIW7wSmwDFEzo+msCwTed8/UkMkDRuwN7fc2GAU67BgJf7uvrK0Rd7aNIbICyt05QE4Y4PXQIfo77fCHsPt+KVAb4MCUKsvuzuUPJBgJfpnJI+SlJSVsGKGSDPlR16IzTKSNoa5m29IeTRRd4KTVtG+CDD7qTLNAxh9PzFOMQ+ALVFOk+Rdwuum2MGVALU8OmKsjuj6evUqdmL+iSEDipXqY2SiYG1EJi5NhTDFNsgsmLSB5T8tKYJb8ty6qISIX3K6zf9efzJQba5bXM+ANYj+C8rSQqKQAAAABJRU5ErkJggg==" width="20" height="20" alt="">
+      <span>Open<span class="brand-accent">Any</span></span>
+    </a>
+    <span class="page-descriptor">B2A Gateway</span>
+    <button class="print-button" id="print-report" type="button" title="Print / PDF" aria-label="Print report or save as PDF">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path>
+        <rect x="6" y="14" width="12" height="8" rx="1"></rect>
+      </svg>
+      <span>Print / PDF</span>
+    </button>
+  </header>
+  <main id="report-cover">
+    <section class="cover" aria-labelledby="report-heading-0">
+      <div class="cover-content">
+        <h1 id="report-heading-0">openany.si keyword clusters and top 10 overlap (US desktop)</h1>
+        <p class="cover-meta">Generated (UTC) <time datetime="2026-12-15">2026-12-15</time></p>
+      </div>
+      <div class="cover-bottom"><a href="#executive-summary">Executive summary ↓</a></div>
+    </section>
+    <section class="executive-summary" id="executive-summary">
+      <h2>Executive summary</h2>
+      <p>We checked the top 10 organic results for each of 10 English queries on US desktop. Clustering required four shared URLs. Nine searches returned usable results, with 8–9 distinct URLs each. None filled all 10 positions. One query, “AI gateway”, returned no data. No landing page on openany.si appeared in the top 10. We did not measure mobile rankings.</p>
+    </section>
+    <div class="report-layout">
+      <aside class="report-sidebar">
+        <details class="contents" open>
+          <summary>In this report</summary>
+          <nav aria-label="Contents"><ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Coverage, market, collection times and usable results</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Search intent by keyword wording and votes from titles, URLs and snippets</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Shared URL overlap matrix (K1–K10)</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Cluster leads, members and thresholds</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Page decisions for shared, separate and uncertain topics</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Site coverage, rankings, landing pages and recurring URLs</span></a></li>
+<li><a href="#chapter-7"><span class="nav-number" aria-hidden="true">07</span><span class="nav-title">Competing URLs within clusters and intent checks before merging</span></a></li>
+<li><a href="#chapter-8"><span class="nav-number" aria-hidden="true">08</span><span class="nav-title">Search competitors and content platforms</span></a></li>
+<li><a href="#chapter-9"><span class="nav-number" aria-hidden="true">09</span><span class="nav-title">Page plan for new pages, updates, potential merges and pending decisions</span></a></li>
+<li><a href="#chapter-10"><span class="nav-number" aria-hidden="true">10</span><span class="nav-title">Internal links and order of work</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source appendix</span></a></li></ol></nav>
+          <a class="back-cover" href="#report-cover">↑ Back to cover</a>
+        </details>
+      </aside>
+      <nav class="print-contents" aria-label="Contents">
+        <h2>In this report</h2>
+        <ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Coverage, market, collection times and usable results</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Search intent by keyword wording and votes from titles, URLs and snippets</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Shared URL overlap matrix (K1–K10)</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Cluster leads, members and thresholds</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Page decisions for shared, separate and uncertain topics</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Site coverage, rankings, landing pages and recurring URLs</span></a></li>
+<li><a href="#chapter-7"><span class="nav-number" aria-hidden="true">07</span><span class="nav-title">Competing URLs within clusters and intent checks before merging</span></a></li>
+<li><a href="#chapter-8"><span class="nav-number" aria-hidden="true">08</span><span class="nav-title">Search competitors and content platforms</span></a></li>
+<li><a href="#chapter-9"><span class="nav-number" aria-hidden="true">09</span><span class="nav-title">Page plan for new pages, updates, potential merges and pending decisions</span></a></li>
+<li><a href="#chapter-10"><span class="nav-number" aria-hidden="true">10</span><span class="nav-title">Internal links and order of work</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source appendix</span></a></li></ol>
+      </nav>
+      <article class="report-body" id="report-body">
+        <section class="chapter" id="chapter-1">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 01</span><span>Coverage, market, collection times and usable results</span></div>
+<h2 id="report-heading-1">Coverage, market, collection times and usable results</h2>
+<p>This section identifies the queries we captured, when we collected them and which questions remain open.</p>
+<p><strong>Market and device</strong>. We ran each query once, in input order, for English desktop results in the United States (location_code 2840). We requested the top 10 organic results and used 10 positions as the denominator for overlap. We did not test mobile devices. Fields for mobile rankings, differences between mobile and desktop results and mobile-only URLs remain blank. A blank indicates missing evidence.</p>
+<p><strong>Collection time</strong>. We collected the nine usable results between 16:17 and 16:18 UTC on 2026-12-15. The collection window lasted less than a minute, so we treated the results as a single snapshot without adjusting for ranking changes between requests. K6 “AI gateway” has no timestamp because the request returned no usable data.</p>
+<p><strong>Usable results</strong>. The run was partially complete. We could compare nine queries. One lacked data. K2 returned eight distinct URLs and the other eight usable queries returned nine each. All nine rows carry the Incomplete label. K6 returned zero valid URLs and carries the No data label. Each overlap rate uses a denominator of 10 despite the gaps. A value of 0% means the captured pages shared no URLs. The missing positions could change the result. Blank K6 cells tell us nothing about overlap or ranking position.</p>
+<p><strong>Totals</strong>. Nine queries were comparable, zero clusters qualified, zero queries joined a cluster, nine remained ungrouped and one could not be compared. Of 45 pairs, only K1/K4 and K4/K8 shared a page. Each shared one URL, or 10%. The page plan calls for zero new pages, zero updates and zero merge reviews. Nine entries require verification first and nine decisions remain pending. The target domain openany.si had zero landing pages in the top 10 across nine comparable queries, giving it coverage of 0/9. No page on the site appeared for two or more queries.</p>
+<p><strong>What the evidence supports</strong>. No observed pair met the four-URL threshold. No cluster is ready to merge, and we found no existing conflict on the site that requires splitting pages. Whether similar queries share the same intent remains open. To stay within the budget for this run, we did not retry K6, leaving the relationship among the three gateway queries (K3, K6 and K7) unresolved.</p>
+<p><strong>Next steps in priority order</strong>. (1) Collect K6 “AI gateway” so we can compare it with K3 and K7. (2) Recover the tenth position and any unresolved URLs for the other nine queries to fill all 10 positions. (3) Recalculate coverage and overlap using the same method before drawing conclusions from a 0% result. Until those gaps are filled, use the clusters and page decisions in later sections as a checklist for review. Hold off on implementation.</p><h3 id="report-heading-2">Search samples by ID, keyword, valid URL count, collection time and status</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Keyword</th>
+<th>Valid URLs</th>
+<th>Collected (UTC)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>unified AI API</td>
+<td>9</td>
+<td>2026-12-15 16:17:57 +00:00</td>
+<td>Incomplete</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>multi model AI API</td>
+<td>8</td>
+<td>2026-12-15 16:17:45 +00:00</td>
+<td>Incomplete</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>AI API gateway</td>
+<td>9</td>
+<td>2026-12-15 16:18:09 +00:00</td>
+<td>Incomplete</td>
+</tr>
+<tr>
+<td>K4</td>
+<td>AI API marketplace</td>
+<td>9</td>
+<td>2026-12-15 16:17:44 +00:00</td>
+<td>Incomplete</td>
+</tr>
+<tr>
+<td>K5</td>
+<td>pay as you go AI API</td>
+<td>9</td>
+<td>2026-12-15 16:18:20 +00:00</td>
+<td>Incomplete</td>
+</tr>
+<tr>
+<td>K6</td>
+<td>AI gateway</td>
+<td>0</td>
+<td>—</td>
+<td>No data</td>
+</tr>
+<tr>
+<td>K7</td>
+<td>LLM gateway</td>
+<td>9</td>
+<td>2026-12-15 16:17:47 +00:00</td>
+<td>Incomplete</td>
+</tr>
+<tr>
+<td>K8</td>
+<td>best AI API aggregator</td>
+<td>9</td>
+<td>2026-12-15 16:18:02 +00:00</td>
+<td>Incomplete</td>
+</tr>
+<tr>
+<td>K9</td>
+<td>AI API pricing</td>
+<td>9</td>
+<td>2026-12-15 16:17:41 +00:00</td>
+<td>Incomplete</td>
+</tr>
+<tr>
+<td>K10</td>
+<td>compare LLM API providers</td>
+<td>9</td>
+<td>2026-12-15 16:18:14 +00:00</td>
+<td>Incomplete</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-2">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 02</span><span>Search intent by keyword wording and votes from titles, URLs and snippets</span></div>
+<h2 id="report-heading-3">Search intent by keyword wording and votes from titles, URLs and snippets</h2>
+<p>We assessed intent using two independent signals. The wording of the keyword gives a quick initial hypothesis. We then counted votes based on the wording of each ranking page’s title, URL and snippet. Each page contributes at most one vote, even when several phrases express the same idea. To confirm primary intent, the leading category must beat the runner-up outright, receive at least two votes and account for at least half the sample. Ties and results below the threshold receive a Mixed label. When two categories tie, they appear in the primary and secondary signal columns. This keeps page decisions grounded in ranking evidence even when a query sounds like a pricing or comparison search.</p>
+<p>Nine queries returned comparable samples of 8–9 valid URLs each. K6 “AI gateway” returned no data. Its blank hypothesis and signal fields leave its intent unknown. The confidence breakdown was one high, two medium, six mixed and one unknown.</p>
+<p>Only K9 “AI API pricing” earned high confidence. All nine pages used pricing language, giving pricing a 9–0 lead with no secondary signal. The wording and page evidence agree completely. This is the only query with direct support for a dedicated pricing page. Two queries earned medium confidence. For K5 “pay as you go AI API”, pricing received six votes, ahead of open source, purchase and tutorial with one each. The results emphasize how billing works over how to buy. For K8 “best AI API aggregator”, comparison received five votes, ahead of product discovery with two and tutorial and pricing with one each. The pages favor side-by-side reviews over platform directories.</p>
+<p>The seven mixed or unknown queries, including K6, require individual review. K1 “unified AI API” split across five categories. Product discovery and comparison received two votes each, with one each for integration, concept and pricing. The keyword wording alone also left intent unknown. For K2 “multi model AI API”, tutorial and pricing tied at two each. Product discovery, integration and documentation received one each. The results cover both setup and cost. For K3 “AI API gateway”, concept led narrowly with two votes, followed by product discovery, pricing, comparison and tutorial with one each. K4 “AI API marketplace” had two votes each for comparison and product discovery, with one each for open source, pricing, tools and tutorial. For K7 “LLM gateway”, concept led comparison by four votes to two. Four votes still fell short of half the sample, so the result remains mixed. For K10 “compare LLM API providers”, comparison led with four votes, followed closely by pricing with three and product discovery with two. Buyers appear to weigh comparison and price together.</p>
+<p><strong>Conflict check</strong>. K8 and K9 show agreement between keyword wording and page votes, so both conflict flags read No. For the other comparable queries, at least one of those signals remains unknown, leaving the conflict flag unknown. None of the nine comparable queries showed a direct contradiction between the hypothesis and the page evidence that required immediate manual review.</p>
+<p><strong>Implications for page planning</strong>. First, only K9 has sufficiently clear intent for a dedicated page in the next round. K5 could support a pay-as-you-go section on a pricing page, pending a check for shared URLs. Second, collect more results or recount votes for K1, K2, K3, K4, K7 and K10 before combining pages based on wording alone. For example, K1 and K2 both suggest unified access to multiple models. Third, K3 and K7 both concern gateways. K3 leans toward explanations, while K7 has more votes for concepts but still falls short of the threshold. Whether they belong on one page depends on whether users want to understand the concept or choose and integrate a gateway. Neither interpretation won a majority in the captured titles and snippets.</p>
+<p><strong>Method limits</strong>. Votes use only titles, URLs and snippets. We did not read page bodies. With fewer than 10 valid URLs, the voting denominator shrinks and a single page can change the decision. The missing K6 results remove one point of comparison for all gateway queries. These gaps leave the recorded votes intact but can change whether an intent qualifies as confirmed or mixed. Confidence reflects the evidence available in this run and may change with more data.</p><h3 id="report-heading-4">Semantic topics and ranking intent by hypothesis, primary and secondary signals, confidence, votes and example pages</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Topic</th>
+<th>Intent hypothesis</th>
+<th>Primary signal</th>
+<th>Secondary signal</th>
+<th>Confidence</th>
+<th>Vote breakdown</th>
+<th>Example pages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unified AI API</td>
+<td>access model</td>
+<td>Unknown</td>
+<td>Mixed</td>
+<td>—</td>
+<td>Mixed</td>
+<td>Product discovery 2, comparison 2, integration 1, concept 1, pricing 1</td>
+<td><a href="https://taalk.com/llm-api/">taalk.com/llm-api/</a></td>
+</tr>
+<tr>
+<td>multi model AI API</td>
+<td>access model</td>
+<td>Unknown</td>
+<td>Mixed</td>
+<td>—</td>
+<td>Mixed</td>
+<td>Tutorial 2, pricing 2, product discovery 1, integration 1, documentation 1</td>
+<td><a href="https://api.unlimitedmodel.com/">api.unlimitedmodel.com/</a></td>
+</tr>
+<tr>
+<td>AI API gateway</td>
+<td>gateway architecture</td>
+<td>Unknown</td>
+<td>Concept</td>
+<td>Product discovery</td>
+<td>Mixed</td>
+<td>Concept 2, product discovery 1, pricing 1, comparison 1, tutorial 1</td>
+<td><a href="https://www.puppygraph.com/learn/ai-gateway">www.puppygraph.com/learn/ai-gateway</a></td>
+</tr>
+<tr>
+<td>AI API marketplace</td>
+<td>marketplace</td>
+<td>Product discovery</td>
+<td>Mixed</td>
+<td>—</td>
+<td>Mixed</td>
+<td>Comparison 2, product discovery 2, open source 1, pricing 1, tools 1, tutorial 1</td>
+<td><a href="https://www.reddit.com/r/learnmachinelearning/comments/1qhw2jm/top_5_opensource_ai_model_api_providers/">www.reddit.com/r/learnmachinelearning/comments/1qhw2jm/top_5_opensource_ai_model_api_providers/</a></td>
+</tr>
+<tr>
+<td>pay as you go AI API</td>
+<td>pricing</td>
+<td>Unknown</td>
+<td>Pricing</td>
+<td>Open source</td>
+<td>Medium</td>
+<td>Pricing 6, open source 1, purchase 1, tutorial 1</td>
+<td><a href="https://dev.to/truelane/how-i-cut-ai-api-costs-by-65-a-freelance-devs-2026-guide-p3o">dev.to/truelane/how-i-cut-ai-api-costs-by-65-a-freelance-devs-2026-guide-p3o</a></td>
+</tr>
+<tr>
+<td>AI gateway</td>
+<td>gateway architecture</td>
+<td>Unknown</td>
+<td>—</td>
+<td>—</td>
+<td>Unknown</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>LLM gateway</td>
+<td>gateway architecture</td>
+<td>Unknown</td>
+<td>Concept</td>
+<td>Comparison</td>
+<td>Mixed</td>
+<td>Concept 4, comparison 2, open source 1, product discovery 1, tutorial 1</td>
+<td><a href="https://www.strac.io/blog/best-llm-gateway">www.strac.io/blog/best-llm-gateway</a></td>
+</tr>
+<tr>
+<td>best AI API aggregator</td>
+<td>marketplace</td>
+<td>Comparison</td>
+<td>Comparison</td>
+<td>Product discovery</td>
+<td>Medium</td>
+<td>Comparison 5, product discovery 2, tutorial 1, pricing 1</td>
+<td><a href="https://www.sidetool.co/post/ai-aggregators-bringing-the-best-ai-solutions-in-one-place/">www.sidetool.co/post/ai-aggregators-bringing-the-best-ai-solutions-in-one-place/</a></td>
+</tr>
+<tr>
+<td>AI API pricing</td>
+<td>pricing</td>
+<td>Pricing</td>
+<td>Pricing</td>
+<td>—</td>
+<td>High</td>
+<td>Pricing 9</td>
+<td><a href="https://aipricingcalc.com/">aipricingcalc.com/</a></td>
+</tr>
+<tr>
+<td>compare LLM API providers</td>
+<td>pricing</td>
+<td>Comparison</td>
+<td>Comparison</td>
+<td>Pricing</td>
+<td>Mixed</td>
+<td>Comparison 4, pricing 3, product discovery 2</td>
+<td><a href="https://artificialanalysis.ai/leaderboards/providers">artificialanalysis.ai/leaderboards/providers</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-3">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 03</span><span>Shared URL overlap matrix (K1–K10)</span></div>
+<h2 id="report-heading-5">Shared URL overlap matrix (K1–K10)</h2>
+<p>The matrix lists K1–K10 in input order. Each cell divides the number of URLs shared by two queries in the top 10 by 10 positions. One shared URL equals 10%. Clustering requires four shared URLs (40%). A dash (—) marks the diagonal. The request for K6 “AI gateway” failed, so question marks (?) mark its row and column.</p>
+<p><strong>Overall pattern</strong>. Only two of the 45 pairs showed measurable overlap, both at 10%. Green indicates strong overlap of 40% or more, amber marks the 30% boundary and gray indicates lower overlap. No cell reached green or amber. Both positive matches stayed in the gray range, leaving little evidence that the same pages could satisfy these queries interchangeably.</p>
+<p><strong>Shared pages</strong>. K1 “unified AI API” and K4 “AI API marketplace” shared an API blog post on alignify.co. K4 and K8 “best AI API aggregator” shared a YouTube video. In each case, a single piece of content covered related marketplace or aggregation needs. One shared URL per pair warrants priority review in the next round but provides too little evidence to merge pages.</p>
+<p><strong>Coverage limits</strong>. The nine usable queries each yielded 8–9 distinct URLs, leaving 1–2 positions unresolved per query. For these partial rows, 0% indicates no overlap among captured pages. Actual overlap may be higher. Missing K6 values also leave overlap unknown. Once the gaps are filled, recalculate using the same denominator of 10 positions and compare the results with the 40% and 30% thresholds.</p><h3 id="report-heading-6">Shared URLs as a percentage of the top 10 (each cell shows shared URLs ÷ 10 positions. Green indicates 40% or more, amber 30%, and gray all other values. A dash (—) marks the diagonal and a question mark (?) indicates missing data.)</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>K1</th>
+<th>K2</th>
+<th>K3</th>
+<th>K4</th>
+<th>K5</th>
+<th>K6</th>
+<th>K7</th>
+<th>K8</th>
+<th>K9</th>
+<th>K10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>—</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪10%</td>
+<td>⚪0%</td>
+<td>?</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>⚪0%</td>
+<td>—</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>?</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>—</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>?</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+</tr>
+<tr>
+<td>K4</td>
+<td>⚪10%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>—</td>
+<td>⚪0%</td>
+<td>?</td>
+<td>⚪0%</td>
+<td>⚪10%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+</tr>
+<tr>
+<td>K5</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>—</td>
+<td>?</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+</tr>
+<tr>
+<td>K6</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>—</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>K7</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>?</td>
+<td>—</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+</tr>
+<tr>
+<td>K8</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪10%</td>
+<td>⚪0%</td>
+<td>?</td>
+<td>⚪0%</td>
+<td>—</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+</tr>
+<tr>
+<td>K9</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>?</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>—</td>
+<td>⚪0%</td>
+</tr>
+<tr>
+<td>K10</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>?</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>⚪0%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-4">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 04</span><span>Cluster leads, members and thresholds</span></div>
+<h2 id="report-heading-7">Cluster leads, members and thresholds</h2>
+<p>Each cluster member must share at least 4 URLs directly with the lead keyword. Overlap through an intermediary does not qualify. If A overlaps with B and B overlaps with C, A and C do not automatically belong together. Lead selection follows this order of priority — number of qualifying peers → total URLs shared with those peers → peers with the same intent → relevance to the business → earliest input position.</p>
+<p>None of the 10 keywords had a peer with 4 shared URLs. The highest observed overlap was just 1 URL (10%). Every keyword therefore had 0 qualifying peers. The three subsequent criteria for breaking ties (total overlap, shared intent and business relevance) never came into play, and no lead was selected. The analysis produced 0 confirmed clusters, 0 provisional clusters and 0 standalone clusters. The 9 comparable keywords await review. “AI gateway” has no data because its search failed.</p>
+<p>For all 9 comparable keywords, the fields for qualifying connections, total overlap and shared intent are blank because there are no qualifying peers. The Lead keyword column repeats each keyword as a placeholder for the lead it would have if it formed a standalone cluster. No selection has been made. All 10 keywords match the business because they relate to unified APIs, gateways, marketplaces or pricing. This relevance could break a future tie but provides no evidence for clustering.</p>
+<p>Three relationships merit a closer look in the next review. They are too weak to justify consolidation. First, unified AI API and multi model AI API both describe access methods but share 0 URLs. Second, AI API gateway and LLM gateway both concern gateway architecture and share 0 URLs. Missing results for AI gateway leave the relationship among the three unresolved. Third, AI API marketplace and best AI API aggregator share just 1 URL, the only observed overlap in the marketplace category. The three pricing terms (pay as you go AI API, AI API pricing and compare LLM API providers) also share 0 URLs across all pairs.</p>
+<p>The shared-page coverage table is empty. With no clusters, there are no pages covering 2 or more members of a cluster. Across the full dataset, two pages each appear for two searches — an API blog post on alignify.co and a YouTube video. Both span ungrouped terms and fall outside the scope of within-cluster coverage. The table therefore reads “No matching records found.”</p>
+<p>With no qualifying clusters, there is no basis for merging pages on topic similarity alone. The main risk is reading 0% as proof of no relationship when each of the 9 searches lacks 1–2 positions and AI gateway is missing entirely. Collect the missing results, revisit the three relationships above and rerun the analysis at the same threshold. If no pair still shares at least 4 URLs, plan separate pages by intent.</p><h3 id="report-heading-8">Lead keyword selection and membership</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Cluster</th>
+<th>Status</th>
+<th>Lead keyword</th>
+<th>Qualifying connections</th>
+<th>Total overlap</th>
+<th>Same intent</th>
+<th>Business match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unified AI API</td>
+<td>—</td>
+<td>Pending review</td>
+<td>unified AI API</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>multi model AI API</td>
+<td>—</td>
+<td>Pending review</td>
+<td>multi model AI API</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>AI API gateway</td>
+<td>—</td>
+<td>Pending review</td>
+<td>AI API gateway</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>AI API marketplace</td>
+<td>—</td>
+<td>Pending review</td>
+<td>AI API marketplace</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>pay as you go AI API</td>
+<td>—</td>
+<td>Pending review</td>
+<td>pay as you go AI API</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>AI gateway</td>
+<td>—</td>
+<td>No data</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>LLM gateway</td>
+<td>—</td>
+<td>Pending review</td>
+<td>LLM gateway</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>best AI API aggregator</td>
+<td>—</td>
+<td>Pending review</td>
+<td>best AI API aggregator</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>AI API pricing</td>
+<td>—</td>
+<td>Pending review</td>
+<td>AI API pricing</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>compare LLM API providers</td>
+<td>—</td>
+<td>Pending review</td>
+<td>compare LLM API providers</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div><h3 id="report-heading-9">Shared pages and coverage</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Cluster</th>
+<th>URL</th>
+<th>Keywords covered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No matching records found</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-5">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 05</span><span>Page decisions for shared, separate and uncertain topics</span></div>
+<h2 id="report-heading-10">Page decisions for shared, separate and uncertain topics</h2>
+<p>Of the 45 keyword pairs, 0 qualified for a shared page, 0 warranted separate pages and 45 require review. No pair met either condition for a final decision — at least 4 shared URLs or sufficiently distinct results. The evidence supports neither immediate consolidation nor a deliberate split.</p>
+<p>Sample coverage explains the outcome. For 36 of the 45 pairs, at least one keyword returned fewer than 10 unique URLs, so the sample is incomplete. The other 9 pairs involve K6, “AI gateway.” Its request failed, leaving no ranking evidence. These pairs show insufficient evidence and an unknown overlap rate. Each of the 9 comparable keywords returned only 8–9 valid URLs. None filled all 10 positions, so treat every 0% value with caution.</p>
+<p>Topic similarity and observed overlap differ substantially. The input topics group K1 “unified AI API” with K2 “multi model AI API” under access methods, K3 “AI API gateway,” K6 “AI gateway” and K7 “LLM gateway” under gateway architecture, K4 “AI API marketplace” with K8 “best AI API aggregator” under marketplaces, and K5 “pay as you go AI API,” K9 “AI API pricing” and K10 “compare LLM API providers” under pricing. Missing K6 results prevent a comparison of K3–K6 or K6–K7. Apart from K4–K8, same-topic pairs have zero or unknown overlap. No pair shows enough evidence that one page could serve both searches. Only two pairs show any overlap. K1 and K4 share alignify.co/blog/api (1 page, 10%), and K4 and K8 share a video on youtube.com (1 page, 10%). Treat similar topics as a hypothesis and verify the actual pages in common.</p>
+<p>Only these two pairs merit special attention. Each shares 1 URL across 10 positions (10%), well below the threshold of 4 URLs (40%). Flag both for review. They are the only pairs with observed overlap, so check them first in the next round. K4–K8 warrants closer scrutiny than K1–K4 because both terms concern marketplaces. The remaining 43 pairs have zero observed overlap or missing data. There is too little evidence to merge them or require separate pages.</p>
+<p>All pairs await review. Defer any merge or split until K6 is collected again and the other searches have all 10 positions. Accordingly, all terms in the page plan remain pending verification. The table below and accompanying comparison file list all 45 pairs with their shared URLs, topic relationships and reasons for review. Mobile results were not measured, so mobile overlap remains unknown.</p><h3 id="report-heading-11">Pair decisions (individual shared URLs listed, all 45 pairs require review)</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keyword pair</th>
+<th>Topic relationship</th>
+<th>Shared URL count</th>
+<th>Overlap</th>
+<th>Recommendation</th>
+<th>Reason</th>
+<th>Shared URLs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1 / K2</td>
+<td>Same topic</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K1 / K3</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K1 / K4</td>
+<td>Different topics</td>
+<td>1</td>
+<td>10%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td><a href="https://alignify.co/blog/api">alignify.co/blog/api</a></td>
+</tr>
+<tr>
+<td>K1 / K5</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K1 / K6</td>
+<td>Different topics</td>
+<td>—</td>
+<td>Unknown</td>
+<td>Review</td>
+<td>Insufficient evidence</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K1 / K7</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K1 / K8</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K1 / K9</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K1 / K10</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K2 / K3</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K2 / K4</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K2 / K5</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K2 / K6</td>
+<td>Different topics</td>
+<td>—</td>
+<td>Unknown</td>
+<td>Review</td>
+<td>Insufficient evidence</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K2 / K7</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K2 / K8</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K2 / K9</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K2 / K10</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K3 / K4</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K3 / K5</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K3 / K6</td>
+<td>Same topic</td>
+<td>—</td>
+<td>Unknown</td>
+<td>Review</td>
+<td>Insufficient evidence</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K3 / K7</td>
+<td>Same topic</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K3 / K8</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K3 / K9</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K3 / K10</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K4 / K5</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K4 / K6</td>
+<td>Different topics</td>
+<td>—</td>
+<td>Unknown</td>
+<td>Review</td>
+<td>Insufficient evidence</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K4 / K7</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K4 / K8</td>
+<td>Same topic</td>
+<td>1</td>
+<td>10%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td><a href="https://www.youtube.com/watch?v=y44Qgee7IIs">www.youtube.com/watch</a></td>
+</tr>
+<tr>
+<td>K4 / K9</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K4 / K10</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K5 / K6</td>
+<td>Different topics</td>
+<td>—</td>
+<td>Unknown</td>
+<td>Review</td>
+<td>Insufficient evidence</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K5 / K7</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K5 / K8</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K5 / K9</td>
+<td>Same topic</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K5 / K10</td>
+<td>Same topic</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K6 / K7</td>
+<td>Same topic</td>
+<td>—</td>
+<td>Unknown</td>
+<td>Review</td>
+<td>Insufficient evidence</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K6 / K8</td>
+<td>Different topics</td>
+<td>—</td>
+<td>Unknown</td>
+<td>Review</td>
+<td>Insufficient evidence</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K6 / K9</td>
+<td>Different topics</td>
+<td>—</td>
+<td>Unknown</td>
+<td>Review</td>
+<td>Insufficient evidence</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K6 / K10</td>
+<td>Different topics</td>
+<td>—</td>
+<td>Unknown</td>
+<td>Review</td>
+<td>Insufficient evidence</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K7 / K8</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K7 / K9</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K7 / K10</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K8 / K9</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K8 / K10</td>
+<td>Different topics</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K9 / K10</td>
+<td>Same topic</td>
+<td>0</td>
+<td>0%</td>
+<td>Review</td>
+<td>Incomplete sample</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-6">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 06</span><span>Site coverage, rankings, landing pages and recurring URLs</span></div>
+<h2 id="report-heading-12">Site coverage, rankings, landing pages and recurring URLs</h2>
+<p>No openany.si page appeared in the captured top 10 organic results for any comparable search. Organic rank and landing page fields are blank, and coverage is unknown throughout. No top 10 position was observed for the site, but that alone cannot establish a lower ranking. A complete sample could confirm absence from the top 10. With partial samples, unobserved positions remain unknown and cannot be counted as zero.</p>
+<p>The denominator is 9 comparable searches. Of the requests, 9 returned usable results and 1 (AI gateway) failed with no ranking evidence, leaving the analysis partially complete. Each of the 9 searches yielded 8–9 unique URLs, short of the full 10. The unknown status therefore covers two distinct situations — no site page found in the captured top 10 and missing evidence. The report records them separately and excludes them from combined calculations. No site landing page was captured or matched to a search term, so the data identifies no existing ranking to carry forward and no existing page to assess.</p>
+<p>No openany.si URL appeared for two or more searches. The cross-keyword table contains one explanatory row indicating that no records qualify. The check ran successfully and found no matches. By comparison, only two external pages appeared twice each. The page at alignify.co/blog/api appeared for “unified AI API” and “AI API marketplace,” and a video on youtube.com appeared for “AI API marketplace” and “best AI API aggregator.” Use these external examples to understand content formats and topics. They provide no evidence of existing openany.si assets.</p>
+<p>Three actions follow. First, all planned paths are proposals. Schedule initial rank tracking after publication. There is no identified legacy page from which to transfer authority. Second, no site pages appeared in the captured top 10, so there is no observed competition between multiple owned URLs for the same intent and no candidate for a merge or split. Third, use a consistent denominator when recalculating coverage. Repeat the failed search, fill the missing positions through rank 10 for the others, and compare landing page presence, recurring URL counts and rankings using the same measures. Otherwise, gaps in the sample could look like real changes.</p>
+<p>Mobile rankings, desktop versus mobile differences and mobile-only URLs were not measured. Mobile coverage remains unknown. The failed search was not retried to keep the run within budget. Exclude these gaps from clustering and page decisions and address them in the next collection.</p><h3 id="report-heading-13">Site rankings (coverage based on 9 comparable searches)</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Coverage status</th>
+<th>Organic rank</th>
+<th>Landing page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unified AI API</td>
+<td>Unknown</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>multi model AI API</td>
+<td>Unknown</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>AI API gateway</td>
+<td>Unknown</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>AI API marketplace</td>
+<td>Unknown</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>pay as you go AI API</td>
+<td>Unknown</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>AI gateway</td>
+<td>Unknown</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>LLM gateway</td>
+<td>Unknown</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>best AI API aggregator</td>
+<td>Unknown</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>AI API pricing</td>
+<td>Unknown</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>compare LLM API providers</td>
+<td>Unknown</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div><h3 id="report-heading-14">Cross-keyword coverage (pages appearing for two or more searches)</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Keywords covered</th>
+<th>Keyword</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No matching records found</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-7">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 07</span><span>Competing URLs within clusters and intent checks before merging</span></div>
+<h2 id="report-heading-15">Competing URLs within clusters and intent checks before merging</h2>
+<p>The check for competing URLs within clusters found no matches. No pair reached the threshold of 4 shared URLs, no clusters formed, and no openany.si page appeared in the captured top 10. Consequently, the check found no competing site URLs in a cluster and no candidates to rank for retention. The table’s only row explains the empty result. The check was completed and found no competition.</p>
+<p>Recurring external pages can help assess whether terms might share a page. An API blog post on alignify.co appeared for K1 “unified AI API” and K4 “AI API marketplace,” showing that one overview can cover both unified access and a marketplace. A video on youtube.com appeared for K4 and K8 “best AI API aggregator,” suggesting that one review can address both marketplace and aggregator searches. Each example accounts for just 1 shared URL (10%). The two pairs warrant closer scrutiny than the others, but matching intent remains unproven. The other 43 pairs had no observed overlap, including 9 that could not be compared because K6 “AI gateway” lacked data. There is insufficient evidence to merge or deliberately split these pages.</p>
+<p>Check intent in the following order before any consolidation. First, focus on the two pairs with observed overlap. For each keyword, examine the titles and snippets of 10 results. Determine whether each page promises a directory or list, or a comparison with recommendations. Domain and format alone cannot answer that question. Second, prioritize recurring pages with broad keyword coverage. Start with the more informative alignify.co blog post covering K1 and K4, followed by the video covering K4 and K8. Third, consider merging only when both terms lead to pages promising the same deliverable, such as the same list, selection criteria or conclusions. A platform directory and a comparative review should have separate pages. Fourth, once intent is clear, check the strength of the evidence. A single shared URL cannot justify consolidation on its own. Look for consistent overlap approaching 4 shared URLs in a fresh sample before acting.</p>
+<p>Two prerequisites remain. Collect K6 “AI gateway” again so the gateway terms K3, K6 and K7 can all be compared. Fill the remaining 9 searches through position 10 because 0% currently indicates only that the captured pages had no overlap. Until both conditions are met, keep all merge and split decisions pending. Use proposed paths for planning and leave the final page structure open.</p><h3 id="report-heading-16">Within-cluster URL review by lead keyword, URL, keywords covered, best rank and recommendation</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Lead keyword</th>
+<th>URL</th>
+<th>Keywords covered</th>
+<th>Best rank</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No matching records found</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-8">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 08</span><span>Search competitors and content platforms</span></div>
+<h2 id="report-heading-17">Search competitors and content platforms</h2>
+<p>Among the nine comparable queries, YouTube led with six appearances (66.67% coverage), followed by Reddit with four (44.44%). Both are content platforms. The third site, alignify.co, appeared for three queries (33.33%). It was the only independent site to span both API access and marketplaces. Digitalocean.com appeared twice (22.22%). Each of the other 62 sites appeared for just one query (11.11%). No single brand or official site dominated the top ten.</p>
+<p>No group of official product sites shared the lead. Vendor and technical sites such as api.unlimitedmodel.com, puppygraph.com, strac.io, aipricingcalc.com, artificialanalysis.ai, openrouter.ai and aimlapi.com each covered only one query, with no overlap across queries. Content platforms consistently appeared across searches for unified APIs, gateways and pricing through discussion threads, video tutorials and curated lists. Their reach reflects demand for discussion and instruction. It does not make them direct product competitors. Give readers practical integration steps, clear billing rules and comparisons they can reproduce. These meet the underlying need without copying the format of a video or forum post.</p>
+<p>One of the most frequently ranking pages was a YouTube video that appeared for both K4 “AI API marketplace” and K8 “best AI API aggregator”. The page alignify.co/blog/api appeared for K1 “unified AI API” and K4. Each pair shared one URL (10% overlap), too little to establish that the searches serve the same intent. Every other page appeared only once. The report separates YouTube and Reddit from other sites and lists recurring URLs separately so that platform reach does not inflate the apparent strength of individual pages. Coverage uses nine queries as its denominator. Each returned eight or nine valid URLs. K6 “AI gateway” is missing because the search returned no data. Competition for that query remains unknown.</p><h3 id="report-heading-18">Competing sites and content platforms by number of queries covered</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Site</th>
+<th>Type</th>
+<th>Keywords covered</th>
+<th>Coverage</th>
+<th>Queries</th>
+<th>Group</th>
+<th>Reference page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>youtube.com</td>
+<td>Content platform</td>
+<td>6</td>
+<td>66.67%</td>
+<td>unified AI API | AI API marketplace | pay as you go AI API | LLM gateway | best AI API aggregator | AI API pricing</td>
+<td>—</td>
+<td><a href="https://www.youtube.com/watch?v=cbsqRsSN0CM">www.youtube.com/watch</a></td>
+</tr>
+<tr>
+<td>reddit.com</td>
+<td>Content platform</td>
+<td>4</td>
+<td>44.44%</td>
+<td>AI API marketplace | pay as you go AI API | AI API pricing | compare LLM API providers</td>
+<td>—</td>
+<td><a href="https://www.reddit.com/r/learnmachinelearning/comments/1qhw2jm/top_5_opensource_ai_model_api_providers/">www.reddit.com/r/learnmachinelearning/comments/1qhw2jm/top_5_opensource_ai_model_api_providers/</a></td>
+</tr>
+<tr>
+<td>alignify.co</td>
+<td>Other site</td>
+<td>3</td>
+<td>33.33%</td>
+<td>unified AI API | multi model AI API | AI API marketplace</td>
+<td>—</td>
+<td><a href="https://alignify.co/blog/api">alignify.co/blog/api</a></td>
+</tr>
+<tr>
+<td>digitalocean.com</td>
+<td>Other site</td>
+<td>2</td>
+<td>22.22%</td>
+<td>best AI API aggregator | compare LLM API providers</td>
+<td>—</td>
+<td><a href="https://www.digitalocean.com/community/questions/what-is-the-best-ai-api-gateway">www.digitalocean.com/community/questions/what-is-the-best-ai-api-gateway</a></td>
+</tr>
+</tbody>
+</table></div><h3 id="report-heading-19">Recurring content pages</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Appearances</th>
+<th>Queries covered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://alignify.co/blog/api">alignify.co/blog/api</a></td>
+<td>2</td>
+<td>unified AI API | AI API marketplace</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/watch?v=y44Qgee7IIs">www.youtube.com/watch</a></td>
+<td>2</td>
+<td>AI API marketplace | best AI API aggregator</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-9">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 09</span><span>Page plan for new pages, updates, potential merges and pending decisions</span></div>
+<h2 id="report-heading-20">Page plan for new pages, updates, potential merges and pending decisions</h2>
+<p><strong>Decision summary</strong></p>
+<p>0 new pages, 0 updates, 0 merge reviews and 9 pending decisions. The search for K6 “AI gateway” failed, leaving nine rows in the page plan. No pair met the threshold of four shared URLs. The highest overlap was one URL (10%). All 45 pairs require review, so the evidence does not yet support creating a separate page or merging a term into an existing page. All nine terms are marked “Verify first” and “Pending”. Fill the evidence gaps before deciding whether to create or consolidate pages.</p>
+<p><strong>Why no term qualifies for a new page yet</strong></p>
+<p>A new page usually makes sense when a query shares few URLs with others, serves a distinct intent and has no suitable page on the site. Overlap was low. Of the 36 pairs with incomplete but comparable results, 34 showed 0% observed overlap and two showed 10%. Nine pairs involving K6 lacked evidence. Each of the nine usable searches returned only eight or nine unique URLs, and most intent votes were mixed. Just three terms showed relatively clear intent. K9 “AI API pricing” received nine pricing votes, K5 “pay as you go AI API” received six pricing votes and K8 “best AI API aggregator” received five comparison votes. No openany.si landing page appeared in the top ten. This leaves no observed URL to optimize or merge. The zero update count says nothing about the quality of existing pages. No group contained competing URLs, so there were no merge reviews.</p>
+<p><strong>Priorities by keyword</strong></p>
+<p>1. <strong>Start with K9 “AI API pricing”, the strongest candidate for a standalone page.</strong> All nine pages used pricing language, giving a high-confidence intent signal. No page overlapped with another query. K9 is the only primary keyword close to a final decision. Explain how costs break down and show calculations readers can reproduce.</p>
+<p>2. <strong>Evaluate K5 “pay as you go AI API” alongside K9.</strong> Six pricing votes give a clear signal, though weaker than K9. K5 shares a pricing theme with K9 and K10 but no ranking pages. Start with a pay-as-you-go section on the K9 page and monitor it. Revisit a standalone page if later searches reveal common pages.</p>
+<p>3. <strong>Decide whether K4 “AI API marketplace” and K8 “best AI API aggregator” need separate pages.</strong> This is the only pair in the same topic to share a URL, a YouTube video. K4 leans toward product discovery and K8 toward comparison. Use separate pages if K4 calls for a platform directory and K8 needs reviews and a decision table. Consider combining them only if both searches lead to the same list of platforms. This is the only pair that warrants a detailed merge decision at this stage.</p>
+<p>4. <strong>Confirm intent before drafting K1 “unified AI API”, K2 “multi model AI API”, K3 “AI API gateway”, K7 “LLM gateway” and K10 “compare LLM API providers”.</strong> K1 and K2 both concern API access. K1 split between product discovery and comparison with two votes each. K2 split between tutorials and pricing with two votes each. It remains unclear whether readers need integration examples or a comparison of solutions. K3 and K7 both concern gateways, with two and four votes respectively for conceptual explanations. Ranking snippets describe an AI gateway as the broader term and an LLM gateway as a proxy focused on model traffic. Decide whether one page can cover both before drafting overlapping pages. For K10, comparison received four votes and pricing three. Cross-reference K9 and defer a standalone page.</p>
+<p>5. <strong>Defer K6 “AI gateway”.</strong> Without search evidence, the plan offers no title, path or outline.</p>
+<p><strong>Content formats</strong></p>
+<p>For pricing (K5 and K9), explain billing units, quotas, rate limits, real cost examples and trade-offs with monthly plans. Include a comparison table with reproducible calculations. For marketplaces and aggregators (K4 and K8), provide selection criteria, a shortlist and a table of trade-offs. If the topics warrant separate pages, give the directory and review distinct roles. For gateways (K3 and K7), first establish whether readers want to understand the concept or select and integrate a product. Explain definitions and mechanics for the former, and provide a feature checklist and selection steps for the latter. The comparison topic (K10) needs data sources and an update schedule to distinguish it from the pricing page.</p>
+<p><strong>How to read the tables</strong></p>
+<p>Every path in the page plan is a proposed location. Openany.si has no corresponding URLs in this analysis and no pages in the top ten. Use these paths only if you decide to create the pages. Titles and outlines are drafts based on the signals for each primary keyword. The reference column records ranking evidence. For example, the K1 reference title emphasizes a unified gateway and the K8 reference highlights a list of aggregators. Use these pages to understand the results and write original content.</p>
+<p><strong>Decision criteria for the next check</strong></p>
+<p>After collecting K6, recalculate overlap for four sets of terms — K1/K2, K3/K7, K4/K8 and K5/K9/K10. Move a set with four or more shared URLs to merge review. If overlap stays at zero or one URL and one intent clearly leads the vote, mark the primary keyword for a new page. Until then, draft only the K9 pilot and keep the rest pending to avoid publishing duplicate pages that later need consolidation.</p><h3 id="report-heading-21">Page assignments by primary keyword, supporting keywords, group status, action, priority and proposed path</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Lead keyword</th>
+<th>Supporting keywords</th>
+<th>Group status</th>
+<th>Page action</th>
+<th>Priority</th>
+<th>Proposed path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unified AI API</td>
+<td>—</td>
+<td>Pending review</td>
+<td>Pending</td>
+<td>Verify first</td>
+<td>/unified-ai-api/</td>
+</tr>
+<tr>
+<td>multi model AI API</td>
+<td>—</td>
+<td>Pending review</td>
+<td>Pending</td>
+<td>Verify first</td>
+<td>/multi-model-ai-api/</td>
+</tr>
+<tr>
+<td>AI API gateway</td>
+<td>—</td>
+<td>Pending review</td>
+<td>Pending</td>
+<td>Verify first</td>
+<td>/ai-api-gateway/</td>
+</tr>
+<tr>
+<td>AI API marketplace</td>
+<td>—</td>
+<td>Pending review</td>
+<td>Pending</td>
+<td>Verify first</td>
+<td>/ai-api-marketplace/</td>
+</tr>
+<tr>
+<td>pay as you go AI API</td>
+<td>—</td>
+<td>Pending review</td>
+<td>Pending</td>
+<td>Verify first</td>
+<td>/pay-as-you-go-ai-api/</td>
+</tr>
+<tr>
+<td>LLM gateway</td>
+<td>—</td>
+<td>Pending review</td>
+<td>Pending</td>
+<td>Verify first</td>
+<td>/llm-gateway/</td>
+</tr>
+<tr>
+<td>best AI API aggregator</td>
+<td>—</td>
+<td>Pending review</td>
+<td>Pending</td>
+<td>Verify first</td>
+<td>/best-ai-api-aggregator/</td>
+</tr>
+<tr>
+<td>AI API pricing</td>
+<td>—</td>
+<td>Pending review</td>
+<td>Pending</td>
+<td>Verify first</td>
+<td>/ai-api-pricing/</td>
+</tr>
+<tr>
+<td>compare LLM API providers</td>
+<td>—</td>
+<td>Pending review</td>
+<td>Pending</td>
+<td>Verify first</td>
+<td>/compare-llm-api-providers/</td>
+</tr>
+</tbody>
+</table></div><h3 id="report-heading-22">Draft content plan with titles, H1s, page types, outlines and ranking references</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Title</th>
+<th>H1</th>
+<th>Type</th>
+<th>Content outline</th>
+<th>Ranking reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unified AI API — Use cases and examples</td>
+<td>unified AI API</td>
+<td>Overview</td>
+<td>Audience, use cases and implementation steps (unified AI API)</td>
+<td><a href="https://taalk.com/llm-api/">taalk.com/llm-api/</a></td>
+</tr>
+<tr>
+<td>multi model AI API — Use cases and examples</td>
+<td>multi model AI API</td>
+<td>Overview</td>
+<td>Audience, use cases and implementation steps (multi model AI API)</td>
+<td><a href="https://api.unlimitedmodel.com/">api.unlimitedmodel.com/</a></td>
+</tr>
+<tr>
+<td>AI API gateway — Use cases and examples</td>
+<td>AI API gateway</td>
+<td>Overview</td>
+<td>Audience, use cases and implementation steps (AI API gateway)</td>
+<td><a href="https://www.puppygraph.com/learn/ai-gateway">www.puppygraph.com/learn/ai-gateway</a></td>
+</tr>
+<tr>
+<td>AI API marketplace — Use cases and examples</td>
+<td>AI API marketplace</td>
+<td>Product discovery</td>
+<td>Audience, use cases and implementation steps (AI API marketplace)</td>
+<td><a href="https://www.reddit.com/r/learnmachinelearning/comments/1qhw2jm/top_5_opensource_ai_model_api_providers/">www.reddit.com/r/learnmachinelearning/comments/1qhw2jm/top_5_opensource_ai_model_api_providers/</a></td>
+</tr>
+<tr>
+<td>pay as you go AI API — Usage costs and limits</td>
+<td>pay as you go AI API</td>
+<td>Pricing</td>
+<td>Billing units, quotas and a worked cost comparison (pay as you go AI API)</td>
+<td><a href="https://dev.to/truelane/how-i-cut-ai-api-costs-by-65-a-freelance-devs-2026-guide-p3o">dev.to/truelane/how-i-cut-ai-api-costs-by-65-a-freelance-devs-2026-guide-p3o</a></td>
+</tr>
+<tr>
+<td>LLM gateway — Use cases and examples</td>
+<td>LLM gateway</td>
+<td>Overview</td>
+<td>Audience, use cases and implementation steps (LLM gateway)</td>
+<td><a href="https://www.strac.io/blog/best-llm-gateway">www.strac.io/blog/best-llm-gateway</a></td>
+</tr>
+<tr>
+<td>best AI API aggregator — Choosing by use case</td>
+<td>best AI API aggregator</td>
+<td>Comparison</td>
+<td>Selection criteria, tradeoffs and a decision table (best AI API aggregator)</td>
+<td><a href="https://www.sidetool.co/post/ai-aggregators-bringing-the-best-ai-solutions-in-one-place/">www.sidetool.co/post/ai-aggregators-bringing-the-best-ai-solutions-in-one-place/</a></td>
+</tr>
+<tr>
+<td>AI API pricing — Usage costs and limits</td>
+<td>AI API pricing</td>
+<td>Pricing</td>
+<td>Billing units, quotas and a worked cost comparison (AI API pricing)</td>
+<td><a href="https://aipricingcalc.com/">aipricingcalc.com/</a></td>
+</tr>
+<tr>
+<td>compare LLM API providers — Choosing by use case</td>
+<td>compare LLM API providers</td>
+<td>Comparison</td>
+<td>Selection criteria, tradeoffs and a decision table (compare LLM API providers)</td>
+<td><a href="https://artificialanalysis.ai/leaderboards/providers">artificialanalysis.ai/leaderboards/providers</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-10">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 10</span><span>Internal links and order of work</span></div>
+<h2 id="report-heading-23">Internal links and order of work</h2>
+<p>Only two URLs appeared across queries, both in ungrouped pairs. All four link suggestions below require review before publication. K1 “unified AI API” and K4 “AI API marketplace” share one external blog post, alignify.co/blog/api. The marketplace page could link to a child page on unified access, with a return link. K4 and K8 “best AI API aggregator” share one YouTube video. The marketplace and comparison pages could link to each other. All source and destination paths are proposals. The site currently has no matching URLs and no owned pages appeared in the results. Both linking ideas depend on building the pages and confirming their intent.</p>
+<p><strong>Choosing a hub</strong></p>
+<p>Wait for intent validation before selecting a hub. If people use K4 to start choosing a platform, it would make a good marketplace hub. Use K1 for unified access and K8 for aggregator comparisons, linking both child pages back to the hub. If K4 and K8 serve the same intent, combine them and discard all four suggestions. Avoid creating two interlinked pages in advance. There is no shared URL evidence for the gateway terms K3 “AI API gateway”, K6 “AI gateway” and K7 “LLM gateway”, so defer a gateway hub. The pricing terms K5 “pay as you go AI API”, K9 “AI API pricing” and K10 “compare LLM API providers” also share zero observed URLs. Only K9 has clear enough intent for a standalone pilot, with pricing language on all nine pages. For now, use K5 and K10 as sections and anchor text on that page.</p>
+<p><strong>Order of work</strong></p>
+<p>1. Resolve uncertain groups first. Collect K6 and review shared URLs and intent votes for K1/K2, K3/K7, K4/K8 and K5/K9/K10. This determines the final page count.</p>
+<p>2. Pilot the K9 pricing page with a pay-as-you-go section for K5. Monitor whether the two terms compete for the same results.</p>
+<p>3. Check whether K4 and K8 serve different needs before deciding on one or two marketplace pages. Activate the proposed hub and child links only after that review.</p>
+<p>4. Build the gateway content for K3 and K7 and plan contextual links to the pricing page.</p>
+<p>5. Complete the links back to the hub and standardize anchor wording across pages.</p>
+<p><strong>Follow-up checks</strong></p>
+<p>After each step, measure shared URL counts, intent votes, site rankings and landing pages again using the same denominator. Until K6 and the missing tenth positions for the other searches are available, 0% means there is no evidence of overlap yet. Before publishing each link, verify that the source and destination answer distinct needs to avoid diluting closely related pages. Mobile results were outside the scope of this check. Test for additional mobile navigation paths separately.</p><h3 id="report-heading-24">Cross-group link suggestions (one shared URL per pair, all pending intent review)</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Proposed source</th>
+<th>Proposed destination</th>
+<th>Anchor text</th>
+<th>Action</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hub to child page</td>
+<td>/ai-api-marketplace/</td>
+<td>/unified-ai-api/</td>
+<td>unified AI API</td>
+<td>Review</td>
+<td><a href="https://alignify.co/blog/api">alignify.co/blog/api</a></td>
+</tr>
+<tr>
+<td>Back to hub</td>
+<td>/unified-ai-api/</td>
+<td>/ai-api-marketplace/</td>
+<td>AI API marketplace</td>
+<td>Review</td>
+<td><a href="https://alignify.co/blog/api">alignify.co/blog/api</a></td>
+</tr>
+<tr>
+<td>Hub to child page</td>
+<td>/ai-api-marketplace/</td>
+<td>/best-ai-api-aggregator/</td>
+<td>best AI API aggregator</td>
+<td>Review</td>
+<td><a href="https://www.youtube.com/watch?v=y44Qgee7IIs">www.youtube.com/watch</a></td>
+</tr>
+<tr>
+<td>Back to hub</td>
+<td>/best-ai-api-aggregator/</td>
+<td>/ai-api-marketplace/</td>
+<td>AI API marketplace</td>
+<td>Review</td>
+<td><a href="https://www.youtube.com/watch?v=y44Qgee7IIs">www.youtube.com/watch</a></td>
+</tr>
+</tbody>
+</table></div><p><a href="mapping.csv">mapping.csv</a></p><p><a href="matrix.csv">matrix.csv</a></p><p><a href="pairs.csv">pairs.csv</a></p><p><a href="pages.csv">pages.csv</a></p><p><a href="page-plan.csv">page-plan.csv</a></p><p><a href="risks.csv">risks.csv</a></p><p><a href="hosts.csv">hosts.csv</a></p><p><a href="recurring.csv">recurring.csv</a></p><p><a href="links.csv">links.csv</a></p>
+</section>
+      </article>
+      <section class="source-register" id="source-register">
+        <header class="page-masthead">
+          <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+          <span class="page-descriptor">B2A Gateway</span>
+        </header>
+        <div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Appendix</span></div>
+        <h2>Source appendix</h2>
+        <ol><li><a href="https://taalk.com/llm-api/">taalk.com/llm-api/</a></li>
+<li><a href="https://api.unlimitedmodel.com/">api.unlimitedmodel.com/</a></li>
+<li><a href="https://www.puppygraph.com/learn/ai-gateway">www.puppygraph.com/learn/ai-gateway</a></li>
+<li><a href="https://www.reddit.com/r/learnmachinelearning/comments/1qhw2jm/top_5_opensource_ai_model_api_providers/">www.reddit.com/r/learnmachinelearning/comments/1qhw2jm/top_5_opensource_ai_model_api_providers/</a></li>
+<li><a href="https://dev.to/truelane/how-i-cut-ai-api-costs-by-65-a-freelance-devs-2026-guide-p3o">dev.to/truelane/how-i-cut-ai-api-costs-by-65-a-freelance-devs-2026-guide-p3o</a></li>
+<li><a href="https://www.strac.io/blog/best-llm-gateway">www.strac.io/blog/best-llm-gateway</a></li>
+<li><a href="https://www.sidetool.co/post/ai-aggregators-bringing-the-best-ai-solutions-in-one-place/">www.sidetool.co/post/ai-aggregators-bringing-the-best-ai-solutions-in-one-place/</a></li>
+<li><a href="https://aipricingcalc.com/">aipricingcalc.com/</a></li>
+<li><a href="https://artificialanalysis.ai/leaderboards/providers">artificialanalysis.ai/leaderboards/providers</a></li>
+<li><a href="https://alignify.co/blog/api">alignify.co/blog/api</a></li>
+<li><a href="https://www.youtube.com/watch?v=y44Qgee7IIs">www.youtube.com/watch</a></li>
+<li><a href="https://www.youtube.com/watch?v=cbsqRsSN0CM">www.youtube.com/watch</a></li>
+<li><a href="https://www.digitalocean.com/community/questions/what-is-the-best-ai-api-gateway">www.digitalocean.com/community/questions/what-is-the-best-ai-api-gateway</a></li></ol>
+      </section>
+    </div>
+    <section class="closing-page" id="closing-page" aria-labelledby="closing-title" lang="en">
+      <div class="closing-content">
+        <h2 id="closing-title">About OpenAny</h2>
+        <p>Give your agent access to models, data APIs, and tools to get real work done.</p>
+        <p class="closing-value">More capabilities. One key. Pay per use. No subscriptions.</p>
+        <p>One API key. One shared balance. Connect via MCP or REST.</p>
+        <ul class="closing-capabilities" aria-label="OpenAny capabilities">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z M9 13a4.5 4.5 0 0 0 3-4 M12 13h4m-4 5h6a2 2 0 0 1 2 2v1M12 8h8m-4 0V5a2 2 0 0 1 2-2"/></svg>Models</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1m8 0h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>Data APIs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Tools</li>
+        </ul>
+        <nav class="closing-links" aria-label="Explore OpenAny">
+          <a href="https://openany.si/">openany.si <span aria-hidden="true">↗</span></a>
+          <a href="https://openany.si/market/">Explore Market <span aria-hidden="true">→</span></a>
+          <a href="https://openany.si/docs/">Read Docs <span aria-hidden="true">→</span></a>
+        </nav>
+        <div class="closing-handoff">
+          <div>
+            <span class="closing-handoff-label">Give this to your agent</span>
+            <code id="openany-agent-instruction">Read https://openany.si/SKILL.md and connect OpenAny.</code>
+          </div>
+          <button class="print-button closing-copy" type="button" aria-label="Copy OpenAny agent instruction">Copy</button>
+        </div>
+        <p class="closing-contact">Questions? <a href="mailto:team@openany.si">team@openany.si</a> <span class="closing-copy-status" role="status"></span></p>
+      </div>
+    </section>
+  </main>
+  <footer class="report-footer"><span>Report</span><a href="#report-cover">Back to cover ↑</a></footer>
+  <script>
+    const contents = document.querySelector('.contents');
+    const nav = contents.querySelector('nav');
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    let activeLink;
+    const syncCurrentChapter = () => {
+      const current = links.findLast((link) => document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top <= 160);
+      if (current === activeLink) return;
+      activeLink?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current', 'location');
+      activeLink = current;
+    };
+    const mobile = matchMedia('(max-width: 899px)');
+    const syncContents = () => { contents.open = !mobile.matches; };
+    syncContents();
+    mobile.addEventListener('change', syncContents);
+    contents.addEventListener('click', (event) => {
+      if (mobile.matches && event.target.closest('a[href^="#"]')) contents.open = false;
+    });
+    window.addEventListener('scroll', syncCurrentChapter, { passive: true });
+    syncCurrentChapter();
+    document.querySelector('#print-report').addEventListener('click', () => window.print());
+    document.querySelector('.closing-copy').addEventListener('click', async () => {
+      const command = document.getElementById('openany-agent-instruction');
+      const status = document.querySelector('.closing-copy-status');
+      try {
+        await navigator.clipboard.writeText(command.textContent);
+        status.textContent = 'Copied.';
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(command);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Copy the selected text.';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>AI Overview · Best AI API platforms</title>
+  <style>
+    :root {
+      --blue: #0047ff;
+      --ink: #12161d;
+      --body: #414b5a;
+      --muted: #5d6777;
+      --line: #e2e6ed;
+      --soft: #f6f8fa;
+      --inset: 64px;
+      --mono: ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    body { margin: 0; background: #f2f4f7; color: var(--body); font: 16px/26px system-ui, sans-serif; }
+    :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    a { color: var(--blue); text-underline-offset: 4px; overflow-wrap: anywhere; }
+    h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+    h1 { margin: 0; font-size: 44px; line-height: 54px; }
+    h2 { margin: 0 0 20px; font-size: 26px; line-height: 36px; }
+    h3 { margin: 24px 0 8px; font-size: 18px; line-height: 28px; }
+    h4, h5, h6 { margin: 20px 0 8px; font-size: 16px; line-height: 24px; }
+    p, ol, ul { margin: 0 0 16px; }
+    ol, ul { padding-inline-start: 24px; }
+    li + li { margin-top: 4px; }
+    :is(.report-header, main, .report-footer) {
+      width: min(100%, 1040px);
+      margin-inline: auto;
+      background: white;
+      border-inline: 1px solid var(--line);
+    }
+    :is(.report-header, .cover, .executive-summary, .report-layout, .closing-page, .report-footer) {
+      padding-inline: var(--inset);
+    }
+    .report-header, .report-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 64px;
+      padding-block: 12px;
+    }
+    .report-header { border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+    .brand-link { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
+    .brand-link img { display: block; flex-shrink: 0; }
+    .brand-accent { color: var(--blue); }
+    .page-descriptor { margin-inline-start: auto; color: var(--muted); font: 12px/20px var(--mono); }
+    .print-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: white;
+      color: var(--body);
+      font: 500 14px/20px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .print-button:hover { background: var(--soft); }
+    .cover, .closing-page { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .cover { min-height: min(680px, calc(100svh - 64px)); padding-block: 64px 24px; }
+    .cover-content { margin-block: auto; }
+    .cover-meta { margin: 28px 0 0; color: var(--muted); font-size: 14px; line-height: 22px; }
+    .cover-meta time { display: block; color: var(--ink); font-family: var(--mono); }
+    .cover-bottom {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      width: 100%; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+      font-size: 14px; line-height: 22px;
+    }
+    .executive-summary { padding-block: 32px; background: var(--soft); border-block: 1px solid var(--line); }
+    .executive-summary > :last-child { margin-bottom: 0; }
+    .seo-scorecard { margin-bottom: 20px; }
+    .seo-score + .seo-score { margin-top: 16px; }
+    .seo-score h3 { margin: 0 0 4px; }
+    .seo-score h3 strong { color: var(--blue); white-space: nowrap; }
+    .seo-score p { margin-bottom: 4px; overflow-wrap: anywhere; }
+    .seo-score details { margin-top: 4px; }
+    .seo-scorecard > p { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+    .report-layout { position: relative; padding-top: 32px; }
+    .report-sidebar { margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .print-contents { display: none; }
+    .contents summary { padding: 12px 8px; color: var(--body); font: 500 12px/20px system-ui, sans-serif; cursor: pointer; }
+    :is(.contents, .print-contents) ol { list-style: none; margin: 0 0 8px; padding: 0; }
+    :is(.contents, .print-contents) li + li { margin-top: 0; }
+    .contents nav a, .print-contents a {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: 10px;
+      padding: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 18px;
+      text-decoration: none;
+    }
+    .contents nav a:is(:hover, :focus-visible, [aria-current="location"]) { background: #edf2ff; color: var(--blue); }
+    .nav-number { font: 10px/18px var(--mono); }
+    .back-cover { display: inline-block; margin: 16px 8px 8px; color: var(--muted); font-size: 12px; line-height: 18px; text-decoration: none; }
+    .back-cover:hover { text-decoration: underline; }
+    .chapter { padding-bottom: 32px; }
+    .chapter + .chapter { padding-top: 24px; border-top: 1px solid var(--line); }
+    .page-masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 44px;
+      margin-bottom: 24px;
+      padding-block: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-masthead .brand-link { color: var(--muted); font-size: 14px; line-height: 20px; }
+    .page-masthead .page-descriptor { font-size: 10px; }
+    .chapter-kicker { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; color: var(--muted); font-size: 12px; line-height: 20px; }
+    .chapter-number { flex-shrink: 0; color: var(--blue); font: 10px/20px var(--mono); }
+    .report-body, .source-register { min-width: 0; overflow-wrap: anywhere; }
+    .source-register { padding-block: 28px 40px; border-top: 1px solid var(--line); }
+    .source-register li { padding-block: 8px; border-bottom: 1px solid var(--line); }
+    blockquote { margin: 24px 0; padding-inline-start: 16px; border-inline-start: 2px solid #c5cfdf; color: var(--muted); }
+    pre, code { font: 14px/22px var(--mono); background: var(--soft); }
+    code { padding: 2px 4px; }
+    pre { padding: 16px; overflow: auto; }
+    pre code { padding: 0; }
+    .table-frame { margin: 24px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; }
+    th, td { min-width: 88px; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { text-align: start; color: var(--ink); background: var(--soft); }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .closing-page { min-height: min(520px, 80svh); padding-block: 40px; border-top: 1px solid var(--line); }
+    .closing-content { width: 100%; }
+    .closing-content h2 { margin-bottom: 16px; }
+    .closing-value { margin-bottom: 8px; color: var(--ink); font-weight: 600; }
+    .closing-capabilities, .closing-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+    .closing-capabilities { margin: 24px 0 28px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+    .closing-capabilities li { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+    .closing-capabilities svg { width: 16px; height: 16px; }
+    .closing-links { padding-top: 16px; margin-bottom: 12px; border-top: 1px solid var(--line); font-size: 12px; }
+    .closing-links a:first-child { font-size: 14px; }
+    .closing-handoff {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+      padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft);
+    }
+    .closing-handoff > div { min-width: 0; overflow-wrap: anywhere; }
+    .closing-handoff-label { display: block; color: var(--muted); font: 12px/20px var(--mono); text-transform: uppercase; }
+    .closing-handoff code { padding: 0; background: none; font-size: 12px; }
+    .closing-copy { color: var(--blue); }
+    .closing-contact { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .report-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 22px; }
+    @media screen and (min-width: 900px) {
+      :is(.report-header, main, .report-footer) {
+        width: min(1040px, calc(100% - 212px));
+        margin-left: max(196px, calc((100% - 1040px) / 2));
+      }
+      .report-sidebar { position: absolute; inset: 32px auto 0 -180px; width: 160px; margin: 0; border: 0; }
+      .contents { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: thin; }
+      .contents summary { list-style: none; }
+      .contents summary::-webkit-details-marker { display: none; }
+    }
+    @media screen and (max-width: 1100px) { :root { --inset: 40px; } }
+    @media screen and (max-width: 760px) {
+      :root { --inset: 24px; }
+      h1 { font-size: 34px; line-height: 44px; }
+      h2 { font-size: 24px; line-height: 32px; }
+      .cover { min-height: min(560px, calc(100svh - 64px)); padding-top: 40px; }
+      .report-layout { padding-top: 12px; }
+    }
+    @media screen and (max-width: 360px) { .report-header .page-descriptor { display: none; } }
+    @page {
+      size: A4;
+      margin: 16mm;
+      @top-left { content: "OpenAny"; font: 500 8pt/12pt system-ui, sans-serif; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+      @top-center { content: ""; border-bottom: 1px solid #e2e6ed; }
+      @top-right { content: "B2A Gateway"; font: 8pt/12pt ui-monospace, monospace; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+    }
+    @media print {
+      :root { --inset: 0; }
+      body { background: white; font-size: 12pt; line-height: 18pt; }
+      main { width: 100%; border: 0; }
+      .report-header, .report-footer, .report-sidebar, .cover-bottom, .closing-copy, .closing-copy-status, .page-masthead { display: none; }
+      .cover { min-height: 244mm; padding: 0; break-after: page; }
+      .executive-summary { background: white; padding-block: 0; border: 0; break-after: page; }
+      .report-layout { padding-top: 0; }
+      .print-contents { display: block; break-after: page; }
+      .chapter, .source-register { padding-block: 16px; }
+      .chapter-kicker, h2, h3, h4 { break-after: avoid; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+      .table-frame { overflow: visible; }
+      th, td { min-width: 0; }
+      pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+      .closing-page { min-height: 240mm; border: 0; break-before: page; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="report-header">
+    <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAGPUlEQVR4nO2bS2/TShiGPxfBolya8wvI2YHExRUCiQVqz5INlxUgFqT8gRrEhtVpxYIl6RYBbVdskE4X7JsKIUACNf0FDeoPOK56WfRmni+t2zixE9sZp0nVRxrP66TKzPfON/aM01iSMTnY3t4eotic2pZl5TzPy4tIXoJUeK/Cey66fOLECS1zLnCeGRbFOKdPn7apnlCGCUh1ajClTFUSkem1tTXVRjFmAAOd29zcfOJ5nsNpXrKhgiHFkydPTpMYLudtY1HagrhzGxsbo3TMIfgcL2UObbm0VTx16tQEPri8lJq2DCDVNc2LdCZH3XHUCCqHqTFNnQqLkhgGPU+6T3qeNyxdAEaUmBYjJENFEpLYgLNnz97b2dmZ9A5p1KPABLevr29kZWVlhtPYJDKAlJ/0PK8gXQxGFJkSz5CxiG1ALwTvgwlTmDCCbIlFaUl/f/9/VPcovcTM+vr6feqmtDSgl0a+njiZYFEi6eXgfTBhAhMcZCiRBujVnvW7pn7Pw57iftTdIdSAvfv8PKOf47TnIQtc1gmDYeuEUANI/VmvSxY5psCEElPhH2QAixKA4AsEP4k8cmDCCCZMSQ0BA0h93dEtekck9evBAJ0KfzMVXE6rBAzgfj8mIv9SjEPjsrq6igpCxnHsKOOsD8Zkj30DGPxMR79bDKAfgSzYN4COOAT/BpmaDx8+yNOnT1GN0HBXGKDQl2dcC4rIAwNI/0WqvKTk7du38vjxY1R4UDSayAD923Pnzgk7T87MQl/KGDCIFIuinbAZ/XlkKmqD9+EzOR5Ao9Wg6qn/O4XOcdxlYGBAtra2UGahP4O0U/YNKGLAKDIxFy5ckF+/fqEa4XM57kKDsQygUxyDcHkSrk8oc9CfCdpyfAN01WcjU3H9+nUplUpSD58pZ86cQVUbbGoADzOE5SoqHP/vTEF/qtPAwl19qPk/r7VFKxNoMNKAqPeUz58/y4MHD1Dm4aHqX5bJTY9t2/L161dUEDWBdkKD1NejRl6n19LSEiobdJNkcfUfE4OLn6hMSIpmRgcYVwNmEHcpxrhy5Yp8+/YNlQ69/ZGVqGxh6k1bOF0iRYc4N0raTKA/HDsDBsxpBiyi85IQ5g/H5ly7dk1mZ2dR8dCRT0vKjKmoAR4iMdxCOHYPaTPn2IBjA44N6K+IyHmKcW7fvi2fPn1CtYY7UXXF2GF+Z3Yb1OWrPh9ICv3h2Bn826DxhdCdO3fk48ePqHR0ygQMmFYDxsTgUjjtyNfTIRPGjW6GooJnilU3PWGboVu3bsmXL19QjWRtAou5+8a2ww8fPpT379+jgugjLQ2edAs1QIO8ceNG6IpRjcvywljdDlNrJ8o0dhWZikePHsm7d+9QQfzglWYGKJcvX5bv37+jgtCvTEygPwvcym3fgCINjSITc+nSJfnx4wcqSG3wCg02NUCJ+iz6ZtwE+jOBAY5vgE0j88hUvHjxQsbHx1G78FkNHabBlgYoFy9elJ8/f6IOqP8bE9CfQQwoW+gq3A0q0saC6Pnz5/Lq1StUeIdpMJYBSq0JYe+3C31ZIHgbKfsG0JDDyL1Bpubly5fy+vVrVCM0GtsA5ebNm209VGkGfXmGAUXkgQHcDPSrsQomDHBqHBpNZEBW0I9lvhrL882Yy+mBAQrTYEwMLopqoeGuMADCvxxVSIJMs+CwYRACo68EDFAYkQIGTCKPHBjQ/B8kfDChhAlDyCMDwc8R/LDUEWoAMyHPVChjwpGYCgSvqW+7cf9JSmEVZ2yTdNjopodvn2aQDUQaoDAVimTBKLJnYfQnSH0HGUpTAxRMmMKEJ8ieg+CnCb4gTWhpgML6YIbqLqVniBO8EssApZcyIW7wSmwDFEzo+msCwTed8/UkMkDRuwN7fc2GAU67BgJf7uvrK0Rd7aNIbICyt05QE4Y4PXQIfo77fCHsPt+KVAb4MCUKsvuzuUPJBgJfpnJI+SlJSVsGKGSDPlR16IzTKSNoa5m29IeTRRd4KTVtG+CDD7qTLNAxh9PzFOMQ+ALVFOk+Rdwuum2MGVALU8OmKsjuj6evUqdmL+iSEDipXqY2SiYG1EJi5NhTDFNsgsmLSB5T8tKYJb8ty6qISIX3K6zf9efzJQba5bXM+ANYj+C8rSQqKQAAAABJRU5ErkJggg==" width="20" height="20" alt="">
+      <span>Open<span class="brand-accent">Any</span></span>
+    </a>
+    <span class="page-descriptor">B2A Gateway</span>
+    <button class="print-button" id="print-report" type="button" title="Print / PDF" aria-label="Print report or save as PDF">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path>
+        <rect x="6" y="14" width="12" height="8" rx="1"></rect>
+      </svg>
+      <span>Print / PDF</span>
+    </button>
+  </header>
+  <main id="report-cover">
+    <section class="cover" aria-labelledby="ai-overview-best-ai-api-platforms">
+      <div class="cover-content">
+        <h1 id="ai-overview-best-ai-api-platforms">AI Overview · Best AI API platforms</h1>
+        <p class="cover-meta">Generated (UTC) <time datetime="2026-12-15">2026-12-15</time></p>
+      </div>
+      <div class="cover-bottom">
+        <a href="#executive-summary">Executive summary ↓</a>
+        <a href="https://openany.si" target="_blank" rel="noopener noreferrer">openany.si</a>
+      </div>
+    </section>
+    <section class="executive-summary" id="executive-summary">
+      <h2>Executive summary</h2>
+      <p>Alignify earned the first citation from organic position eight. Seven of the eleven cited pages also appeared among the 19 organic results available for comparison.</p>
+    </section>
+    <div class="report-layout">
+      <aside class="report-sidebar">
+        <details class="contents" open>
+          <summary>In this report</summary>
+          <nav aria-label="In this report"><ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Search snapshot</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Answer structure</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Cited pages</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Organic results</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Ranking overlap</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Target visibility</span></a></li>
+<li><a href="#chapter-7"><span class="nav-number" aria-hidden="true">07</span><span class="nav-title">Competing sites</span></a></li>
+<li><a href="#chapter-8"><span class="nav-number" aria-hidden="true">08</span><span class="nav-title">Evidence and formats</span></a></li>
+<li><a href="#chapter-9"><span class="nav-number" aria-hidden="true">09</span><span class="nav-title">GEO action plan</span></a></li>
+<li><a href="#chapter-10"><span class="nav-number" aria-hidden="true">10</span><span class="nav-title">Scope and limits</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source register</span></a></li></ol></nav>
+          <a class="back-cover" href="#report-cover">↑ Back to cover</a>
+        </details>
+      </aside>
+      <nav class="print-contents" aria-label="In this report">
+        <h2>In this report</h2>
+        <ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Search snapshot</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Answer structure</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Cited pages</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Organic results</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Ranking overlap</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Target visibility</span></a></li>
+<li><a href="#chapter-7"><span class="nav-number" aria-hidden="true">07</span><span class="nav-title">Competing sites</span></a></li>
+<li><a href="#chapter-8"><span class="nav-number" aria-hidden="true">08</span><span class="nav-title">Evidence and formats</span></a></li>
+<li><a href="#chapter-9"><span class="nav-number" aria-hidden="true">09</span><span class="nav-title">GEO action plan</span></a></li>
+<li><a href="#chapter-10"><span class="nav-number" aria-hidden="true">10</span><span class="nav-title">Scope and limits</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source register</span></a></li></ol>
+      </nav>
+      <article class="report-body" id="report-body">
+        <section class="chapter" id="chapter-1">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 01</span><span>Search snapshot</span></div>
+<h2 id="search-snapshot">Search snapshot</h2>
+<p>Google cited the Alignify platform comparison first. The same page held organic position eight.</p><h3 id="google-desktop">Google desktop</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Result</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Query</td>
+<td>best AI API platforms</td>
+<td>US English</td>
+</tr>
+<tr>
+<td>Captured</td>
+<td>December 15, 2026</td>
+<td>02:10 UTC</td>
+</tr>
+<tr>
+<td>Organic pages</td>
+<td>19 of 20 requested</td>
+<td>Partial capture</td>
+</tr>
+<tr>
+<td>AI Overview</td>
+<td>Shown</td>
+<td>11 sources</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-2">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 02</span><span>Answer structure</span></div>
+<h2 id="answer-structure">Answer structure</h2>
+<p>The answer starts with direct providers and routing services, then distinguishes latency and media use cases. It ends with a comparison by use case.</p><h3 id="buyer-decisions">Buyer decisions</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Examples</th>
+<th>Decision criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct model access</td>
+<td>OpenAI, Anthropic, Google Gemini</td>
+<td>Model availability and tooling</td>
+</tr>
+<tr>
+<td>Multi-model access</td>
+<td>OpenRouter</td>
+<td>Routing across providers</td>
+</tr>
+<tr>
+<td>Low latency</td>
+<td>Groq</td>
+<td>Response speed</td>
+</tr>
+<tr>
+<td>Media generation</td>
+<td>fal.ai and Replicate</td>
+<td>Supported media formats</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-3">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 03</span><span>Cited pages</span></div>
+<h2 id="cited-pages">Cited pages</h2>
+<p>All 11 source links resolved to identifiable URLs. Page and site positions use the organic results from this search. A dash marks missing evidence.</p><h3 id="citation-order">Citation order</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Page</th>
+<th>Host</th>
+<th>Page rank</th>
+<th>Site rank</th>
+<th>Sections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://alignify.co/tools/api">Best LLM API Platforms (2026): Multi-Model, Low-Cost Access</a></td>
+<td>alignify.co</td>
+<td>8</td>
+<td>8</td>
+<td>1, 2, 5, 6, 8, 9, 11</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://www.kunalganglani.com/blog/claude-api-vs-openai-api-2026">Claude API vs OpenAI API: Pricing, Limits &#x26; Dev Experience</a></td>
+<td>kunalganglani.com</td>
+<td>—</td>
+<td>—</td>
+<td>1, 3</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://www.simplilearn.com/claude-vs-gemini-article">Claude vs Gemini: Features, Pricing, and Accuracy Review</a></td>
+<td>simplilearn.com</td>
+<td>—</td>
+<td>—</td>
+<td>1, 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://www.coursera.org/articles/chatgpt-api">ChatGPT API: How to Add AI Features to Your App and Security ...</a></td>
+<td>coursera.org</td>
+<td>—</td>
+<td>—</td>
+<td>3</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://acceleratedlogicai.com/blog/best-free-ai-api-key-providers/">Free AI API Providers in 2026… - Accelerated Logic AI</a></td>
+<td>acceleratedlogicai.com</td>
+<td>6</td>
+<td>6</td>
+<td>3, 9, 11</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://www.youtube.com/watch?v=OOCQ5thbv1w">Best Free AI APIs in 2026: 6 Options Compared (Real Limits)</a></td>
+<td>youtube.com</td>
+<td>2</td>
+<td>2</td>
+<td>6, 9, 11</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://www.saashub.com/best-api-software">Best API Products in 2026 - SaaSHub</a></td>
+<td>saashub.com</td>
+<td>1</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://www.cerebras.ai/inference">Fastest AI Inference Cloud and API - Cerebras</a></td>
+<td>cerebras.ai</td>
+<td>—</td>
+<td>—</td>
+<td>9</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://medium.com/@AI_Machine_Learning/top-10-artificial-intelligence-apis-to-consider-for-2020-c0fea4b6bbe3">Top 10 Artificial Intelligence APIs to Consider for 2020 - Medium</a></td>
+<td>medium.com</td>
+<td>3</td>
+<td>3</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://aichief.com/ai-development-tools/ai-api-design-tools/">Best AI API Design Tools in 2026 (Reviewed &#x26; Ranked)</a></td>
+<td>aichief.com</td>
+<td>5</td>
+<td>5</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://truelist.io/blog/api-integration-platforms">7 Best API Integration Platforms for 2025 (A Deep Dive)</a></td>
+<td>truelist.io</td>
+<td>13</td>
+<td>13</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div><h3 id="source-excerpts">Source excerpts</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Format</th>
+<th>Excerpt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>comparison</td>
+<td># Provider-direct APIs (Type I). Multi-provider routers (Type II). OpenRouter is the flagship — a single API key gives access to 400+ models across 60+ providers w...</td>
+</tr>
+<tr>
+<td>2</td>
+<td>comparison</td>
+<td>I'd pick Claude API if you're running long-context document pipelines or complex multi-step coding workflows — Claude Sonnet 4.6 handles 200K-token contexts withou...</td>
+</tr>
+<tr>
+<td>3</td>
+<td>comparison</td>
+<td>For developers asking “Best AI for coding 2026 Claude Gemini,” the answer depends on whether you prioritize speed or structured reasoning. For enterprises evaluati...</td>
+</tr>
+<tr>
+<td>4</td>
+<td>guide</td>
+<td>ChatGPT's application programming interface (API) is a way to integrate the LLM's functionality into your application or website. ...</td>
+</tr>
+<tr>
+<td>5</td>
+<td>guide</td>
+<td>Quick comparison | Option | Good fit | What to verify | | --- | --- | --- | | Google Gemini API | Getting started with a hosted AP...</td>
+</tr>
+<tr>
+<td>6</td>
+<td>video</td>
+<td>which free AI API should you use i checked six of them on their own docs and pricing pages. here's what each one really gives you ...</td>
+</tr>
+<tr>
+<td>7</td>
+<td>directory</td>
+<td>- BatchML BatchML is a batch inference API on Google Cloud Marketplace for audio transcription, document OCR, text embeddings and ...</td>
+</tr>
+<tr>
+<td>8</td>
+<td>product</td>
+<td>Unmatched Speed in Action * Inkling 2 Small. 2,000 Tokens/s. * Kimi K3.1. 2,000 Tokens/s. * QWEN 3.8 27B. Financial Report Analysi...</td>
+</tr>
+<tr>
+<td>9</td>
+<td>community</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10</td>
+<td>comparison</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11</td>
+<td>comparison</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-4">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 04</span><span>Organic results</span></div>
+<h2 id="organic-results">Organic results</h2>
+<p>The first three pages all received citations. Alignify owns the tracked result at position eight.</p><h3 id="ranking-pages">Ranking pages</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Page</th>
+<th>Host</th>
+<th>Snippet</th>
+<th>Citations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://www.saashub.com/best-api-software">Best API Products in 2026</a></td>
+<td>saashub.com</td>
+<td>Nov 26, 2026 — Design, debug, test, and mock APIs locally, Regrouping the best AI APIs for 10mn integration in your code. WunderGraph Save 2-4 weeks Interface ...</td>
+<td>7</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://www.youtube.com/watch?v=OOCQ5thbv1w">Best Free AI APIs in 2026: 6 Options Compared (Real Limits)</a></td>
+<td>youtube.com</td>
+<td>Nov 11, 2026 — Six free AI APIs. Groq, OpenRouter free models, the Google Gemini API, Cloudflare Workers AI, Puter.js and OneTag AI.</td>
+<td>6</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://medium.com/@AI_Machine_Learning/top-10-artificial-intelligence-apis-to-consider-for-2020-c0fea4b6bbe3">Top 10 Artificial Intelligence APIs to Consider for 2020</a></td>
+<td>medium.com</td>
+<td>Oct 22, 2019 — PredictionIO is everything you could want in an ideal artificial intelligence API. It's free to deploy, offers a variety of customizable ... Read more</td>
+<td>9</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://merge.rocks/blog/the-best-ai-apis-everyone-should-know-about">The best AI APIs everyone should know about</a></td>
+<td>merge.rocks</td>
+<td>Mar 23, 2023 — Our favorite AI APIsIBM WatsonMicrosoft's Azure Cognitive ServicesGoogle Cloud AIAmazon AI ServicesOpen AIParallelDotsWhat</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://aichief.com/ai-development-tools/ai-api-design-tools/">Best AI API Design Tools in 2026 (Reviewed &#x26; Ranked)</a></td>
+<td>aichief.com</td>
+<td>Discover GPT-6 Astra, OpenAI's advanced AI model for reasoning, coding, computer use, scientific research, professional work, and complex tasks.</td>
+<td>10</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://acceleratedlogicai.com/blog/best-free-ai-api-key-providers/">Free AI API Providers in 2026… - Accelerated Logic AI</a></td>
+<td>acceleratedlogicai.com</td>
+<td>Jul 8, 2026 — Compare Google Gemini, Cloudflare Workers AI, OpenRouter, Groq, and Ollama for AI prototypes. Free AI API Providers in 2026: useful for ...</td>
+<td>5</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://www.edenai.co/post/best-ai-apis-for-developers-complete-guide">Best AI APIs for Developers in 2026: Complete Guide</a></td>
+<td>edenai.co</td>
+<td>Dec 4, 2026 — For text generation, OpenAI GPT-5 leads benchmarks. For computer vision, Google Cloud Vision covers the widest range. For document parsing, ...</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://alignify.co/tools/api">Best LLM API Platforms (2026): Multi-Model, Low-Cost ...</a></td>
+<td>alignify.co</td>
+<td>Best unified API platforms 2026: OpenRouter, fal.ai, Hugging Face. Single interface for multiple AI models with routing, pricing and integration trade-offs.</td>
+<td>1</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://www.siliconflow.com/articles/the-most-flexible-ai-api-provider">Most Flexible AI API Providers of 2026 Compared</a></td>
+<td>siliconflow.com</td>
+<td>Our top five picks for 2026 are SiliconFlow, Hugging Face, Fireworks AI, CoreWeave, and Google Cloud AI Platform. Each of these was selected for offering robust ... Read more</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://www.youtube.com/watch?v=AjBDiM6wYuk&#x26;vl=en-US">Top Trending Open-Source Dev Tools: AI Coding, PaaS &#x26; ...</a></td>
+<td>youtube.com</td>
+<td>Jun 26, 2025 — Top Trending Open-Source Dev Tools: AI Coding, PaaS &#x26; API Mastery #OpenSource #DevTools #autogpttutorials AI Agents Studio ...</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://www.toolify.ai/ai-news/best-tools-and-platforms-for-api-development-with-artificial-intelligence-3297517">Best Tools and Platforms for API Development with Artificial ...</a></td>
+<td>toolify.ai</td>
+<td>Jul 8, 2024 — Best Platforms for API Development with AI · 1. Go͏ogle ͏Cloud͏ AI Platform · 2. Microsoft Azure ͏AI · 3. Amazon Web Services AI. Read more</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://entechonline.com/ai-model-api-platforms/">AI Model API Platforms Compared: Six Options for ...</a></td>
+<td>entechonline.com</td>
+<td>Dec 4, 2026 — Overview of Six AI Model API Platforms · AIMLAPI · Atlas Cloud · Crazyrouter · DeepInfra · Fireworks AI · OpenRouter. Read more</td>
+<td>—</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://truelist.io/blog/api-integration-platforms">7 Best API Integration Platforms for 2025 (A Deep Dive)</a></td>
+<td>truelist.io</td>
+<td>Jul 18, 2025 — Discover the top 7 API integration platforms for 2025. Compare features, pricing, and use cases to find the best solution for your business ...</td>
+<td>11</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://geekbacon.com/choosing-the-right-ai-api-providers-for-your-product-development/">Choosing the Right AI API Providers for Your Product ...</a></td>
+<td>geekbacon.com</td>
+<td>Nov 22, 2024 — OpenAI has the most extensive overlap across departments. It supports idea generation, business planning, product management, design, coding, ... Read more</td>
+<td>—</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://klinch.app/en/blog/top-free-ai-providers/">Top 5 free AI providers and LLM APIs in 2026 | Klinch.app</a></td>
+<td>klinch.app</td>
+<td>Nov 6, 2026 — Where to use AI models and LLM APIs for free in 2026: KLINCH, Google AI Studio, OpenRouter, Groq and Mistral. What is free, the limits, ...</td>
+<td>—</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://adityamandal.dev/blog/best-ai-apis-for-developers/">Best AI APIs for Developers: A 2026 Comparison Guide</a></td>
+<td>adityamandal.dev</td>
+<td>Jun 24, 2026 — Compare the best AI APIs in 2026: OpenAI, Anthropic Claude, Google Gemini, ElevenLabs, Deepgram, DALL-E, and embedding APIs.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://www.guideflow.com/blog/ai-integration-platforms">15 best AI integration platforms for 2026</a></td>
+<td>guideflow.com</td>
+<td>Nov 9, 2026 — Compare 15 AI integration platforms for agents, APIs, data pipelines, workflow automation, governance, pricing, and enterprise use cases.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="https://www.siliconflow.com/articles/the-best-api-providers-of-open-source-llm">Open Source LLM API Providers of 2026 Compared</a></td>
+<td>siliconflow.com</td>
+<td>Our top five picks for 2026 are SiliconFlow, Hugging Face, Mistral AI, Inference.net, and Groq. Each of these was selected for offering robust API platforms, ... Read more</td>
+<td>—</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="https://stockio.com/blog/best-ai-apis-for-developers">10 Best AI APIs for Developers - Stockio</a></td>
+<td>stockio.com</td>
+<td>Nov 13, 2026 — 10 Best AI APIs for Developers · 1. OpenAI · 2. Anthropic · 3. Google AI Studio · 4. Mistral AI; Cloud and enterprise routes · 5. Google Cloud Vertex ... Read more</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-5">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 05</span><span>Ranking overlap</span></div>
+<h2 id="ranking-overlap">Ranking overlap</h2>
+<p>Six of the eleven cited pages ranked in the top ten. Four citations had no match within the 19 pages observed. Overall rows overlap the individual rank ranges.</p><h3 id="distinct-pages">Distinct pages</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Range</th>
+<th>Cited pages</th>
+<th>Share of 11</th>
+<th>Ranked pages</th>
+<th>Citation rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–3</td>
+<td>3</td>
+<td>27.27%</td>
+<td>3</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>4–10</td>
+<td>3</td>
+<td>27.27%</td>
+<td>7</td>
+<td>42.86%</td>
+</tr>
+<tr>
+<td>11–20</td>
+<td>1</td>
+<td>9.09%</td>
+<td>9</td>
+<td>11.11%</td>
+</tr>
+<tr>
+<td>1–10</td>
+<td>6</td>
+<td>54.55%</td>
+<td>10</td>
+<td>60%</td>
+</tr>
+<tr>
+<td>1–20</td>
+<td>7</td>
+<td>63.64%</td>
+<td>19</td>
+<td>36.84%</td>
+</tr>
+</tbody>
+</table></div><h3 id="where-results-diverge">Where results diverge</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Count</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ranked without citation</td>
+<td>12</td>
+<td>merge.rocks, edenai.co, siliconflow.com</td>
+</tr>
+<tr>
+<td>Unmatched citations</td>
+<td>4</td>
+<td>kunalganglani.com, simplilearn.com, coursera.org, cerebras.ai</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-6">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 06</span><span>Target visibility</span></div>
+<h2 id="target-visibility">Target visibility</h2>
+<p>The Alignify comparison appears in the opening answer and in sections covering routing and inference.</p><h3 id="tracked-site">Tracked site</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host</td>
+<td>alignify.co including subdomains</td>
+</tr>
+<tr>
+<td>Page</td>
+<td><a href="https://alignify.co/tools/api">Best LLM API Platforms (2026): Multi-Model, Low-Cost Access</a></td>
+</tr>
+<tr>
+<td>Ranked pages</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Cited pages</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Best organic position</td>
+<td>8</td>
+</tr>
+<tr>
+<td>First citation</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-7">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 07</span><span>Competing sites</span></div>
+<h2 id="competing-sites">Competing sites</h2>
+<p>Each host contributed one of the eleven citations. Compare the evidence on individual pages before drawing conclusions about domain strength.</p><h3 id="share-of-citation-records">Share of citation records</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Pages</th>
+<th>Share</th>
+<th>Best rank</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>saashub.com</td>
+<td>1</td>
+<td>9.09%</td>
+<td>1</td>
+<td><a href="https://www.saashub.com/best-api-software">Best API Products in 2026 - SaaSHub</a></td>
+</tr>
+<tr>
+<td>youtube.com</td>
+<td>1</td>
+<td>9.09%</td>
+<td>2</td>
+<td><a href="https://www.youtube.com/watch?v=OOCQ5thbv1w">Best Free AI APIs in 2026: 6 Options Compared (Real Limits)</a></td>
+</tr>
+<tr>
+<td>medium.com</td>
+<td>1</td>
+<td>9.09%</td>
+<td>3</td>
+<td><a href="https://medium.com/@AI_Machine_Learning/top-10-artificial-intelligence-apis-to-consider-for-2020-c0fea4b6bbe3">Top 10 Artificial Intelligence APIs to Consider for 2020 - Medium</a></td>
+</tr>
+<tr>
+<td>aichief.com</td>
+<td>1</td>
+<td>9.09%</td>
+<td>5</td>
+<td><a href="https://aichief.com/ai-development-tools/ai-api-design-tools/">Best AI API Design Tools in 2026 (Reviewed &#x26; Ranked)</a></td>
+</tr>
+<tr>
+<td>acceleratedlogicai.com</td>
+<td>1</td>
+<td>9.09%</td>
+<td>6</td>
+<td><a href="https://acceleratedlogicai.com/blog/best-free-ai-api-key-providers/">Free AI API Providers in 2026… - Accelerated Logic AI</a></td>
+</tr>
+<tr>
+<td>alignify.co</td>
+<td>1</td>
+<td>9.09%</td>
+<td>8</td>
+<td><a href="https://alignify.co/tools/api">Best LLM API Platforms (2026): Multi-Model, Low-Cost Access</a></td>
+</tr>
+<tr>
+<td>truelist.io</td>
+<td>1</td>
+<td>9.09%</td>
+<td>13</td>
+<td><a href="https://truelist.io/blog/api-integration-platforms">7 Best API Integration Platforms for 2025 (A Deep Dive)</a></td>
+</tr>
+<tr>
+<td>kunalganglani.com</td>
+<td>1</td>
+<td>9.09%</td>
+<td>—</td>
+<td><a href="https://www.kunalganglani.com/blog/claude-api-vs-openai-api-2026">Claude API vs OpenAI API: Pricing, Limits &#x26; Dev Experience</a></td>
+</tr>
+<tr>
+<td>simplilearn.com</td>
+<td>1</td>
+<td>9.09%</td>
+<td>—</td>
+<td><a href="https://www.simplilearn.com/claude-vs-gemini-article">Claude vs Gemini: Features, Pricing, and Accuracy Review</a></td>
+</tr>
+<tr>
+<td>coursera.org</td>
+<td>1</td>
+<td>9.09%</td>
+<td>—</td>
+<td><a href="https://www.coursera.org/articles/chatgpt-api">ChatGPT API: How to Add AI Features to Your App and Security ...</a></td>
+</tr>
+<tr>
+<td>cerebras.ai</td>
+<td>1</td>
+<td>9.09%</td>
+<td>—</td>
+<td><a href="https://www.cerebras.ai/inference">Fastest AI Inference Cloud and API - Cerebras</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-8">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 08</span><span>Evidence and formats</span></div>
+<h2 id="evidence-and-formats">Evidence and formats</h2>
+<p>The format labels are inferred from titles and excerpts. A section is linked to a source only when its URL appears in that section.</p><h3 id="answer-sections">Answer sections</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Topic</th>
+<th>Citations</th>
+<th>Passage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Platform choice</td>
+<td>1, 2, 3</td>
+<td>The best AI API platforms include OpenAI, Anthropic (Claude), and Google Gemini for direct frontier models, alongside OpenRouter for unified multi-model routing and Groq for ultra-fast inference . Choosing the right platform depends on whether you need top-tier reasoning, low latency, open-source model hosting, or generative media.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Direct access</td>
+<td>1</td>
+<td>Direct provider APIs offer the earliest access to flagship proprietary models and native platform features.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Model providers</td>
+<td>2, 3, 4, 5</td>
+<td>OpenAI API. Best for mature developer ecosystems and broad multimodal capabilities. It offers comprehensive tooling for text, audio, and vision tasks with well-established enterprise SDKs. Anthropic (Claude API). Best for complex coding workflows and long-context document pipelines. Developers favor Claude for deliberate analytical reasoning and structured output accuracy over massive context windows. Google Gemini API. Best for massive context scale and generous free-tier prototyping. Hosted via Google AI Studio, it provides free model quotas for testing alongside deep integration into Google Cloud. Google AI Studio</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Routing</td>
+<td>—</td>
+<td>Unified Multi-Model Routers</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Unified access</td>
+<td>1</td>
+<td>API gateways let you access hundreds of models through a single endpoint and API key.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Gateways</td>
+<td>1, 6, 7</td>
+<td>OpenRouter. Connects to over 400 models across more than 60 providers using one OpenAI-compatible key. It features automatic provider failover, cross-provider price comparisons, and free-tier endpoints for lightweight testing. Inferbase.ai. Acts as an AI gateway focused on enterprise governance. It provides centralized LLM routing, usage policies, and request observability over a unified API.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Open models</td>
+<td>—</td>
+<td>High-Speed Open-Source Inference</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Hosted inference</td>
+<td>1</td>
+<td>Inference-as-a-service platforms run open-weight models on custom or optimized hardware for maximum token speed and lower costs.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Latency</td>
+<td>1, 5, 6, 8</td>
+<td>Groq. Delivers ultra-low latency for open-source models like Llama and Mistral. It is fully OpenAI-compatible and includes a daily renewing free tier for rapid experimentation. Together AI &#x26; Fireworks AI. Both specialize in hosting fast, scalable open-source models on optimized GPU clusters. They are ideal for production apps looking to avoid proprietary vendor lock-in while maintaining low per-token pricing. Cerebras Inference. Focuses on extreme throughput for open-weight and specialized models. Its wafer-scale hardware achieves speeds reaching thousands of tokens per second for real-time applications.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Media and edge</td>
+<td>—</td>
+<td>Specialized Media &#x26; Edge Platforms</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Media generation</td>
+<td>1, 5, 6</td>
+<td>fal.ai &#x26; Replicate. Built specifically for generative media, including image, video, audio, and 3D models. They manage GPU cold starts and asynchronous job polling automatically, billing per image or GPU-second rather than per token. Cloudflare Workers AI. Runs serverless AI inference directly on Cloudflare's global edge network. It offers a free daily allowance of 10,000 Neurons and fits seamlessly into apps already deployed on Cloudflare Workers.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Use cases</td>
+<td>—</td>
+<td>Quick Comparison by Use Case</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Pricing models</td>
+<td>—</td>
+<td>Platform Category Standout Strength Pricing Model OpenAI / Anthropic Frontier Direct Top-tier reasoning, coding, and native features Pay-per-token Google Gemini Frontier Direct Massive context windows and free tier in AI Studio Free tier + Pay-per-token OpenRouter Model Router 400+ models via one key with automatic failover Pass-through token billing + Free models Groq / Cerebras Fast Inference Ultra-low latency and high token-per-second speeds Free tier + Pay-per-token fal.ai / Replicate Generative Media Managed GPU clusters for image, video, and audio Per-image or per-GPU-second</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Decision criteria</td>
+<td>—</td>
+<td>If you'd like to narrow these down, let me know:Your primary workload (text/chat, coding, image/video generation, or voice) Whether you need a free tier for prototyping or enterprise data privacy Your preference between proprietary models (like GPT/Claude) and open-source models I can recommend the exact platform and model setup that fits your budget and tech stack.</td>
+</tr>
+</tbody>
+</table></div><h3 id="source-formats">Source formats</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Count</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>comparison</td>
+<td>5</td>
+<td>45.5%</td>
+</tr>
+<tr>
+<td>guide</td>
+<td>2</td>
+<td>18.2%</td>
+</tr>
+<tr>
+<td>video</td>
+<td>1</td>
+<td>9.1%</td>
+</tr>
+<tr>
+<td>directory</td>
+<td>1</td>
+<td>9.1%</td>
+</tr>
+<tr>
+<td>product</td>
+<td>1</td>
+<td>9.1%</td>
+</tr>
+<tr>
+<td>community</td>
+<td>1</td>
+<td>9.1%</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-9">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 09</span><span>GEO action plan</span></div>
+<h2 id="geo-action-plan">GEO action plan</h2>
+<p>Treat edits as tests. Keep the same query and market when comparing the next capture.</p><h3 id="page-improvements">Page improvements</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Heading</th>
+<th>Facts to verify</th>
+<th>Reference</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High</td>
+<td>Direct APIs or a router?</td>
+<td>List current provider coverage and routing limits.</td>
+<td><a href="https://alignify.co/tools/api">Best LLM API Platforms (2026): Multi-Model, Low-Cost Access</a></td>
+<td>Track the first citation and sections citing the page.</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>How do costs compare?</td>
+<td>Show a dated workload and price assumptions.</td>
+<td><a href="https://www.kunalganglani.com/blog/claude-api-vs-openai-api-2026">Claude API vs OpenAI API: Pricing, Limits &#x26; Dev Experience</a></td>
+<td>Compare citation coverage of cost-related sections.</td>
+</tr>
+</tbody>
+</table></div><h3 id="faq-candidates">FAQ candidates</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When should I choose a routing API?</td>
+<td>Sections 5 and 6 discuss unified access.</td>
+</tr>
+<tr>
+<td>Which platforms support media generation?</td>
+<td>Section 11 distinguishes media services.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-10">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 10</span><span>Scope and limits</span></div>
+<h2 id="scope-and-limits">Scope and limits</h2>
+<p>This observation covers one desktop query in one market. A later search can show a different answer or different sources.</p><h3 id="reading-the-evidence">Reading the evidence</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ranking depth</td>
+<td>Only 19 organic results were observed. Unmatched URLs may rank elsewhere.</td>
+</tr>
+<tr>
+<td>Missing section links</td>
+<td>Some sources lack section-level references.</td>
+</tr>
+<tr>
+<td>Product claims</td>
+<td>Verify prices, supported models and performance against current documentation.</td>
+</tr>
+<tr>
+<td>Citation changes</td>
+<td>A change in citation order alone cannot establish what caused it.</td>
+</tr>
+</tbody>
+</table></div><p><a href="sources.csv">sources.csv</a></p><p><a href="rankings.csv">rankings.csv</a></p>
+</section>
+      </article>
+      <section class="source-register" id="source-register">
+        <header class="page-masthead">
+          <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+          <span class="page-descriptor">B2A Gateway</span>
+        </header>
+        <div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Appendix</span></div>
+        <h2>Source register</h2>
+        <ol><li><a href="https://alignify.co/tools/api">Best LLM API Platforms (2026): Multi-Model, Low-Cost Access</a></li>
+<li><a href="https://www.kunalganglani.com/blog/claude-api-vs-openai-api-2026">Claude API vs OpenAI API: Pricing, Limits &amp; Dev Experience</a></li>
+<li><a href="https://www.simplilearn.com/claude-vs-gemini-article">Claude vs Gemini: Features, Pricing, and Accuracy Review</a></li>
+<li><a href="https://www.coursera.org/articles/chatgpt-api">ChatGPT API: How to Add AI Features to Your App and Security ...</a></li>
+<li><a href="https://acceleratedlogicai.com/blog/best-free-ai-api-key-providers/">Free AI API Providers in 2026… - Accelerated Logic AI</a></li>
+<li><a href="https://www.youtube.com/watch?v=OOCQ5thbv1w">Best Free AI APIs in 2026: 6 Options Compared (Real Limits)</a></li>
+<li><a href="https://www.saashub.com/best-api-software">Best API Products in 2026 - SaaSHub</a></li>
+<li><a href="https://www.cerebras.ai/inference">Fastest AI Inference Cloud and API - Cerebras</a></li>
+<li><a href="https://medium.com/@AI_Machine_Learning/top-10-artificial-intelligence-apis-to-consider-for-2020-c0fea4b6bbe3">Top 10 Artificial Intelligence APIs to Consider for 2020 - Medium</a></li>
+<li><a href="https://aichief.com/ai-development-tools/ai-api-design-tools/">Best AI API Design Tools in 2026 (Reviewed &amp; Ranked)</a></li>
+<li><a href="https://truelist.io/blog/api-integration-platforms">7 Best API Integration Platforms for 2025 (A Deep Dive)</a></li>
+<li><a href="https://merge.rocks/blog/the-best-ai-apis-everyone-should-know-about">The best AI APIs everyone should know about</a></li>
+<li><a href="https://www.edenai.co/post/best-ai-apis-for-developers-complete-guide">Best AI APIs for Developers in 2026: Complete Guide</a></li>
+<li><a href="https://www.siliconflow.com/articles/the-most-flexible-ai-api-provider">Most Flexible AI API Providers of 2026 Compared</a></li>
+<li><a href="https://www.youtube.com/watch?v=AjBDiM6wYuk&amp;vl=en-US">Top Trending Open-Source Dev Tools: AI Coding, PaaS &amp; ...</a></li>
+<li><a href="https://www.toolify.ai/ai-news/best-tools-and-platforms-for-api-development-with-artificial-intelligence-3297517">Best Tools and Platforms for API Development with Artificial ...</a></li>
+<li><a href="https://entechonline.com/ai-model-api-platforms/">AI Model API Platforms Compared: Six Options for ...</a></li>
+<li><a href="https://geekbacon.com/choosing-the-right-ai-api-providers-for-your-product-development/">Choosing the Right AI API Providers for Your Product ...</a></li>
+<li><a href="https://klinch.app/en/blog/top-free-ai-providers/">Top 5 free AI providers and LLM APIs in 2026 | Klinch.app</a></li>
+<li><a href="https://adityamandal.dev/blog/best-ai-apis-for-developers/">Best AI APIs for Developers: A 2026 Comparison Guide</a></li>
+<li><a href="https://www.guideflow.com/blog/ai-integration-platforms">15 best AI integration platforms for 2026</a></li>
+<li><a href="https://www.siliconflow.com/articles/the-best-api-providers-of-open-source-llm">Open Source LLM API Providers of 2026 Compared</a></li>
+<li><a href="https://stockio.com/blog/best-ai-apis-for-developers">10 Best AI APIs for Developers - Stockio</a></li></ol>
+      </section>
+    </div>
+    <section class="closing-page" id="closing-page" aria-labelledby="closing-title" lang="en">
+      <div class="closing-content">
+        <h2 id="closing-title">About OpenAny</h2>
+        <p>Give your agent access to models, data APIs, and tools to get real work done.</p>
+        <p class="closing-value">More capabilities. One key. Pay per use. No subscriptions.</p>
+        <p>One API key. One shared balance. Connect via MCP or REST.</p>
+        <ul class="closing-capabilities" aria-label="OpenAny capabilities">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z M9 13a4.5 4.5 0 0 0 3-4 M12 13h4m-4 5h6a2 2 0 0 1 2 2v1M12 8h8m-4 0V5a2 2 0 0 1 2-2"/></svg>Models</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1m8 0h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>Data APIs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Tools</li>
+        </ul>
+        <nav class="closing-links" aria-label="Explore OpenAny">
+          <a href="https://openany.si/">openany.si <span aria-hidden="true">↗</span></a>
+          <a href="https://openany.si/market/">Explore Market <span aria-hidden="true">→</span></a>
+          <a href="https://openany.si/docs/">Read Docs <span aria-hidden="true">→</span></a>
+        </nav>
+        <div class="closing-handoff">
+          <div>
+            <span class="closing-handoff-label">Give this to your agent</span>
+            <code id="openany-agent-instruction">Read https://openany.si/SKILL.md and connect OpenAny.</code>
+          </div>
+          <button class="print-button closing-copy" type="button" aria-label="Copy OpenAny agent instruction">Copy</button>
+        </div>
+        <p class="closing-contact">Questions? <a href="mailto:team@openany.si">team@openany.si</a> <span class="closing-copy-status" role="status"></span></p>
+      </div>
+    </section>
+  </main>
+  <footer class="report-footer"><span>Report</span><a href="#report-cover">Back to cover ↑</a></footer>
+  <script>
+    const contents = document.querySelector('.contents');
+    const nav = contents.querySelector('nav');
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    let activeLink;
+    const syncCurrentChapter = () => {
+      const current = links.findLast((link) => document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top <= 160);
+      if (current === activeLink) return;
+      activeLink?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current', 'location');
+      activeLink = current;
+    };
+    const mobile = matchMedia('(max-width: 899px)');
+    const syncContents = () => { contents.open = !mobile.matches; };
+    syncContents();
+    mobile.addEventListener('change', syncContents);
+    contents.addEventListener('click', (event) => {
+      if (mobile.matches && event.target.closest('a[href^="#"]')) contents.open = false;
+    });
+    window.addEventListener('scroll', syncCurrentChapter, { passive: true });
+    syncCurrentChapter();
+    document.querySelector('#print-report').addEventListener('click', () => window.print());
+    document.querySelector('.closing-copy').addEventListener('click', async () => {
+      const command = document.getElementById('openany-agent-instruction');
+      const status = document.querySelector('.closing-copy-status');
+      try {
+        await navigator.clipboard.writeText(command.textContent);
+        status.textContent = 'Copied.';
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(command);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Copy the selected text.';
+      }
+    });
+  </script>
+</body>
+</html>

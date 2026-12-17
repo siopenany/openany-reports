@@ -1,0 +1,3838 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>How ChatGPT chooses AI API platforms</title>
+  <style>
+    :root {
+      --blue: #0047ff;
+      --ink: #12161d;
+      --body: #414b5a;
+      --muted: #5d6777;
+      --line: #e2e6ed;
+      --soft: #f6f8fa;
+      --inset: 64px;
+      --mono: ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    body { margin: 0; background: #f2f4f7; color: var(--body); font: 16px/26px system-ui, sans-serif; }
+    :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    a { color: var(--blue); text-underline-offset: 4px; overflow-wrap: anywhere; }
+    h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+    h1 { margin: 0; font-size: 44px; line-height: 54px; }
+    h2 { margin: 0 0 20px; font-size: 26px; line-height: 36px; }
+    h3 { margin: 24px 0 8px; font-size: 18px; line-height: 28px; }
+    h4, h5, h6 { margin: 20px 0 8px; font-size: 16px; line-height: 24px; }
+    p, ol, ul { margin: 0 0 16px; }
+    ol, ul { padding-inline-start: 24px; }
+    li + li { margin-top: 4px; }
+    :is(.report-header, main, .report-footer) {
+      width: min(100%, 1040px);
+      margin-inline: auto;
+      background: white;
+      border-inline: 1px solid var(--line);
+    }
+    :is(.report-header, .cover, .executive-summary, .report-layout, .closing-page, .report-footer) {
+      padding-inline: var(--inset);
+    }
+    .report-header, .report-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 64px;
+      padding-block: 12px;
+    }
+    .report-header { border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+    .brand-link { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
+    .brand-link img { display: block; flex-shrink: 0; }
+    .brand-accent { color: var(--blue); }
+    .page-descriptor { margin-inline-start: auto; color: var(--muted); font: 12px/20px var(--mono); }
+    .print-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: white;
+      color: var(--body);
+      font: 500 14px/20px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .print-button:hover { background: var(--soft); }
+    .cover, .closing-page { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .cover { min-height: min(680px, calc(100svh - 64px)); padding-block: 64px 24px; }
+    .cover-content { margin-block: auto; }
+    .cover-meta { margin: 28px 0 0; color: var(--muted); font-size: 14px; line-height: 22px; }
+    .cover-meta time { display: block; color: var(--ink); font-family: var(--mono); }
+    .cover-bottom {
+      width: 100%; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+      font-size: 14px; line-height: 22px;
+    }
+    .executive-summary { padding-block: 32px; background: var(--soft); border-block: 1px solid var(--line); }
+    .executive-summary > :last-child { margin-bottom: 0; }
+    .seo-scorecard { margin-bottom: 20px; }
+    .seo-score + .seo-score { margin-top: 16px; }
+    .seo-score h3 { margin: 0 0 4px; }
+    .seo-score h3 strong { color: var(--blue); white-space: nowrap; }
+    .seo-score p { margin-bottom: 4px; overflow-wrap: anywhere; }
+    .seo-score details { margin-top: 4px; }
+    .seo-scorecard > p { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+    .report-layout { position: relative; padding-top: 32px; }
+    .report-sidebar { margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .print-contents { display: none; }
+    .contents summary { padding: 12px 8px; color: var(--body); font: 500 12px/20px system-ui, sans-serif; cursor: pointer; }
+    :is(.contents, .print-contents) ol { list-style: none; margin: 0 0 8px; padding: 0; }
+    :is(.contents, .print-contents) li + li { margin-top: 0; }
+    .contents nav a, .print-contents a {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: 10px;
+      padding: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 18px;
+      text-decoration: none;
+    }
+    .contents nav a:is(:hover, :focus-visible, [aria-current="location"]) { background: #edf2ff; color: var(--blue); }
+    .nav-number { font: 10px/18px var(--mono); }
+    .back-cover { display: inline-block; margin: 16px 8px 8px; color: var(--muted); font-size: 12px; line-height: 18px; text-decoration: none; }
+    .back-cover:hover { text-decoration: underline; }
+    .chapter { padding-bottom: 32px; }
+    .chapter + .chapter { padding-top: 24px; border-top: 1px solid var(--line); }
+    .page-masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 44px;
+      margin-bottom: 24px;
+      padding-block: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-masthead .brand-link { color: var(--muted); font-size: 14px; line-height: 20px; }
+    .page-masthead .page-descriptor { font-size: 10px; }
+    .chapter-kicker { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; color: var(--muted); font-size: 12px; line-height: 20px; }
+    .chapter-number { flex-shrink: 0; color: var(--blue); font: 10px/20px var(--mono); }
+    .report-body, .source-register { min-width: 0; overflow-wrap: anywhere; }
+    .source-register { padding-block: 28px 40px; border-top: 1px solid var(--line); }
+    .source-register li { padding-block: 8px; border-bottom: 1px solid var(--line); }
+    blockquote { margin: 24px 0; padding-inline-start: 16px; border-inline-start: 2px solid #c5cfdf; color: var(--muted); }
+    pre, code { font: 14px/22px var(--mono); background: var(--soft); }
+    code { padding: 2px 4px; }
+    pre { padding: 16px; overflow: auto; }
+    pre code { padding: 0; }
+    .table-frame { margin: 24px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; }
+    th, td { min-width: 88px; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { text-align: start; color: var(--ink); background: var(--soft); }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .closing-page { min-height: min(520px, 80svh); padding-block: 40px; border-top: 1px solid var(--line); }
+    .closing-content { width: 100%; }
+    .closing-content h2 { margin-bottom: 16px; }
+    .closing-value { margin-bottom: 8px; color: var(--ink); font-weight: 600; }
+    .closing-capabilities, .closing-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+    .closing-capabilities { margin: 24px 0 28px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+    .closing-capabilities li { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+    .closing-capabilities svg { width: 16px; height: 16px; }
+    .closing-links { padding-top: 16px; margin-bottom: 12px; border-top: 1px solid var(--line); font-size: 12px; }
+    .closing-links a:first-child { font-size: 14px; }
+    .closing-handoff {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+      padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft);
+    }
+    .closing-handoff > div { min-width: 0; overflow-wrap: anywhere; }
+    .closing-handoff-label { display: block; color: var(--muted); font: 12px/20px var(--mono); text-transform: uppercase; }
+    .closing-handoff code { padding: 0; background: none; font-size: 12px; }
+    .closing-copy { color: var(--blue); }
+    .closing-contact { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .report-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 22px; }
+    @media screen and (min-width: 900px) {
+      :is(.report-header, main, .report-footer) {
+        width: min(1040px, calc(100% - 212px));
+        margin-left: max(196px, calc((100% - 1040px) / 2));
+      }
+      .report-sidebar { position: absolute; inset: 32px auto 0 -180px; width: 160px; margin: 0; border: 0; }
+      .contents { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: thin; }
+      .contents summary { list-style: none; }
+      .contents summary::-webkit-details-marker { display: none; }
+    }
+    @media screen and (max-width: 1100px) { :root { --inset: 40px; } }
+    @media screen and (max-width: 760px) {
+      :root { --inset: 24px; }
+      h1 { font-size: 34px; line-height: 44px; }
+      h2 { font-size: 24px; line-height: 32px; }
+      .cover { min-height: min(560px, calc(100svh - 64px)); padding-top: 40px; }
+      .report-layout { padding-top: 12px; }
+    }
+    @media screen and (max-width: 360px) { .report-header .page-descriptor { display: none; } }
+    @page {
+      size: A4;
+      margin: 16mm;
+      @top-left { content: "OpenAny"; font: 500 8pt/12pt system-ui, sans-serif; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+      @top-center { content: ""; border-bottom: 1px solid #e2e6ed; }
+      @top-right { content: "B2A Gateway"; font: 8pt/12pt ui-monospace, monospace; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+    }
+    @media print {
+      :root { --inset: 0; }
+      body { background: white; font-size: 12pt; line-height: 18pt; }
+      main { width: 100%; border: 0; }
+      .report-header, .report-footer, .report-sidebar, .cover-bottom, .closing-copy, .closing-copy-status, .page-masthead { display: none; }
+      .cover { min-height: 244mm; padding: 0; break-after: page; }
+      .executive-summary { background: white; padding-block: 0; border: 0; break-after: page; }
+      .report-layout { padding-top: 0; }
+      .print-contents { display: block; break-after: page; }
+      .chapter, .source-register { padding-block: 16px; }
+      .chapter-kicker, h2, h3, h4 { break-after: avoid; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+      .table-frame { overflow: visible; }
+      th, td { min-width: 0; }
+      pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+      .closing-page { min-height: 240mm; border: 0; break-before: page; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="report-header">
+    <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAGPUlEQVR4nO2bS2/TShiGPxfBolya8wvI2YHExRUCiQVqz5INlxUgFqT8gRrEhtVpxYIl6RYBbVdskE4X7JsKIUACNf0FDeoPOK56WfRmni+t2zixE9sZp0nVRxrP66TKzPfON/aM01iSMTnY3t4eotic2pZl5TzPy4tIXoJUeK/Cey66fOLECS1zLnCeGRbFOKdPn7apnlCGCUh1ajClTFUSkem1tTXVRjFmAAOd29zcfOJ5nsNpXrKhgiHFkydPTpMYLudtY1HagrhzGxsbo3TMIfgcL2UObbm0VTx16tQEPri8lJq2DCDVNc2LdCZH3XHUCCqHqTFNnQqLkhgGPU+6T3qeNyxdAEaUmBYjJENFEpLYgLNnz97b2dmZ9A5p1KPABLevr29kZWVlhtPYJDKAlJ/0PK8gXQxGFJkSz5CxiG1ALwTvgwlTmDCCbIlFaUl/f/9/VPcovcTM+vr6feqmtDSgl0a+njiZYFEi6eXgfTBhAhMcZCiRBujVnvW7pn7Pw57iftTdIdSAvfv8PKOf47TnIQtc1gmDYeuEUANI/VmvSxY5psCEElPhH2QAixKA4AsEP4k8cmDCCCZMSQ0BA0h93dEtekck9evBAJ0KfzMVXE6rBAzgfj8mIv9SjEPjsrq6igpCxnHsKOOsD8Zkj30DGPxMR79bDKAfgSzYN4COOAT/BpmaDx8+yNOnT1GN0HBXGKDQl2dcC4rIAwNI/0WqvKTk7du38vjxY1R4UDSayAD923Pnzgk7T87MQl/KGDCIFIuinbAZ/XlkKmqD9+EzOR5Ao9Wg6qn/O4XOcdxlYGBAtra2UGahP4O0U/YNKGLAKDIxFy5ckF+/fqEa4XM57kKDsQygUxyDcHkSrk8oc9CfCdpyfAN01WcjU3H9+nUplUpSD58pZ86cQVUbbGoADzOE5SoqHP/vTEF/qtPAwl19qPk/r7VFKxNoMNKAqPeUz58/y4MHD1Dm4aHqX5bJTY9t2/L161dUEDWBdkKD1NejRl6n19LSEiobdJNkcfUfE4OLn6hMSIpmRgcYVwNmEHcpxrhy5Yp8+/YNlQ69/ZGVqGxh6k1bOF0iRYc4N0raTKA/HDsDBsxpBiyi85IQ5g/H5ly7dk1mZ2dR8dCRT0vKjKmoAR4iMdxCOHYPaTPn2IBjA44N6K+IyHmKcW7fvi2fPn1CtYY7UXXF2GF+Z3Yb1OWrPh9ICv3h2Bn826DxhdCdO3fk48ePqHR0ygQMmFYDxsTgUjjtyNfTIRPGjW6GooJnilU3PWGboVu3bsmXL19QjWRtAou5+8a2ww8fPpT379+jgugjLQ2edAs1QIO8ceNG6IpRjcvywljdDlNrJ8o0dhWZikePHsm7d+9QQfzglWYGKJcvX5bv37+jgtCvTEygPwvcym3fgCINjSITc+nSJfnx4wcqSG3wCg02NUCJ+iz6ZtwE+jOBAY5vgE0j88hUvHjxQsbHx1G78FkNHabBlgYoFy9elJ8/f6IOqP8bE9CfQQwoW+gq3A0q0saC6Pnz5/Lq1StUeIdpMJYBSq0JYe+3C31ZIHgbKfsG0JDDyL1Bpubly5fy+vVrVCM0GtsA5ebNm209VGkGfXmGAUXkgQHcDPSrsQomDHBqHBpNZEBW0I9lvhrL882Yy+mBAQrTYEwMLopqoeGuMADCvxxVSIJMs+CwYRACo68EDFAYkQIGTCKPHBjQ/B8kfDChhAlDyCMDwc8R/LDUEWoAMyHPVChjwpGYCgSvqW+7cf9JSmEVZ2yTdNjopodvn2aQDUQaoDAVimTBKLJnYfQnSH0HGUpTAxRMmMKEJ8ieg+CnCb4gTWhpgML6YIbqLqVniBO8EssApZcyIW7wSmwDFEzo+msCwTed8/UkMkDRuwN7fc2GAU67BgJf7uvrK0Rd7aNIbICyt05QE4Y4PXQIfo77fCHsPt+KVAb4MCUKsvuzuUPJBgJfpnJI+SlJSVsGKGSDPlR16IzTKSNoa5m29IeTRRd4KTVtG+CDD7qTLNAxh9PzFOMQ+ALVFOk+Rdwuum2MGVALU8OmKsjuj6evUqdmL+iSEDipXqY2SiYG1EJi5NhTDFNsgsmLSB5T8tKYJb8ty6qISIX3K6zf9efzJQba5bXM+ANYj+C8rSQqKQAAAABJRU5ErkJggg==" width="20" height="20" alt="">
+      <span>Open<span class="brand-accent">Any</span></span>
+    </a>
+    <span class="page-descriptor">B2A Gateway</span>
+    <button class="print-button" id="print-report" type="button" title="Print / PDF" aria-label="Print report or save as PDF">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path>
+        <rect x="6" y="14" width="12" height="8" rx="1"></rect>
+      </svg>
+      <span>Print / PDF</span>
+    </button>
+  </header>
+  <main id="report-cover">
+    <section class="cover" aria-labelledby="how-chatgpt-chooses-ai-api-platforms">
+      <div class="cover-content">
+        <h1 id="how-chatgpt-chooses-ai-api-platforms">How ChatGPT chooses AI API platforms</h1>
+        <p class="cover-meta">Generated (UTC) <time datetime="2026-12-16">2026-12-16</time></p>
+      </div>
+      <div class="cover-bottom"><a href="#executive-summary">Executive summary ↓</a></div>
+    </section>
+    <section class="executive-summary" id="executive-summary">
+      <h2>Executive summary</h2>
+      <p>OpenAny appeared in none of the three searches or answers. OpenRouter made all three shortlists despite never appearing in the search strings. Each answer highlighted its access to multiple models. For OpenAny, start with a comparison that shows which models a developer can reach, what a fixed workload costs and how to switch providers.</p>
+    </section>
+    <div class="report-layout">
+      <aside class="report-sidebar">
+        <details class="contents" open>
+          <summary>In this report</summary>
+          <nav aria-label="In this report"><ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Search snapshot</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Predicted and observed needs</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Actual queries</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Stability</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Candidate pages</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Citation selection</span></a></li>
+<li><a href="#chapter-7"><span class="nav-number" aria-hidden="true">07</span><span class="nav-title">Brand visibility</span></a></li>
+<li><a href="#chapter-8"><span class="nav-number" aria-hidden="true">08</span><span class="nav-title">Content opportunities</span></a></li>
+<li><a href="#chapter-9"><span class="nav-number" aria-hidden="true">09</span><span class="nav-title">Round evidence</span></a></li>
+<li><a href="#chapter-10"><span class="nav-number" aria-hidden="true">10</span><span class="nav-title">Scope and limits</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source register</span></a></li></ol></nav>
+          <a class="back-cover" href="#report-cover">↑ Back to cover</a>
+        </details>
+      </aside>
+      <nav class="print-contents" aria-label="In this report">
+        <h2>In this report</h2>
+        <ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Search snapshot</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Predicted and observed needs</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Actual queries</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Stability</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Candidate pages</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Citation selection</span></a></li>
+<li><a href="#chapter-7"><span class="nav-number" aria-hidden="true">07</span><span class="nav-title">Brand visibility</span></a></li>
+<li><a href="#chapter-8"><span class="nav-number" aria-hidden="true">08</span><span class="nav-title">Content opportunities</span></a></li>
+<li><a href="#chapter-9"><span class="nav-number" aria-hidden="true">09</span><span class="nav-title">Round evidence</span></a></li>
+<li><a href="#chapter-10"><span class="nav-number" aria-hidden="true">10</span><span class="nav-title">Scope and limits</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source register</span></a></li></ol>
+      </nav>
+      <article class="report-body" id="report-body">
+        <section class="chapter" id="chapter-1">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 01</span><span>Search snapshot</span></div>
+<h2 id="search-snapshot">Search snapshot</h2>
+<p>“best AI API platforms” · All three US English ChatGPT answers included a web search. No rounds were missing or returned without a search. Pricing and provider comparison surfaced in every round. Serplark was the only comparison page cited in all three. Use its selection criteria as a starting point for a reproducible comparison.</p><h3 id="search-activity-by-round">Search activity by round</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Queries</th>
+<th>Distinct queries</th>
+<th>Candidate pages</th>
+<th>Cited pages</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>24</td>
+<td>13</td>
+<td>searched</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>32</td>
+<td>13</td>
+<td>searched</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>24</td>
+<td>14</td>
+<td>searched</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-2">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 02</span><span>Predicted and observed needs</span></div>
+<h2 id="predicted-and-observed-needs">Predicted and observed needs</h2>
+<p>The original prompt asks for a shortlist. The searches add specific providers, a year and cost criteria. This is a retrospective comparison because the first trace predates the saved hypotheses.</p><h3 id="what-the-searches-added">What the searches added</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Prompt-based hypothesis</th>
+<th>Observed wording</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discovery</td>
+<td>Find providers</td>
+<td>“best AI API platforms” in all rounds</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td>Choose between platforms</td>
+<td>“comparison” in all rounds, “features” in 1 and 3, “capabilities” in 2</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Check affordability</td>
+<td>“pricing” in all rounds, without a budget</td>
+</tr>
+<tr>
+<td>Recency</td>
+<td>Find current options</td>
+<td>2026 in every query</td>
+</tr>
+<tr>
+<td>Provider scope</td>
+<td>Build a shortlist</td>
+<td>Round 2 added Vertex AI and Fireworks. OpenRouter appeared only at the answer stage in these records.</td>
+</tr>
+<tr>
+<td>Documentation and use cases</td>
+<td>Check integration steps</td>
+<td>No explicit query terms</td>
+</tr>
+<tr>
+<td>Reviews and alternatives</td>
+<td>Find independent evaluations</td>
+<td>No explicit query terms</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-3">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 03</span><span>Actual queries</span></div>
+<h2 id="actual-queries">Actual queries</h2>
+<p>Four searches produced three distinct strings and one repeat. Counts refer to the full sample. The two searches in round 2 are separate records.</p><h3 id="verbatim-search-trace">Verbatim search trace</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Query</th>
+<th>Intent</th>
+<th>Occurrences</th>
+<th>Repeats</th>
+<th>Readable rounds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>best AI API platforms 2026 comparison OpenAI Anthropic Google Gemini AWS Bedrock Azure AI Mistral Groq Together AI pricing features</td>
+<td>discovery, comparison, pricing</td>
+<td>2</td>
+<td>1</td>
+<td>2/3 (66.67%)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>AI API platform pricing capabilities 2026 OpenAI Anthropic Google Vertex AI AWS Bedrock Azure AI Mistral Groq Together AI</td>
+<td>pricing</td>
+<td>1</td>
+<td>0</td>
+<td>1/3 (33.33%)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>best AI API platforms 2026 comparison OpenAI Anthropic Google Gemini AWS Bedrock Azure AI Mistral Groq Together AI Fireworks</td>
+<td>discovery, comparison</td>
+<td>1</td>
+<td>0</td>
+<td>1/3 (33.33%)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>best AI API platforms 2026 comparison OpenAI Anthropic Google Gemini AWS Bedrock Azure AI Mistral Groq Together AI pricing features</td>
+<td>discovery, comparison, pricing</td>
+<td>2</td>
+<td>1</td>
+<td>2/3 (66.67%)</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-4">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 04</span><span>Stability</span></div>
+<h2 id="stability">Stability</h2>
+<p>No exact query appeared three times. Rounds 1 and 3 used identical wording but selected different sources. Round 3 also cited The AI Leaderboard. Round 2 separated pricing from the broader comparison.</p><h3 id="exact-wording-and-underlying-needs">Exact wording and underlying needs</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Round 1</th>
+<th>Round 2</th>
+<th>Round 3</th>
+<th>Stability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>best AI API platforms 2026 comparison OpenAI Anthropic Google Gemini AWS Bedrock Azure AI Mistral Groq Together AI pricing features</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>2/3</td>
+</tr>
+<tr>
+<td>AI API platform pricing capabilities 2026 OpenAI Anthropic Google Vertex AI AWS Bedrock Azure AI Mistral Groq Together AI</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>best AI API platforms 2026 comparison OpenAI Anthropic Google Gemini AWS Bedrock Azure AI Mistral Groq Together AI Fireworks</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>discovery</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>3/3</td>
+</tr>
+<tr>
+<td>comparison</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>3/3</td>
+</tr>
+<tr>
+<td>pricing</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>3/3</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-5">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 05</span><span>Candidate pages</span></div>
+<h2 id="candidate-pages">Candidate pages</h2>
+<p>The 80 candidate records represent 39 distinct URLs. Serplark supplied 7 records, with one page consistently cited. Academic results also recurred without citations. The count beside each title shows how often that URL appeared across rounds.</p><h3 id="candidate-frequency-by-host">Candidate frequency by host</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Appearances</th>
+<th>Cited in same round</th>
+<th>Rounds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>link.springer.com</td>
+<td>9</td>
+<td>0</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>serplark.com</td>
+<td>7</td>
+<td>3</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>biorxiv.org</td>
+<td>7</td>
+<td>0</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>sciencedirect.com</td>
+<td>6</td>
+<td>0</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>itechguides.com</td>
+<td>4</td>
+<td>0</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>hertiv.com</td>
+<td>3</td>
+<td>0</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>artificial-intelligence.info</td>
+<td>3</td>
+<td>0</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>theaileaderboard.org</td>
+<td>3</td>
+<td>1</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>serpastra.com</td>
+<td>3</td>
+<td>2</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>dit.ai</td>
+<td>3</td>
+<td>2</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>aitoolfor.org</td>
+<td>3</td>
+<td>0</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>academic.oup.com</td>
+<td>3</td>
+<td>0</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>azure.microsoft.com</td>
+<td>3</td>
+<td>0</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>s3.amazonaws.com</td>
+<td>3</td>
+<td>0</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>pmc.ncbi.nlm.nih.gov</td>
+<td>4</td>
+<td>0</td>
+<td>1, 3</td>
+</tr>
+<tr>
+<td>getmaxim.ai</td>
+<td>2</td>
+<td>1</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td>guideflow.com</td>
+<td>2</td>
+<td>0</td>
+<td>2, 3</td>
+</tr>
+<tr>
+<td>apiscout.dev</td>
+<td>2</td>
+<td>0</td>
+<td>2, 3</td>
+</tr>
+<tr>
+<td>bluenoseanalytics.com</td>
+<td>2</td>
+<td>0</td>
+<td>2, 3</td>
+</tr>
+<tr>
+<td>itserva.com</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>platform.openai.com</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>developers.openai.com</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>g2.com</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>datacamp.com</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>bioinformatics.ccr.cancer.gov</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>infro.io</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div><h3 id="all-candidates-in-returned-order">All candidates in returned order</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Order</th>
+<th>Page · rounds seen</th>
+<th>Type</th>
+<th>Returned snippet</th>
+<th>Cited</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td><a href="https://www.serplark.com/blog/best-ai-api-platforms/?utm_source=chatgpt.com">Best AI API Platforms in 2026: 10 Tools Compared | Serplark · 3/3</a></td>
+<td>Comparison or review</td>
+<td>Home/Blog/Best AI API Platforms in 2026: 10 Tools Compared  Blog · AI Tools  BEST AI API PLATFORMS IN 2026: 10 TOOLS COMPARED  We compared 10 AI API platforms on per-token prices, free tiers, speed a...</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td><a href="https://www.serplark.com/blog/best-ai-platforms/?utm_source=chatgpt.com">Best AI Platforms in 2026: 8 Tools Compared | Serplark · 3/3</a></td>
+<td>Comparison or review</td>
+<td>Home/Blog/Best AI Platforms in 2026: 8 Tools Compared  Blog · AI Tools  BEST AI PLATFORMS IN 2026: 8 TOOLS COMPARED  We compared 8 general-purpose AI development platforms on models, tools, usage pri...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>3</td>
+<td><a href="https://www.serplark.com/blog/best-ai-inference-platforms-for-enterprise-use/?utm_source=chatgpt.com">Best AI Inference Platforms for Enterprise Use in 2026: 10 Tools Compared · 1/3</a></td>
+<td>Comparison or review</td>
+<td>Home/Blog/Best AI Inference Platforms for Enterprise Use in 2026: 10 Tools Compared  Blog · AI Tools  BEST AI INFERENCE PLATFORMS FOR ENTERPRISE USE IN 2026: 10 TOOLS COMPARED  We compared 10 AI infe...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>4</td>
+<td><a href="https://www.hertiv.com/blog/best-ai-api-platforms?utm_source=chatgpt.com">Best AI API Platforms: 7 Picks Compared | Hertiv blog · 3/3</a></td>
+<td>Comparison or review</td>
+<td>BEST AI API PLATFORMS: 7 PICKS COMPARED  OpenAI leads for breadth, Anthropic for coding and long documents, and OpenRouter for one key across many models. Token prices compared.  Hertiv engineering t...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>5</td>
+<td><a href="https://artificial-intelligence.info/best-ai/api-platforms/?utm_source=chatgpt.com">Best AI API Platforms in 2026 | Artificial-Intelligence.info · 3/3</a></td>
+<td>Comparison or review</td>
+<td>BEST AI API PLATFORMS IN 2026  AI API platforms are for builders calling models in products. This ranking is distinct from coding IDEs and from consumer chat apps.  Last reviewed: August 10, 2026 UTC...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>6</td>
+<td><a href="https://theaileaderboard.org/posts/best-llm-apis?utm_source=chatgpt.com">Best LLM APIs in 2026: 8 Providers Compared | The AI Leaderboard · 3/3</a></td>
+<td>Comparison or review</td>
+<td>Dr. Elena Vasquez  Published September 4, 2026  Reading time 4 min  Dr. Elena Vasquez September 4, 2026 4 min read  BEST LLM APIS IN 2026: PROVIDERS, GATEWAYS AND OPEN MODELS  OpenAI, Anthropic, Goog...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>7</td>
+<td><a href="https://www.itechguides.com/top-8-free-and-paid-apis-for-your-llm/?utm_source=chatgpt.com">Top 8 Free and Paid APIs for Your LLM in 2026 · 1/3</a></td>
+<td>Comparison or review</td>
+<td>TOP 8 FREE AND PAID APIS FOR YOUR LLM  Compare eight leading free and paid APIs for your LLM, including Gemini, Groq, OpenRouter, Mistral, OpenAI, Anthropic, Cohere, and Together AI. Learn which API...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>8</td>
+<td><a href="https://www.itechguides.com/best-openai-api-alternatives-for-developers-building-ai-apps/?utm_source=chatgpt.com">Best OpenAI API Alternatives: Claude, Gemini, Bedrock and More · 3/3</a></td>
+<td>Comparison or review</td>
+<td>BEST OPENAI API ALTERNATIVES FOR DEVELOPERS BUILDING AI APPS  Claude, Gemini and Amazon Bedrock lead the shortlist, but the right OpenAI API alternative depends on compatibility, model capabilities,...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>9</td>
+<td><a href="https://serpastra.com/blog/best-llm-api-providers?utm_source=chatgpt.com">9 Best LLM API Providers in 2026, Compared · 3/3</a></td>
+<td>Comparison or review</td>
+<td>9 BEST LLM API PROVIDERS IN 2026, COMPARED  Compare the 9 best LLM API providers for building apps and agents, from OpenAI, Anthropic and Gemini to Mistral, Amazon Bedrock, Together AI and OpenRouter...</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>1</td>
+<td>10</td>
+<td><a href="https://dit.ai/blog/llm-api-providers?utm_source=chatgpt.com">Best LLM API Providers in 2026: 15 APIs Compared | DIT.ai · 3/3</a></td>
+<td>Comparison or review</td>
+<td>Aug 27, 2026 9 min read  BEST LLM API PROVIDERS IN 2026: PRICE, SPEED, RELIABILITY, AND FREE ACCESS  Compare 15 leading LLM API providers by model access, pricing, speed, reliability, free tiers, pri...</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>1</td>
+<td>11</td>
+<td><a href="https://aitoolfor.org/categories/programming/ai-dev-platforms/?utm_source=chatgpt.com">83 Best AI Developer Platforms and APIs in 2026 · 3/3</a></td>
+<td>Directory</td>
+<td>83 tools · 47 with a free plan · updated December 2026  THE BEST AI DEVELOPER PLATFORMS AND APIS  We checked 83 AI developer platforms and APIs on their own websites: what they do, pricing, free plan...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>12</td>
+<td><a href="https://www.getmaxim.ai/articles/llm-api-providers/?utm_source=chatgpt.com">Top 10 LLM API Providers and How to Use Them Through One Gateway · 2/3</a></td>
+<td>Comparison or review</td>
+<td>TOP 10 LLM API PROVIDERS AND HOW TO USE THEM THROUGH ONE GATEWAY  LLM API providers are companies that serve large language models over an API. This guide compares ten of them, including OpenAI, Anth...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>13</td>
+<td><a href="https://academic.oup.com/view-large/525098859?utm_source=chatgpt.com">Table 1. Open in new tab Overview of... | Oxford Academic · 3/3</a></td>
+<td>Academic</td>
+<td>Table 1.  Overview of features of the six LLMs used  Feature .   | ChatGPT (GPT4o) .   | Gemini .   | Copilot .   | Mistral Large 2 .   | Claude 3.5 Sonnet .   | Llama 3.1 . --- | --- | --- | --- | -...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>14</td>
+<td><a href="https://www.biorxiv.org/content/10.64898/2026.06.13.732088v1.full.pdf?utm_source=chatgpt.com#page=61">[Nat.Methods] MetaHarmonizer · 3/3</a></td>
+<td>Academic</td>
+<td>SUPPLEMENTARY TABLE 15. PRACTICAL GUIDE TO LLM MODEL SELECTION FOR SCHEMAMAPPER ALIAS GENERATION  Decision-support summary for the seven alias dictionaries evaluated on the GDC schema-matching benchma...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>15</td>
+<td><a href="https://www.biorxiv.org/content/10.64898/2026.06.12.731844v1.full.pdf?utm_source=chatgpt.com#page=6">FlowBench: agentic bioinformatics · 2/3</a></td>
+<td>Academic</td>
+<td>PANEL B — MEAN RELATIVE COST PER PROMPT  Horizontal bar chart. X-axis: Relative cost (0–1000). Values are expressed relative to the cheapest model (1.00×).  Provider color legend: - Orange: Anthropic...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>16</td>
+<td><a href="https://www.sciencedirect.com/science/article/abs/pii/S0097849326000154?utm_source=chatgpt.com">Evaluating LLMs’ abilities to create charts, a systematic approach - ScienceDirect · 3/3</a></td>
+<td>Academic</td>
+<td>6.3. COSTS ANALYSIS  As previously stated, we conducted our experiments employing free APIs whenever feasible or OpenRouter.ai when there was no alternative. The advantage of using OpenRouter is that...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>17</td>
+<td><a href="https://www.sciencedirect.com/org/science/article/pii/S2156183426000070?utm_source=chatgpt.com">A Comparative Study of Cloud GPU Offerings for AI/ML Engineers - ScienceDirect · 3/3</a></td>
+<td>Academic</td>
+<td>MLOPS AND CI/CD SUPPORT  CI/CD FOR ML  CI/CD are essential components of MLOps. These practices automate tasks, enhance reliability, and facilitate scalability throughout the ML lifecycle. CI/CD pipel...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>18</td>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13375586/pdf/?utm_source=chatgpt.com#page=9">General-purpose large language models outperform specialized clinical AI tools on medical benchmarks · 2/3</a></td>
+<td>Academic</td>
+<td>Brief Communication  [see linked page]  EXTENDED DATA TABLE 2 | COST COMPARISON OF EVALUATED AI SYSTEMS    | Model | Access Type | Cost Structure | |---|---|---...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>19</td>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11605263/pdf/?utm_source=chatgpt.com#page=16">Untitled · 2/3</a></td>
+<td>Academic</td>
+<td>JOURNAL OF MEDICAL INTERNET RESEARCH — Nagarajan et al  TABLE 5. COMPARABLE PRICING OF LARGE LANGUAGE MODELS THROUGH APPLICATION PROGRAMMING INTERFACE ACROSS CLOUD SERVICE PROVIDERS  Comparable pricin...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>20</td>
+<td><a href="https://azure.microsoft.com/en-gb/products/ai-foundry/tools?utm_source=chatgpt.com">Foundry Tools | Microsoft Azure · 2/3</a></td>
+<td>Official</td>
+<td>FOUNDRY TOOLS  Build cutting-edge, market-ready AI applications with customizable tools, APIs, and models.  BUILD INTELLIGENT APPS WITH INDUSTRY-LEADING AI TOOLS  • Build intelligent agents fast...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>21</td>
+<td><a href="https://link.springer.com/chapter/10.1007/978-3-032-08872-7_5?utm_source=chatgpt.com">Systems and Tools to Use NLP and LLMs: Getting Started | Springer Nature Link · 2/3</a></td>
+<td>Academic</td>
+<td>HOW TO USE THE GROQ API  Groq (not to be confused with the Grok LLM from xAI) is a start-up developing hardware for accelerated AI inference. The company also hosts a collection of open-weight LLMs ac...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>22</td>
+<td><a href="https://link.springer.com/article/10.1186/s40537-025-01330-3?utm_source=chatgpt.com">Meta-analysis of large language models: benchmarking DeepSeek-R1 against ChatGPT, Gemini, Qwen, and LLaMA | Journal of Big Data | Springer Nature Link · 3/3</a></td>
+<td>Academic</td>
+<td>META-ANALYSIS OF LARGE LANGUAGE MODELS: BENCHMARKING DEEPSEEK-R1 AGAINST CHATGPT, GEMINI, QWEN, AND LLAMA  * Research * Open access * Published: 19 December 2025  * Volume 13, article number 26 (2026...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>23</td>
+<td><a href="https://link.springer.com/content/pdf/10.1007/s10791-026-09905-1.pdf?utm_source=chatgpt.com#page=12">Demir and Yavuz *Discover Computing* (2026) 29:20 · 3/3</a></td>
+<td>Academic</td>
+<td>Page 12 of 28  TABLE 3. MODELS AND FEATURES INCLUDED IN THE EVALUATION    | Model | LLM name | Variant/Architecture | General parameter information | Latest version | API capabilities |...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1</td>
+<td>24</td>
+<td><a href="https://s3.amazonaws.com/media.mediapost.com/uploads/2026_AI_tools.pdf?utm_source=chatgpt.com#page=4">[Data Table] Ranking the Top 100 Most Popular AI Tools in the World by Web Visits · 3/3</a></td>
+<td>Data table</td>
+<td>(may 2024 - apr 2026)  DEEP DIVE: TOP 20 MOST POPULAR AI TOOLS IN THE WORLD BY WEB VISITS IN 2026  The Top 100 ranking gives us the full picture, but most web visits are still concentrated near the to...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td><a href="https://platform.openai.com/pricing/?utm_source=chatgpt.com">Pricing | OpenAI API · 1/3</a></td>
+<td>Official</td>
+<td>Cyber models  Our latest Daybreak models.  Prices per 1M tokens.  | Short context  | Long context --- | --- | --- Model  | Input  | Cached input  | Cache writes  | Output  | Input  | Cached input  |...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td><a href="https://developers.openai.com/api/docs/pricing?utm_source=chatgpt.com">Pricing | OpenAI API · 1/3</a></td>
+<td>Official</td>
+<td>PRICING  Copy Page    Flagship models  Speed  Context length  Short Long  Prices per 1M tokens.  Standard Batch Flex (beta)*Fast Ultrafast  | Prompt caching --- | --- Model  | Input  | Output  | Cach...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td><a href="https://www.itserva.com/blog/best-ai-inference-platforms-for-enterprise-use/?utm_source=chatgpt.com">8 Best AI Inference Platforms for Enterprise 2026 | itserva · 1/3</a></td>
+<td>Comparison or review</td>
+<td>8 BEST AI INFERENCE PLATFORMS FOR ENTERPRISE USE FOR 2026, RANKED BY USE CASE  By itserva Editorial Team Last verified Dec 6, 2026 How we rank 13 min read  Quick answer  The best AI inference platfor...</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td><a href="https://www.itserva.com/blog/best-enterprise-ai-platforms/?utm_source=chatgpt.com">8 Best Enterprise AI Platforms for 2026, Ranked | itserva · 1/3</a></td>
+<td>Comparison or review</td>
+<td>8 BEST ENTERPRISE AI PLATFORMS FOR 2026, RANKED BY USE CASE  By itserva Editorial Team Last verified Dec 5, 2026 How we rank 13 min read  Quick answer  The best enterprise AI platform in 2026 is Micr...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5</td>
+<td><a href="https://www.serplark.com/blog/best-ai-api-platforms/?utm_source=chatgpt.com">Best AI API Platforms in 2026: 10 Tools Compared | Serplark · 3/3</a></td>
+<td>Comparison or review</td>
+<td>Home/Blog/Best AI API Platforms in 2026: 10 Tools Compared  Blog · AI Tools  BEST AI API PLATFORMS IN 2026: 10 TOOLS COMPARED  We compared 10 AI API platforms on per-token prices, free tiers, speed a...</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+<td><a href="https://www.serplark.com/blog/best-ai-platforms/?utm_source=chatgpt.com">Best AI Platforms in 2026: 8 Tools Compared | Serplark · 3/3</a></td>
+<td>Comparison or review</td>
+<td>Home/Blog/Best AI Platforms in 2026: 8 Tools Compared  Blog · AI Tools  BEST AI PLATFORMS IN 2026: 8 TOOLS COMPARED  We compared 8 general-purpose AI development platforms on models, tools, usage pri...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>7</td>
+<td><a href="https://www.getmaxim.ai/articles/llm-api-providers/?utm_source=chatgpt.com">Top 10 LLM API Providers and How to Use Them Through One Gateway · 2/3</a></td>
+<td>Comparison or review</td>
+<td>TOP 10 LLM API PROVIDERS AND HOW TO USE THEM THROUGH ONE GATEWAY  LLM API providers are companies that serve large language models over an API. This guide compares ten of them, including OpenAI, Anth...</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>8</td>
+<td><a href="https://www.g2.com/articles/ai-api-pricing?utm_source=chatgpt.com">How Much Do AI APIs Cost? A 2026 Pricing Guide · 1/3</a></td>
+<td>Comparison or review</td>
+<td>HOW MUCH DO AI APIS COST? A 2026 PRICING GUIDE  June 29, 2026  by Sudipto Paul  AI API pricing ranges from $0.01 to $30 per million input tokens and $0.02 to $180 per million output tokens, depending...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9</td>
+<td><a href="https://theaileaderboard.org/posts/best-llm-apis?utm_source=chatgpt.com">Best LLM APIs in 2026: 8 Providers Compared | The AI Leaderboard · 3/3</a></td>
+<td>Comparison or review</td>
+<td>Dr. Elena Vasquez  Published September 4, 2026  Reading time 4 min  Dr. Elena Vasquez September 4, 2026 4 min read  BEST LLM APIS IN 2026: PROVIDERS, GATEWAYS AND OPEN MODELS  OpenAI, Anthropic, Goog...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>10</td>
+<td><a href="https://www.guideflow.com/blog/ai-sdk?utm_source=chatgpt.com">12 best AI SDK tools for 2026 - Guideflow Blog · 2/3</a></td>
+<td>Comparison or review</td>
+<td>12 BEST AI SDK TOOLS FOR 2026  Team Guideflow November 9, 2026  Your team can prototype an AI feature in a week. Keeping it reliable across providers, user segments, schema changes, rate limits, and...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>11</td>
+<td><a href="https://www.datacamp.com/blog/best-llm-api-providers?utm_source=chatgpt.com">The 10 Best LLM API Providers: Which Fits Your AI Workflow? | DataCamp · 1/3</a></td>
+<td>Comparison or review</td>
+<td>LLM API PROVIDERS COMPARISON TABLE  The table below compares the top LLM API providers bas ed on their key advantages and main drawbacks.  Provider  | Key advantages  | Main drawbacks OpenAI  | Stron...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>12</td>
+<td><a href="https://dit.ai/blog/llm-api-providers?utm_source=chatgpt.com">Best LLM API Providers in 2026: 15 APIs Compared | DIT.ai · 3/3</a></td>
+<td>Comparison or review</td>
+<td>Aug 27, 2026 9 min read  BEST LLM API PROVIDERS IN 2026: PRICE, SPEED, RELIABILITY, AND FREE ACCESS  Compare 15 leading LLM API providers by model access, pricing, speed, reliability, free tiers, pri...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>13</td>
+<td><a href="https://serpastra.com/blog/best-llm-api-providers?utm_source=chatgpt.com">9 Best LLM API Providers in 2026, Compared · 3/3</a></td>
+<td>Comparison or review</td>
+<td>9 BEST LLM API PROVIDERS IN 2026, COMPARED  Compare the 9 best LLM API providers for building apps and agents, from OpenAI, Anthropic and Gemini to Mistral, Amazon Bedrock, Together AI and OpenRouter...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>14</td>
+<td><a href="https://apiscout.dev/guides/best-ai-apis-for-developers-2026?utm_source=chatgpt.com">Top AI APIs for Developers 2026: Ranked | APIScout · 2/3</a></td>
+<td>Comparison or review</td>
+<td>TOP AI APIS FOR DEVELOPERS 2026: RANKED  March 8, 2026·APIScout Team·11 min read  OpenAI, Anthropic, Gemini, Mistral, and Groq: best AI APIs for developers in 2026 compared — pricing, rate limits, an...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>15</td>
+<td><a href="https://www.itechguides.com/best-openai-api-alternatives-for-developers-building-ai-apps/?utm_source=chatgpt.com">Best OpenAI API Alternatives: Claude, Gemini, Bedrock and More · 3/3</a></td>
+<td>Comparison or review</td>
+<td>BEST OPENAI API ALTERNATIVES FOR DEVELOPERS BUILDING AI APPS  Claude, Gemini and Amazon Bedrock lead the shortlist, but the right OpenAI API alternative depends on compatibility, model capabilities,...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>16</td>
+<td><a href="https://aitoolfor.org/categories/programming/ai-dev-platforms/?utm_source=chatgpt.com">83 Best AI Developer Platforms and APIs in 2026 · 3/3</a></td>
+<td>Directory</td>
+<td>83 tools · 47 with a free plan · updated December 2026  THE BEST AI DEVELOPER PLATFORMS AND APIS  We checked 83 AI developer platforms and APIs on their own websites: what they do, pricing, free plan...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>17</td>
+<td><a href="https://academic.oup.com/view-large/525098859?utm_source=chatgpt.com">Table 1. Open in new tab Overview of... | Oxford Academic · 3/3</a></td>
+<td>Academic</td>
+<td>Table 1.  Overview of features of the six LLMs used  Feature .   | ChatGPT (GPT4o) .   | Gemini .   | Copilot .   | Mistral Large 2 .   | Claude 3.5 Sonnet .   | Llama 3.1 . --- | --- | --- | --- | -...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>18</td>
+<td><a href="https://www.biorxiv.org/content/10.64898/2026.06.13.732088v1.full.pdf?utm_source=chatgpt.com#page=61">[Nat.Methods] MetaHarmonizer · 3/3</a></td>
+<td>Academic</td>
+<td>SUPPLEMENTARY TABLE 15. PRACTICAL GUIDE TO LLM MODEL SELECTION FOR SCHEMAMAPPER ALIAS GENERATION  Decision-support summary for the seven alias dictionaries evaluated on the GDC schema-matching benchma...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>19</td>
+<td><a href="https://www.biorxiv.org/content/10.64898/2026.05.13.724985v1.full.pdf?utm_source=chatgpt.com#page=2">Evaluating open LLMs for agentic analysis orchestration in a typical biomedical lab · 1/3</a></td>
+<td>Academic</td>
+<td>| Lab | Family / latest | Sizes (total; active for MoE) | Architecture | Coder variant | Reasoning variant | License | |---|---|---|---|---|---|---| | Meta | Llama 4 [11] | Scout 109...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>20</td>
+<td><a href="https://www.biorxiv.org/content/10.64898/2026.09.03.749010v1.full.pdf?utm_source=chatgpt.com#page=4">BioSecBench-Function: A Verifiable Benchmark for Reasoning about Biological Function from Experimental Data · 1/3</a></td>
+<td>Academic</td>
+<td>B. ENDPOINT PASS RATE  Endpoint pass rate (%) by configuration, with 95% t intervals over evaluations. Bars are colored by provider.   RankModel / harness configuration...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>21</td>
+<td><a href="https://link.springer.com/article/10.1007/s10791-026-09905-1?utm_source=chatgpt.com">Evaluating the performance of generative artificial intelligence models in multidimensional data analysis tasks: a comparative study with large language models | Discover Computing | Springer Nature Link · 1/3</a></td>
+<td>Academic</td>
+<td>4 FINDINGS  4.1 OVERALL PERFORMANCE EVALUATION  The overall performance scores of the eight generative AI models evaluated in this study are based on averages calculated across five main categories an...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>22</td>
+<td><a href="https://link.springer.com/article/10.1186/s40537-025-01330-3?utm_source=chatgpt.com">Meta-analysis of large language models: benchmarking DeepSeek-R1 against ChatGPT, Gemini, Qwen, and LLaMA | Journal of Big Data | Springer Nature Link · 3/3</a></td>
+<td>Academic</td>
+<td>META-ANALYSIS OF LARGE LANGUAGE MODELS: BENCHMARKING DEEPSEEK-R1 AGAINST CHATGPT, GEMINI, QWEN, AND LLAMA  * Research * Open access * Published: 19 December 2025  * Volume 13, article number 26 (2026...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>23</td>
+<td><a href="https://link.springer.com/content/pdf/10.1007/s10791-026-09905-1.pdf?utm_source=chatgpt.com#page=12">Demir and Yavuz *Discover Computing* (2026) 29:20 · 3/3</a></td>
+<td>Academic</td>
+<td>Page 12 of 28  TABLE 3. MODELS AND FEATURES INCLUDED IN THE EVALUATION    | Model | LLM name | Variant/Architecture | General parameter information | Latest version | API capabilities |...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>24</td>
+<td><a href="https://www.sciencedirect.com/science/article/abs/pii/S0097849326000154?utm_source=chatgpt.com">Evaluating LLMs’ abilities to create charts, a systematic approach - ScienceDirect · 3/3</a></td>
+<td>Academic</td>
+<td>6.3. COSTS ANALYSIS  As previously stated, we conducted our experiments employing free APIs whenever feasible or OpenRouter.ai when there was no alternative. The advantage of using OpenRouter is that...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>25</td>
+<td><a href="https://www.sciencedirect.com/org/science/article/pii/S2156183426000070?utm_source=chatgpt.com">A Comparative Study of Cloud GPU Offerings for AI/ML Engineers - ScienceDirect · 3/3</a></td>
+<td>Academic</td>
+<td>MLOPS AND CI/CD SUPPORT  CI/CD FOR ML  CI/CD are essential components of MLOps. These practices automate tasks, enhance reliability, and facilitate scalability throughout the ML lifecycle. CI/CD pipel...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>26</td>
+<td><a href="https://azure.microsoft.com/en-us/products/ai-foundry/tools/language?utm_source=chatgpt.com">Azure Language in Foundry Tools | Microsoft Azure · 1/3</a></td>
+<td>Official</td>
+<td>GET STARTED WITH AZURE LANGUAGE  Image: A man wearing glasses and a vest looks down at a computer.  AZURE LANGUAGE DOCUMENTATION  Explore tutorials, API references, and other Language resources.  Lear...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>27</td>
+<td><a href="https://s3.amazonaws.com/media.mediapost.com/uploads/2026_AI_tools.pdf?utm_source=chatgpt.com#page=4">[Data Table] Ranking the Top 100 Most Popular AI Tools in the World by Web Visits · 3/3</a></td>
+<td>Data table</td>
+<td>(may 2024 - apr 2026)  DEEP DIVE: TOP 20 MOST POPULAR AI TOOLS IN THE WORLD BY WEB VISITS IN 2026  The Top 100 ranking gives us the full picture, but most web visits are still concentrated near the to...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>28</td>
+<td><a href="https://bioinformatics.ccr.cancer.gov/class_manager/file/class_file/view/cf135e47240a811545ce1f08693dcd43?utm_source=chatgpt.com#page=11"># Cloud Services Providers Overview &#x26; GenAI Capabilities · 1/3</a></td>
+<td>Comparison or review</td>
+<td>CLOUD SERVICES PROVIDERS OVERVIEW &#x26; GENAI CAPABILITIES  There has been a large push towards using Generative AI tooling through STRIDES by exploring multiple use cases:  &#x3C;visual_ele...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>29</td>
+<td><a href="https://artificial-intelligence.info/best-ai/api-platforms/?utm_source=chatgpt.com">Best AI API Platforms in 2026 | Artificial-Intelligence.info · 3/3</a></td>
+<td>Comparison or review</td>
+<td>BEST AI API PLATFORMS IN 2026  AI API platforms are for builders calling models in products. This ranking is distinct from coding IDEs and from consumer chat apps.  Last reviewed: August 10, 2026 UTC...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>30</td>
+<td><a href="https://infro.io/models?utm_source=chatgpt.com">AI models: API pricing, providers and model ids · INFRO · 1/3</a></td>
+<td>Comparison or review</td>
+<td>Models  THE MODELS YOUR PROVIDERS SERVE.  297 models across 32 provider kinds. INFRO routes each request to a model through a provider account you connect, so what you can call is what your connectio...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>31</td>
+<td><a href="https://www.hertiv.com/blog/best-ai-api-platforms?utm_source=chatgpt.com">Best AI API Platforms: 7 Picks Compared | Hertiv blog · 3/3</a></td>
+<td>Comparison or review</td>
+<td>BEST AI API PLATFORMS: 7 PICKS COMPARED  OpenAI leads for breadth, Anthropic for coding and long documents, and OpenRouter for one key across many models. Token prices compared.  Hertiv engineering t...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>32</td>
+<td><a href="https://www.bluenoseanalytics.com/blog/alternatives-to-openai-api/?utm_source=chatgpt.com">OpenAI API Alternatives: 6 LLM APIs Compared in 2026 | Bluenose Analytics · 2/3</a></td>
+<td>Comparison or review</td>
+<td>OPENAI API ALTERNATIVES: 6 LLM APIS COMPARED IN 2026  Six OpenAI API alternatives compared on per-token prices: Anthropic, Google Gemini, Mistral, Cohere, Groq, and Together AI, checked in 2026.  B B...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td><a href="https://www.serplark.com/blog/best-ai-api-platforms/?utm_source=chatgpt.com">Best AI API Platforms in 2026: 10 Tools Compared | Serplark · 3/3</a></td>
+<td>Comparison or review</td>
+<td>Home/Blog/Best AI API Platforms in 2026: 10 Tools Compared  Blog · AI Tools  BEST AI API PLATFORMS IN 2026: 10 TOOLS COMPARED  We compared 10 AI API platforms on per-token prices, free tiers, speed a...</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td><a href="https://www.serplark.com/blog/best-ai-platforms/?utm_source=chatgpt.com">Best AI Platforms in 2026: 8 Tools Compared | Serplark · 3/3</a></td>
+<td>Comparison or review</td>
+<td>Home/Blog/Best AI Platforms in 2026: 8 Tools Compared  Blog · AI Tools  BEST AI PLATFORMS IN 2026: 8 TOOLS COMPARED  We compared 8 general-purpose AI development platforms on models, tools, usage pri...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td><a href="https://www.hertiv.com/blog/best-ai-api-platforms?utm_source=chatgpt.com">Best AI API Platforms: 7 Picks Compared | Hertiv blog · 3/3</a></td>
+<td>Comparison or review</td>
+<td>BEST AI API PLATFORMS: 7 PICKS COMPARED  OpenAI leads for breadth, Anthropic for coding and long documents, and OpenRouter for one key across many models. Token prices compared.  Hertiv engineering t...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td><a href="https://theaileaderboard.org/posts/best-llm-apis?utm_source=chatgpt.com">Best LLM APIs in 2026: 8 Providers Compared | The AI Leaderboard · 3/3</a></td>
+<td>Comparison or review</td>
+<td>Dr. Elena Vasquez  Published September 4, 2026  Reading time 4 min  Dr. Elena Vasquez September 4, 2026 4 min read  BEST LLM APIS IN 2026: PROVIDERS, GATEWAYS AND OPEN MODELS  OpenAI, Anthropic, Goog...</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5</td>
+<td><a href="https://www.guideflow.com/blog/ai-sdk?utm_source=chatgpt.com">12 best AI SDK tools for 2026 - Guideflow Blog · 2/3</a></td>
+<td>Comparison or review</td>
+<td>* Best for direct model access: OpenAI for teams standardizing on its platform; Anthropic for Claude-based assistants and copilots * Best for enterprise cloud: Amazon Bedrock for AWS-first organizatio...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6</td>
+<td><a href="https://artificial-intelligence.info/best-ai/api-platforms/?utm_source=chatgpt.com">Best AI API Platforms in 2026 | Artificial-Intelligence.info · 3/3</a></td>
+<td>Comparison or review</td>
+<td>BEST AI API PLATFORMS IN 2026  AI API platforms are for builders calling models in products. This ranking is distinct from coding IDEs and from consumer chat apps.  Last reviewed: August 10, 2026 UTC...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7</td>
+<td><a href="https://serpastra.com/blog/best-llm-api-providers?utm_source=chatgpt.com">9 Best LLM API Providers in 2026, Compared · 3/3</a></td>
+<td>Comparison or review</td>
+<td>9 BEST LLM API PROVIDERS IN 2026, COMPARED  Compare the 9 best LLM API providers for building apps and agents, from OpenAI, Anthropic and Gemini to Mistral, Amazon Bedrock, Together AI and OpenRouter...</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8</td>
+<td><a href="https://aitoolfor.org/categories/programming/ai-dev-platforms/?utm_source=chatgpt.com">83 Best AI Developer Platforms and APIs in 2026 · 3/3</a></td>
+<td>Directory</td>
+<td>83 tools · 47 with a free plan · updated December 2026  THE BEST AI DEVELOPER PLATFORMS AND APIS  We checked 83 AI developer platforms and APIs on their own websites: what they do, pricing, free plan...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+<td><a href="https://www.bluenoseanalytics.com/blog/alternatives-to-openai-api/?utm_source=chatgpt.com">OpenAI API Alternatives: 6 LLM APIs Compared in 2026 | Bluenose Analytics · 2/3</a></td>
+<td>Comparison or review</td>
+<td>OPENAI API ALTERNATIVES: 6 LLM APIS COMPARED IN 2026  Six OpenAI API alternatives compared on per-token prices: Anthropic, Google Gemini, Mistral, Cohere, Groq, and Together AI, checked in 2026.  B B...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>10</td>
+<td><a href="https://www.itechguides.com/best-openai-api-alternatives-for-developers-building-ai-apps/?utm_source=chatgpt.com">Best OpenAI API Alternatives: Claude, Gemini, Bedrock and More · 3/3</a></td>
+<td>Comparison or review</td>
+<td>BEST OPENAI API ALTERNATIVES FOR DEVELOPERS BUILDING AI APPS  Claude, Gemini and Amazon Bedrock lead the shortlist, but the right OpenAI API alternative depends on compatibility, model capabilities,...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>11</td>
+<td><a href="https://apiscout.dev/guides/best-ai-apis-for-developers-2026?utm_source=chatgpt.com">Top AI APIs for Developers 2026: Ranked | APIScout · 2/3</a></td>
+<td>Comparison or review</td>
+<td>TOP AI APIS FOR DEVELOPERS 2026: RANKED  March 8, 2026·APIScout Team·11 min read  OpenAI, Anthropic, Gemini, Mistral, and Groq: best AI APIs for developers in 2026 compared — pricing, rate limits, an...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>12</td>
+<td><a href="https://dit.ai/blog/llm-api-providers?utm_source=chatgpt.com">Best LLM API Providers in 2026: 15 APIs Compared | DIT.ai · 3/3</a></td>
+<td>Comparison or review</td>
+<td>Aug 27, 2026 9 min read  BEST LLM API PROVIDERS IN 2026: PRICE, SPEED, RELIABILITY, AND FREE ACCESS  Compare 15 leading LLM API providers by model access, pricing, speed, reliability, free tiers, pri...</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>13</td>
+<td><a href="https://academic.oup.com/view-large/525098859?utm_source=chatgpt.com">Table 1. Open in new tab Overview of... | Oxford Academic · 3/3</a></td>
+<td>Academic</td>
+<td>Table 1.  Overview of features of the six LLMs used  Feature .   | ChatGPT (GPT4o) .   | Gemini .   | Copilot .   | Mistral Large 2 .   | Claude 3.5 Sonnet .   | Llama 3.1 . --- | --- | --- | --- | -...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>14</td>
+<td><a href="https://www.biorxiv.org/content/10.64898/2026.06.13.732088v1.full.pdf?utm_source=chatgpt.com#page=61">[Nat.Methods] MetaHarmonizer · 3/3</a></td>
+<td>Academic</td>
+<td>SUPPLEMENTARY TABLE 15. PRACTICAL GUIDE TO LLM MODEL SELECTION FOR SCHEMAMAPPER ALIAS GENERATION  Decision-support summary for the seven alias dictionaries evaluated on the GDC schema-matching benchma...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>15</td>
+<td><a href="https://www.biorxiv.org/content/10.64898/2026.06.12.731844v1.full.pdf?utm_source=chatgpt.com#page=6">FlowBench: agentic bioinformatics · 2/3</a></td>
+<td>Academic</td>
+<td>PANEL B — MEAN RELATIVE COST PER PROMPT  Horizontal bar chart. X-axis: Relative cost (0–1000). Values are expressed relative to the cheapest model (1.00×).  Provider color legend: - Orange: Anthropic...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>16</td>
+<td><a href="https://www.sciencedirect.com/science/article/abs/pii/S0097849326000154?utm_source=chatgpt.com">Evaluating LLMs’ abilities to create charts, a systematic approach - ScienceDirect · 3/3</a></td>
+<td>Academic</td>
+<td>6.3. COSTS ANALYSIS  As previously stated, we conducted our experiments employing free APIs whenever feasible or OpenRouter.ai when there was no alternative. The advantage of using OpenRouter is that...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>17</td>
+<td><a href="https://www.sciencedirect.com/org/science/article/pii/S2156183426000070?utm_source=chatgpt.com">A Comparative Study of Cloud GPU Offerings for AI/ML Engineers - ScienceDirect · 3/3</a></td>
+<td>Academic</td>
+<td>MLOPS AND CI/CD SUPPORT  CI/CD FOR ML  CI/CD are essential components of MLOps. These practices automate tasks, enhance reliability, and facilitate scalability throughout the ML lifecycle. CI/CD pipel...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>18</td>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13375586/pdf/?utm_source=chatgpt.com#page=9">General-purpose large language models outperform specialized clinical AI tools on medical benchmarks · 2/3</a></td>
+<td>Academic</td>
+<td>Brief Communication  [see linked page]  EXTENDED DATA TABLE 2 | COST COMPARISON OF EVALUATED AI SYSTEMS    | Model | Access Type | Cost Structure | |---|---|---...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>19</td>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11605263/pdf/?utm_source=chatgpt.com#page=16">Untitled · 2/3</a></td>
+<td>Academic</td>
+<td>JOURNAL OF MEDICAL INTERNET RESEARCH — Nagarajan et al  TABLE 5. COMPARABLE PRICING OF LARGE LANGUAGE MODELS THROUGH APPLICATION PROGRAMMING INTERFACE ACROSS CLOUD SERVICE PROVIDERS  Comparable pricin...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>20</td>
+<td><a href="https://azure.microsoft.com/en-gb/products/ai-foundry/tools?utm_source=chatgpt.com">Foundry Tools | Microsoft Azure · 2/3</a></td>
+<td>Official</td>
+<td>FOUNDRY TOOLS  Build cutting-edge, market-ready AI applications with customizable tools, APIs, and models.  BUILD INTELLIGENT APPS WITH INDUSTRY-LEADING AI TOOLS  • Build intelligent agents fast...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>21</td>
+<td><a href="https://link.springer.com/chapter/10.1007/978-3-032-08872-7_5?utm_source=chatgpt.com">Systems and Tools to Use NLP and LLMs: Getting Started | Springer Nature Link · 2/3</a></td>
+<td>Academic</td>
+<td>HOW TO USE THE GROQ API  Groq (not to be confused with the Grok LLM from xAI) is a start-up developing hardware for accelerated AI inference. The company also hosts a collection of open-weight LLMs ac...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>22</td>
+<td><a href="https://link.springer.com/content/pdf/10.1007/s10791-026-09905-1.pdf?utm_source=chatgpt.com#page=12">Demir and Yavuz *Discover Computing* (2026) 29:20 · 3/3</a></td>
+<td>Academic</td>
+<td>Page 12 of 28  TABLE 3. MODELS AND FEATURES INCLUDED IN THE EVALUATION    | Model | LLM name | Variant/Architecture | General parameter information | Latest version | API capabilities |...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>23</td>
+<td><a href="https://link.springer.com/article/10.1186/s40537-025-01330-3?utm_source=chatgpt.com">Meta-analysis of large language models: benchmarking DeepSeek-R1 against ChatGPT, Gemini, Qwen, and LLaMA | Journal of Big Data | Springer Nature Link · 3/3</a></td>
+<td>Academic</td>
+<td>ABSTRACT  The rapid evolution of large language models (LLMs), GPT-4 Turbo, Google Gemini, Qwen, Meta’s LLaMA 3.1, and DeepSeek-R1 has redefined the landscape of artificial intelligence. In the study,...</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>24</td>
+<td><a href="https://s3.amazonaws.com/media.mediapost.com/uploads/2026_AI_tools.pdf?utm_source=chatgpt.com#page=4">[Data Table] Ranking the Top 100 Most Popular AI Tools in the World by Web Visits · 3/3</a></td>
+<td>Data table</td>
+<td>(may 2024 - apr 2026)  DEEP DIVE: TOP 20 MOST POPULAR AI TOOLS IN THE WORLD BY WEB VISITS IN 2026  The Top 100 ranking gives us the full picture, but most web visits are still concentrated near the to...</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-6">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 06</span><span>Citation selection</span></div>
+<h2 id="citation-selection">Citation selection</h2>
+<p>Across 40 citations to 20 distinct URLs, 10 matched a candidate in the same round. That is 25% of citations and 12.5% of candidates. All 40 appeared in the source lists and the answer text. The 30 unmatched citations pointed to provider sites. The records do not explain how those links were chosen. Serpastra and DIT.ai appeared as candidates in all three rounds and earned citations in rounds 1 and 3.</p><h3 id="page-overlap-within-each-round">Page overlap within each round</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Class</th>
+<th>Pages</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Retrieved and cited</td>
+<td>3</td>
+<td>12.5% of candidates and 23.08% of citations</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Candidate only</td>
+<td>21</td>
+<td>No matching citation</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Citation only</td>
+<td>10</td>
+<td>No matching candidate URL</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Unresolved</td>
+<td>0</td>
+<td>All URLs readable</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Retrieved and cited</td>
+<td>3</td>
+<td>9.38% of candidates and 23.08% of citations</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Candidate only</td>
+<td>29</td>
+<td>No matching citation</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Citation only</td>
+<td>10</td>
+<td>No matching candidate URL</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Unresolved</td>
+<td>0</td>
+<td>All URLs readable</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Retrieved and cited</td>
+<td>4</td>
+<td>16.67% of candidates and 28.57% of citations</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Candidate only</td>
+<td>20</td>
+<td>No matching citation</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Citation only</td>
+<td>10</td>
+<td>No matching candidate URL</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Unresolved</td>
+<td>0</td>
+<td>All URLs readable</td>
+</tr>
+</tbody>
+</table></div><h3 id="sources-and-answer-links">Sources and answer links</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Order</th>
+<th>Source</th>
+<th>Host · total citations</th>
+<th>Type</th>
+<th>Candidate</th>
+<th>In answer</th>
+<th>Rounds cited</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td><a href="https://platform.openai.com/">OpenAI Platform</a></td>
+<td>platform.openai.com · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td><a href="https://console.anthropic.com/">Anthropic Console</a></td>
+<td>console.anthropic.com · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>3</td>
+<td><a href="https://aistudio.google.com/">Google AI Studio</a></td>
+<td>aistudio.google.com · 1</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>4</td>
+<td><a href="https://openrouter.ai/">OpenRouter</a></td>
+<td>openrouter.ai · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>5</td>
+<td><a href="https://console.mistral.ai/">Mistral Console</a></td>
+<td>console.mistral.ai · 1</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>6</td>
+<td><a href="https://platform.deepseek.com/">DeepSeek Platform</a></td>
+<td>platform.deepseek.com · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>7</td>
+<td><a href="https://console.groq.com/">Groq Console</a></td>
+<td>console.groq.com · 1</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>8</td>
+<td><a href="https://www.together.ai/">Together AI</a></td>
+<td>together.ai · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>9</td>
+<td><a href="https://aws.amazon.com/bedrock/">AWS Bedrock</a></td>
+<td>aws.amazon.com · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>10</td>
+<td><a href="https://cohere.com/">Cohere</a></td>
+<td>cohere.com · 2</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>11</td>
+<td><a href="https://www.serplark.com/blog/best-ai-api-platforms/?utm_source=chatgpt.com">Best AI API Platforms in 2026: 10 Tools Compared</a></td>
+<td>serplark.com · 3</td>
+<td>Comparison or review</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>12</td>
+<td><a href="https://serpastra.com/blog/best-llm-api-providers?utm_source=chatgpt.com">9 Best LLM API Providers in 2026, Compared</a></td>
+<td>serpastra.com · 2</td>
+<td>Comparison or review</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>13</td>
+<td><a href="https://dit.ai/blog/llm-api-providers?utm_source=chatgpt.com">Best LLM API Providers in 2026: 15 APIs Compared</a></td>
+<td>dit.ai · 2</td>
+<td>Comparison or review</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td><a href="https://platform.openai.com/">OpenAI Platform</a></td>
+<td>platform.openai.com · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td><a href="https://console.anthropic.com/">Anthropic Console</a></td>
+<td>console.anthropic.com · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td><a href="https://ai.google.dev/">Google AI Studio</a></td>
+<td>ai.google.dev · 2</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td><a href="https://openrouter.ai/">OpenRouter</a></td>
+<td>openrouter.ai · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5</td>
+<td><a href="https://www.together.ai/">Together AI</a></td>
+<td>together.ai · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+<td><a href="https://groq.com/">Groq</a></td>
+<td>groq.com · 2</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>7</td>
+<td><a href="https://platform.deepseek.com/">DeepSeek Platform</a></td>
+<td>platform.deepseek.com · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>8</td>
+<td><a href="https://mistral.ai/">Mistral AI</a></td>
+<td>mistral.ai · 2</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9</td>
+<td><a href="https://fireworks.ai/">Fireworks AI</a></td>
+<td>fireworks.ai · 1</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>10</td>
+<td><a href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a></td>
+<td>aws.amazon.com · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>11</td>
+<td><a href="https://www.itserva.com/blog/best-ai-inference-platforms-for-enterprise-use/?utm_source=chatgpt.com">8 Best AI Inference Platforms for Enterprise 2026</a></td>
+<td>itserva.com · 1</td>
+<td>Comparison or review</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>12</td>
+<td><a href="https://www.serplark.com/blog/best-ai-api-platforms/?utm_source=chatgpt.com">Best AI API Platforms in 2026: 10 Tools Compared</a></td>
+<td>serplark.com · 3</td>
+<td>Comparison or review</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>13</td>
+<td><a href="https://www.getmaxim.ai/articles/llm-api-providers/?utm_source=chatgpt.com">Top 10 LLM API Providers and How to Use Them Through One Gateway</a></td>
+<td>getmaxim.ai · 1</td>
+<td>Comparison or review</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td><a href="https://platform.openai.com/">OpenAI Platform</a></td>
+<td>platform.openai.com · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td><a href="https://console.anthropic.com/">Anthropic Console</a></td>
+<td>console.anthropic.com · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td><a href="https://ai.google.dev/">Google AI Studio</a></td>
+<td>ai.google.dev · 2</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td><a href="https://openrouter.ai/">OpenRouter</a></td>
+<td>openrouter.ai · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5</td>
+<td><a href="https://aws.amazon.com/bedrock/">AWS Bedrock</a></td>
+<td>aws.amazon.com · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6</td>
+<td><a href="https://mistral.ai/">Mistral</a></td>
+<td>mistral.ai · 2</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7</td>
+<td><a href="https://groq.com/">Groq</a></td>
+<td>groq.com · 2</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8</td>
+<td><a href="https://www.together.ai/">Together AI</a></td>
+<td>together.ai · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+<td><a href="https://platform.deepseek.com/">DeepSeek API</a></td>
+<td>platform.deepseek.com · 3</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>10</td>
+<td><a href="https://cohere.com/">Cohere</a></td>
+<td>cohere.com · 2</td>
+<td>Official</td>
+<td>No</td>
+<td>Yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>11</td>
+<td><a href="https://www.serplark.com/blog/best-ai-api-platforms/?utm_source=chatgpt.com">Best AI API Platforms in 2026: 10 Tools Compared</a></td>
+<td>serplark.com · 3</td>
+<td>Comparison or review</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>12</td>
+<td><a href="https://theaileaderboard.org/posts/best-llm-apis?utm_source=chatgpt.com">Best LLM APIs in 2026: 8 Providers Compared</a></td>
+<td>theaileaderboard.org · 1</td>
+<td>Comparison or review</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>13</td>
+<td><a href="https://serpastra.com/blog/best-llm-api-providers?utm_source=chatgpt.com">9 Best LLM API Providers in 2026, Compared</a></td>
+<td>serpastra.com · 2</td>
+<td>Comparison or review</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>14</td>
+<td><a href="https://dit.ai/blog/llm-api-providers?utm_source=chatgpt.com">Best LLM API Providers in 2026: 15 APIs Compared</a></td>
+<td>dit.ai · 2</td>
+<td>Comparison or review</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-7">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 07</span><span>Brand visibility</span></div>
+<h2 id="brand-visibility">Brand visibility</h2>
+<p>Nine brands appeared as entities in every answer. Cohere appeared in rounds 1 and 3, and Fireworks AI in round 2. Azure AI had a candidate in every round but no citation. OpenAny (openany.si) had zero candidate pages, citations or unlinked mentions across the three answers. Reasons below come from each answer’s comparison table.</p><h3 id="brand-exposure-entity-count-across-rounds">Brand exposure · entity count across rounds</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Brand · entity rounds</th>
+<th>In query</th>
+<th>Mentioned</th>
+<th>Official candidate</th>
+<th>Official citation</th>
+<th>Answer rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>OpenAny · 0/3</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Outside the entity list</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="https://platform.openai.com/">OpenAI API · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Versatility · AI applications</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="https://console.anthropic.com/">Anthropic API · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Reasoning · Coding agents</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="https://aistudio.google.com/">Google Gemini API · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Multimodal · AI assistants</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Fireworks AI · 1/3</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Outside the entity list</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Azure AI · 0/3</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Outside the entity list</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="https://openrouter.ai/">OpenRouter · 3/3</a></td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Model selection · Multi-model apps</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="https://console.mistral.ai/">Mistral AI · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Open models · Custom AI</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="https://platform.deepseek.com/">DeepSeek API · 3/3</a></td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Cost efficiency · High-volume AI</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="https://console.groq.com/">Groq · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Speed · Real-time AI</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="https://www.together.ai/">Together AI · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Open models · AI infrastructure</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="https://aws.amazon.com/bedrock/">Amazon Bedrock · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Enterprise · Cloud applications</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="https://cohere.com/">Cohere · 2/3</a></td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Retrieval · Enterprise search</td>
+</tr>
+<tr>
+<td>2</td>
+<td>OpenAny · 0/3</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Outside the entity list</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://platform.openai.com/">OpenAI API · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Overall capabilities · General AI apps</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://console.anthropic.com/">Anthropic API · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Coding and reasoning · AI agents</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://ai.google.dev/">Google Gemini API · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Multimodal · Media applications</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://fireworks.ai/">Fireworks AI · 1/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Inference · Production workloads</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Azure AI · 0/3</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Outside the entity list</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://openrouter.ai/">OpenRouter · 3/3</a></td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Model variety · Multi-model apps</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://mistral.ai/">Mistral AI · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Open models · Custom deployments</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://platform.deepseek.com/">DeepSeek API · 3/3</a></td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Cost efficiency · Budget applications</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://groq.com/">Groq · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Speed · Real-time AI</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://www.together.ai/">Together AI · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Open models · Custom AI</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://aws.amazon.com/bedrock/">Amazon Bedrock · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Enterprise · AWS applications</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cohere · 2/3</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Outside the entity list</td>
+</tr>
+<tr>
+<td>3</td>
+<td>OpenAny · 0/3</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Outside the entity list</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://platform.openai.com/">OpenAI API · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>General AI applications · Complete ecosystem</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://console.anthropic.com/">Anthropic API · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Coding and agents · Reasoning</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://ai.google.dev/">Google Gemini API · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Multimodal applications · Audio/video</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Fireworks AI · 1/3</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Outside the entity list</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Azure AI · 0/3</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Outside the entity list</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://openrouter.ai/">OpenRouter · 3/3</a></td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Multiple AI models · Unified API</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://mistral.ai/">Mistral AI · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Open models · Deployment flexibility</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://platform.deepseek.com/">DeepSeek API · 3/3</a></td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Budget AI · Cost efficiency</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://groq.com/">Groq · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Real-time AI · Speed</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://www.together.ai/">Together AI · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Open-source AI · Model selection</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://aws.amazon.com/bedrock/">Amazon Bedrock · 3/3</a></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Enterprise · Cloud governance</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://cohere.com/">Cohere · 2/3</a></td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Enterprise search · RAG</td>
+</tr>
+</tbody>
+</table></div><h3 id="openany-exposure">OpenAny exposure</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Candidate pages</th>
+<th>Cited pages</th>
+<th>Unlinked mentions</th>
+<th>Uncited candidates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-8">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 08</span><span>Content opportunities</span></div>
+<h2 id="content-opportunities">Content opportunities</h2>
+<p>These are proposed pages to check against the current site. The first three address explicit search terms. The remaining ideas follow from a recommendation or a candidate page. Validate costs against dated provider prices before publishing.</p><h3 id="editorial-priorities-for-openany">Editorial priorities for OpenAny</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Proposed title</th>
+<th>Suggested search term</th>
+<th>Questions to answer</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Best AI API platforms for a production app</td>
+<td>best AI API platforms 2026 comparison</td>
+<td>Which provider fits each workload? What criteria change the shortlist?</td>
+<td><a href="https://www.serplark.com/blog/best-ai-api-platforms/?utm_source=chatgpt.com">Best AI API Platforms in 2026: 10 Tools Compared | Serplark</a></td>
+</tr>
+<tr>
+<td>P1</td>
+<td>AI API pricing for the same workload</td>
+<td>AI API pricing comparison</td>
+<td>What does one million input tokens plus 200,000 output tokens cost? Which fees apply?</td>
+<td><a href="https://serpastra.com/blog/best-llm-api-providers?utm_source=chatgpt.com">9 Best LLM API Providers in 2026, Compared</a></td>
+</tr>
+<tr>
+<td>P2</td>
+<td>AI API features side by side</td>
+<td>AI API platforms features</td>
+<td>Which models support tools, images and streaming? What limits apply?</td>
+<td><a href="https://dit.ai/blog/llm-api-providers?utm_source=chatgpt.com">Best LLM API Providers in 2026: 15 APIs Compared | DIT.ai</a></td>
+</tr>
+<tr>
+<td>P2</td>
+<td>How to route requests across models</td>
+<td>multi-model API gateway</td>
+<td>How do teams switch providers and test fallback behavior?</td>
+<td><a href="https://openrouter.ai/">OpenRouter</a></td>
+</tr>
+<tr>
+<td>P3</td>
+<td>When to choose an alternative to OpenAI</td>
+<td>OpenAI API alternatives</td>
+<td>Which migration steps and compatibility checks matter?</td>
+<td><a href="https://www.itechguides.com/best-openai-api-alternatives-for-developers-building-ai-apps/?utm_source=chatgpt.com">Best OpenAI API Alternatives: Claude, Gemini, Bedrock and More</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-9">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 09</span><span>Round evidence</span></div>
+<h2 id="round-evidence">Round evidence</h2>
+<p>Page numbers refer to the candidate and citation tables within each round. The transcripts omit embedded images and formatting. Citation selection contains the original links. Product claims reflect the answers at collection time.</p><h3 id="prompt-and-trace">Prompt and trace</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Prompt</th>
+<th>Query</th>
+<th>Candidate IDs</th>
+<th>Citation IDs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>best AI API platforms</td>
+<td>best AI API platforms 2026 comparison OpenAI Anthropic Google Gemini AWS Bedrock Azure AI Mistral Groq Together AI pricing features</td>
+<td>1–24</td>
+<td>1–13</td>
+</tr>
+<tr>
+<td>2</td>
+<td>best AI API platforms</td>
+<td>AI API platform pricing capabilities 2026 OpenAI Anthropic Google Vertex AI AWS Bedrock Azure AI Mistral Groq Together AI • best AI API platforms 2026 comparison OpenAI Anthropic Google Gemini AWS Bedrock Azure AI Mistral Groq Together AI Fireworks</td>
+<td>1–32</td>
+<td>1–13</td>
+</tr>
+<tr>
+<td>3</td>
+<td>best AI API platforms</td>
+<td>best AI API platforms 2026 comparison OpenAI Anthropic Google Gemini AWS Bedrock Azure AI Mistral Groq Together AI pricing features</td>
+<td>1–24</td>
+<td>1–14</td>
+</tr>
+</tbody>
+</table></div><h3 id="answer-transcripts">Answer transcripts</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Line</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>Best AI API platforms in 2026</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>If you're looking for AI APIs to build applications, AI agents, automation systems, chatbots, or SaaS products, these are the strongest platforms to consider.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>My recommendation: OpenAI, Anthropic, Google Gemini, and OpenRouter are the four I'd shortlist first.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>4</td>
+<td>Top 10 AI API platforms</td>
+</tr>
+<tr>
+<td>1</td>
+<td>5</td>
+<td>Comparison based on capabilities, developer experience, model selection, and use cases.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>6</td>
+<td>1. OpenAI API</td>
+</tr>
+<tr>
+<td>1</td>
+<td>7</td>
+<td>(Best overall)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>8</td>
+<td>GPT models, reasoning, vision, audio and image generation.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>9</td>
+<td>Agent tools, structured outputs and function calling.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>10</td>
+<td>Excellent developer ecosystem.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>11</td>
+<td>Website: OpenAI Platform</td>
+</tr>
+<tr>
+<td>1</td>
+<td>12</td>
+<td>2. Anthropic API</td>
+</tr>
+<tr>
+<td>1</td>
+<td>13</td>
+<td>(Best for coding and agents)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>14</td>
+<td>Claude models with strong reasoning.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>15</td>
+<td>Excellent coding and long-document workflows.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>16</td>
+<td>Tool use and agent capabilities.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>17</td>
+<td>Website: Anthropic Console</td>
+</tr>
+<tr>
+<td>1</td>
+<td>18</td>
+<td>3. Google Gemini API</td>
+</tr>
+<tr>
+<td>1</td>
+<td>19</td>
+<td>(Best free experimentation)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>20</td>
+<td>Text, image, video and audio capabilities.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>21</td>
+<td>Large context windows.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>22</td>
+<td>Free-tier experimentation on eligible models.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>23</td>
+<td>Website: Google AI Studio</td>
+</tr>
+<tr>
+<td>1</td>
+<td>24</td>
+<td>4. OpenRouter</td>
+</tr>
+<tr>
+<td>1</td>
+<td>25</td>
+<td>(Best multi-model API)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>26</td>
+<td>Access hundreds of models through one API.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>27</td>
+<td>Switch between OpenAI, Claude, Gemini and open models.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>28</td>
+<td>Useful for model routing and fallbacks.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>29</td>
+<td>Website: OpenRouter</td>
+</tr>
+<tr>
+<td>1</td>
+<td>30</td>
+<td>5. Mistral AI</td>
+</tr>
+<tr>
+<td>1</td>
+<td>31</td>
+<td>Open-weight models.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>32</td>
+<td>Competitive pricing.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>33</td>
+<td>Enterprise and self-hosting options.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>34</td>
+<td>Mistral Console</td>
+</tr>
+<tr>
+<td>1</td>
+<td>35</td>
+<td>6. DeepSeek API</td>
+</tr>
+<tr>
+<td>1</td>
+<td>36</td>
+<td>Cost-efficient reasoning and coding models.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>37</td>
+<td>Good for high-volume applications.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>38</td>
+<td>OpenAI-compatible API options.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>39</td>
+<td>DeepSeek Platform</td>
+</tr>
+<tr>
+<td>1</td>
+<td>40</td>
+<td>7. Groq</td>
+</tr>
+<tr>
+<td>1</td>
+<td>41</td>
+<td>Very fast inference.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>42</td>
+<td>Good for real-time applications.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>43</td>
+<td>Hosts several open models.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>44</td>
+<td>Groq Console</td>
+</tr>
+<tr>
+<td>1</td>
+<td>45</td>
+<td>8. Together AI</td>
+</tr>
+<tr>
+<td>1</td>
+<td>46</td>
+<td>Broad open-model catalog.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>47</td>
+<td>Fine-tuning and deployment.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>48</td>
+<td>Serverless inference.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>49</td>
+<td>Together AI</td>
+</tr>
+<tr>
+<td>1</td>
+<td>50</td>
+<td>9. Amazon Bedrock</td>
+</tr>
+<tr>
+<td>1</td>
+<td>51</td>
+<td>Multiple AI providers through AWS.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>52</td>
+<td>Enterprise security and governance.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>53</td>
+<td>Good for production cloud infrastructure.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>54</td>
+<td>AWS Bedrock</td>
+</tr>
+<tr>
+<td>1</td>
+<td>55</td>
+<td>10. Cohere</td>
+</tr>
+<tr>
+<td>1</td>
+<td>56</td>
+<td>Enterprise search and RAG.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>57</td>
+<td>Embeddings and reranking.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>58</td>
+<td>Business-oriented AI infrastructure.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>59</td>
+<td>Cohere</td>
+</tr>
+<tr>
+<td>1</td>
+<td>60</td>
+<td><a href="http://www.serplark.com">www.serplark.com</a> serpastra.com dit.ai</td>
+</tr>
+<tr>
+<td>1</td>
+<td>61</td>
+<td>Quick comparison</td>
+</tr>
+<tr>
+<td>1</td>
+<td>62</td>
+<td>Platform  ·  Main strength  ·  Best application</td>
+</tr>
+<tr>
+<td>1</td>
+<td>63</td>
+<td>OpenAI  ·  Versatility  ·  AI applications</td>
+</tr>
+<tr>
+<td>1</td>
+<td>64</td>
+<td>Anthropic  ·  Reasoning  ·  Coding agents</td>
+</tr>
+<tr>
+<td>1</td>
+<td>65</td>
+<td>Gemini  ·  Multimodal  ·  AI assistants</td>
+</tr>
+<tr>
+<td>1</td>
+<td>66</td>
+<td>OpenRouter  ·  Model selection  ·  Multi-model apps</td>
+</tr>
+<tr>
+<td>1</td>
+<td>67</td>
+<td>Mistral  ·  Open models  ·  Custom AI</td>
+</tr>
+<tr>
+<td>1</td>
+<td>68</td>
+<td>DeepSeek  ·  Cost efficiency  ·  High-volume AI</td>
+</tr>
+<tr>
+<td>1</td>
+<td>69</td>
+<td>Groq  ·  Speed  ·  Real-time AI</td>
+</tr>
+<tr>
+<td>1</td>
+<td>70</td>
+<td>Together AI  ·  Open models  ·  AI infrastructure</td>
+</tr>
+<tr>
+<td>1</td>
+<td>71</td>
+<td>Bedrock  ·  Enterprise  ·  Cloud applications</td>
+</tr>
+<tr>
+<td>1</td>
+<td>72</td>
+<td>Cohere  ·  Retrieval  ·  Enterprise search</td>
+</tr>
+<tr>
+<td>1</td>
+<td>73</td>
+<td>My recommended combinations</td>
+</tr>
+<tr>
+<td>1</td>
+<td>74</td>
+<td>Rather than relying on one provider, you can combine APIs:</td>
+</tr>
+<tr>
+<td>1</td>
+<td>75</td>
+<td>1. General-purpose AI application</td>
+</tr>
+<tr>
+<td>1</td>
+<td>76</td>
+<td>(Primary) OpenAI</td>
+</tr>
+<tr>
+<td>1</td>
+<td>77</td>
+<td>(Backup) Anthropic</td>
+</tr>
+<tr>
+<td>1</td>
+<td>78</td>
+<td>2. Low-cost AI application</td>
+</tr>
+<tr>
+<td>1</td>
+<td>79</td>
+<td>(Primary) Gemini or DeepSeek</td>
+</tr>
+<tr>
+<td>1</td>
+<td>80</td>
+<td>(Backup) Groq</td>
+</tr>
+<tr>
+<td>1</td>
+<td>81</td>
+<td>3. Multi-model AI platform</td>
+</tr>
+<tr>
+<td>1</td>
+<td>82</td>
+<td>(Gateway) OpenRouter</td>
+</tr>
+<tr>
+<td>1</td>
+<td>83</td>
+<td>(Providers) OpenAI + Claude + Gemini</td>
+</tr>
+<tr>
+<td>1</td>
+<td>84</td>
+<td>Let me narrow this down</td>
+</tr>
+<tr>
+<td>1</td>
+<td>85</td>
+<td>What kind of AI API platform are you looking for?</td>
+</tr>
+<tr>
+<td>1</td>
+<td>86</td>
+<td>1. What are you building?</td>
+</tr>
+<tr>
+<td>1</td>
+<td>87</td>
+<td>2. What's your biggest priority?</td>
+</tr>
+<tr>
+<td>1</td>
+<td>88</td>
+<td>3. Preferred pricing?</td>
+</tr>
+<tr>
+<td>1</td>
+<td>89</td>
+<td>[Find my best AI API platforms]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>90</td>
+<td>I can then narrow this down to the best 5 platforms, including pricing, API limits, model access, and developer experience.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>If you're looking for the best AI API platforms in 2026 to build applications, AI agents, chatbots, automation workflows, or SaaS products, these are the platforms I'd shortlist.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>The best choice depends on whether you prioritize model intelligence, low cost, speed, model variety, or enterprise infrastructure.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>Top 10 AI API platforms</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>2026 comparison · Ranked by overall usefulness and different strengths</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5</td>
+<td>1. OpenAI API</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+<td>(Best overall)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>7</td>
+<td>Strong general-purpose models.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>8</td>
+<td>Reasoning, vision, audio, image generation and tools.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9</td>
+<td>Excellent ecosystem for AI agents and applications.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>10</td>
+<td>Flexible API options.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>11</td>
+<td>Website: OpenAI Platform</td>
+</tr>
+<tr>
+<td>2</td>
+<td>12</td>
+<td>2. Anthropic API</td>
+</tr>
+<tr>
+<td>2</td>
+<td>13</td>
+<td>(Best for coding and agents)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>14</td>
+<td>Excellent coding capabilities.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>15</td>
+<td>Strong reasoning and instruction following.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>16</td>
+<td>Good for complex multi-step workflows.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>17</td>
+<td>Website: Anthropic Console</td>
+</tr>
+<tr>
+<td>2</td>
+<td>18</td>
+<td>3. Google Gemini API</td>
+</tr>
+<tr>
+<td>2</td>
+<td>19</td>
+<td>(Best multimodal value)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>20</td>
+<td>Text, images, audio and video.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>21</td>
+<td>Large-context capabilities.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>22</td>
+<td>Convenient Google ecosystem integration.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>23</td>
+<td>Free-tier options for experimentation.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>24</td>
+<td>Website: Google AI Studio</td>
+</tr>
+<tr>
+<td>2</td>
+<td>25</td>
+<td>4. OpenRouter</td>
+</tr>
+<tr>
+<td>2</td>
+<td>26</td>
+<td>(Best for accessing multiple models)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>27</td>
+<td>One API for hundreds of models.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>28</td>
+<td>Access OpenAI, Claude, Gemini and open models.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>29</td>
+<td>Easy model switching.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>30</td>
+<td>Useful for comparing providers.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>31</td>
+<td>Website: OpenRouter</td>
+</tr>
+<tr>
+<td>2</td>
+<td>32</td>
+<td>5. Together AI</td>
+</tr>
+<tr>
+<td>2</td>
+<td>33</td>
+<td>Large open-model catalog.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>34</td>
+<td>Fine-tuning and inference.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>35</td>
+<td>Good for custom AI applications.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>36</td>
+<td>Website: Together AI</td>
+</tr>
+<tr>
+<td>2</td>
+<td>37</td>
+<td>6. Groq</td>
+</tr>
+<tr>
+<td>2</td>
+<td>38</td>
+<td>Extremely fast inference.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>39</td>
+<td>Excellent for real-time applications.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>40</td>
+<td>Supports popular open models.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>41</td>
+<td>Website: Groq</td>
+</tr>
+<tr>
+<td>2</td>
+<td>42</td>
+<td>7. DeepSeek API</td>
+</tr>
+<tr>
+<td>2</td>
+<td>43</td>
+<td>Competitive API pricing.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>44</td>
+<td>Reasoning and coding models.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>45</td>
+<td>Attractive for cost-conscious developers.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>46</td>
+<td>Website: DeepSeek Platform</td>
+</tr>
+<tr>
+<td>2</td>
+<td>47</td>
+<td>8. Mistral AI</td>
+</tr>
+<tr>
+<td>2</td>
+<td>48</td>
+<td>Open-weight and proprietary models.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>49</td>
+<td>Good multilingual capabilities.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>50</td>
+<td>Enterprise deployment options.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>51</td>
+<td>Website: Mistral AI</td>
+</tr>
+<tr>
+<td>2</td>
+<td>52</td>
+<td>9. Fireworks AI</td>
+</tr>
+<tr>
+<td>2</td>
+<td>53</td>
+<td>Fast model inference.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>54</td>
+<td>Open-model hosting.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>55</td>
+<td>Fine-tuning and production deployment.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>56</td>
+<td>Website: Fireworks AI</td>
+</tr>
+<tr>
+<td>2</td>
+<td>57</td>
+<td>10. Amazon Bedrock</td>
+</tr>
+<tr>
+<td>2</td>
+<td>58</td>
+<td>Enterprise AI infrastructure.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>59</td>
+<td>Multiple foundation model providers.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>60</td>
+<td>AWS security and infrastructure integration.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>61</td>
+<td>Website: Amazon Bedrock</td>
+</tr>
+<tr>
+<td>2</td>
+<td>62</td>
+<td>Sources: <a href="http://www.itserva.com">www.itserva.com</a> <a href="http://www.serplark.com">www.serplark.com</a> <a href="http://www.getmaxim.ai">www.getmaxim.ai</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>63</td>
+<td>Quick comparison</td>
+</tr>
+<tr>
+<td>2</td>
+<td>64</td>
+<td>Platform  ·  Biggest strength  ·  Ideal use</td>
+</tr>
+<tr>
+<td>2</td>
+<td>65</td>
+<td>OpenAI  ·  Overall capabilities  ·  General AI apps</td>
+</tr>
+<tr>
+<td>2</td>
+<td>66</td>
+<td>Anthropic  ·  Coding and reasoning  ·  AI agents</td>
+</tr>
+<tr>
+<td>2</td>
+<td>67</td>
+<td>Gemini  ·  Multimodal  ·  Media applications</td>
+</tr>
+<tr>
+<td>2</td>
+<td>68</td>
+<td>OpenRouter  ·  Model variety  ·  Multi-model apps</td>
+</tr>
+<tr>
+<td>2</td>
+<td>69</td>
+<td>Together AI  ·  Open models  ·  Custom AI</td>
+</tr>
+<tr>
+<td>2</td>
+<td>70</td>
+<td>Groq  ·  Speed  ·  Real-time AI</td>
+</tr>
+<tr>
+<td>2</td>
+<td>71</td>
+<td>DeepSeek  ·  Cost efficiency  ·  Budget applications</td>
+</tr>
+<tr>
+<td>2</td>
+<td>72</td>
+<td>Mistral  ·  Open models  ·  Custom deployments</td>
+</tr>
+<tr>
+<td>2</td>
+<td>73</td>
+<td>Fireworks  ·  Inference  ·  Production workloads</td>
+</tr>
+<tr>
+<td>2</td>
+<td>74</td>
+<td>Bedrock  ·  Enterprise  ·  AWS applications</td>
+</tr>
+<tr>
+<td>2</td>
+<td>75</td>
+<td>My recommendations</td>
+</tr>
+<tr>
+<td>2</td>
+<td>76</td>
+<td>If I were building an AI-powered product, I'd consider this combination:</td>
+</tr>
+<tr>
+<td>2</td>
+<td>77</td>
+<td>Recommended multi-provider architecture</td>
+</tr>
+<tr>
+<td>2</td>
+<td>78</td>
+<td>Your application / AI agent</td>
+</tr>
+<tr>
+<td>2</td>
+<td>79</td>
+<td>OpenRouter or your own AI gateway</td>
+</tr>
+<tr>
+<td>2</td>
+<td>80</td>
+<td>Unified model routing</td>
+</tr>
+<tr>
+<td>2</td>
+<td>81</td>
+<td>OpenAI</td>
+</tr>
+<tr>
+<td>2</td>
+<td>82</td>
+<td>General intelligence</td>
+</tr>
+<tr>
+<td>2</td>
+<td>83</td>
+<td>Claude</td>
+</tr>
+<tr>
+<td>2</td>
+<td>84</td>
+<td>Coding and agents</td>
+</tr>
+<tr>
+<td>2</td>
+<td>85</td>
+<td>Gemini</td>
+</tr>
+<tr>
+<td>2</td>
+<td>86</td>
+<td>Multimodal tasks</td>
+</tr>
+<tr>
+<td>2</td>
+<td>87</td>
+<td>Groq</td>
+</tr>
+<tr>
+<td>2</td>
+<td>88</td>
+<td>Fast inference</td>
+</tr>
+<tr>
+<td>2</td>
+<td>89</td>
+<td>This gives you flexibility without depending on a single AI provider.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>90</td>
+<td>Let me narrow down the best platforms</td>
+</tr>
+<tr>
+<td>2</td>
+<td>91</td>
+<td>What are you planning to use AI APIs for?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>92</td>
+<td>1. What are you building?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>93</td>
+<td>2. What's your biggest priority?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>94</td>
+<td>3. Monthly API budget?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>95</td>
+<td>4. API preference?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>96</td>
+<td>[Find my best AI API platforms]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>97</td>
+<td>I can then narrow this down to the best 5 platforms with pricing, API capabilities, rate limits, model quality, and integration options.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>Best AI API platforms in 2026</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>After comparing the major providers, my recommendation is to shortlist OpenAI, Anthropic, Google Gemini, OpenRouter, and AWS Bedrock. The best choice depends on whether you prioritize intelligence, cost, speed, flexibility, or enterprise infrastructure.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>Top 10 AI API platforms</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>1. OpenAI API</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5</td>
+<td>(Best overall)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6</td>
+<td>Strong general-purpose models</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7</td>
+<td>Text, image, audio, reasoning and tool calling</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8</td>
+<td>Excellent developer ecosystem</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+<td>Website: OpenAI Platform</td>
+</tr>
+<tr>
+<td>3</td>
+<td>10</td>
+<td>2. Anthropic API</td>
+</tr>
+<tr>
+<td>3</td>
+<td>11</td>
+<td>(Best for reasoning and coding)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>12</td>
+<td>Claude models</td>
+</tr>
+<tr>
+<td>3</td>
+<td>13</td>
+<td>Excellent coding and long-document workflows</td>
+</tr>
+<tr>
+<td>3</td>
+<td>14</td>
+<td>Strong tool-use capabilities</td>
+</tr>
+<tr>
+<td>3</td>
+<td>15</td>
+<td>Website: Anthropic Console</td>
+</tr>
+<tr>
+<td>3</td>
+<td>16</td>
+<td>3. Google Gemini API</td>
+</tr>
+<tr>
+<td>3</td>
+<td>17</td>
+<td>(Best for multimodal AI)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>18</td>
+<td>Text, audio, video and image processing</td>
+</tr>
+<tr>
+<td>3</td>
+<td>19</td>
+<td>Long-context capabilities</td>
+</tr>
+<tr>
+<td>3</td>
+<td>20</td>
+<td>Free experimentation tier</td>
+</tr>
+<tr>
+<td>3</td>
+<td>21</td>
+<td>Website: Google AI Studio</td>
+</tr>
+<tr>
+<td>3</td>
+<td>22</td>
+<td>4. OpenRouter</td>
+</tr>
+<tr>
+<td>3</td>
+<td>23</td>
+<td>(Best multi-model API)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>24</td>
+<td>One API key for many AI providers</td>
+</tr>
+<tr>
+<td>3</td>
+<td>25</td>
+<td>Switch between models easily</td>
+</tr>
+<tr>
+<td>3</td>
+<td>26</td>
+<td>Useful for testing and routing</td>
+</tr>
+<tr>
+<td>3</td>
+<td>27</td>
+<td>Website: OpenRouter</td>
+</tr>
+<tr>
+<td>3</td>
+<td>28</td>
+<td>5. Amazon Bedrock</td>
+</tr>
+<tr>
+<td>3</td>
+<td>29</td>
+<td>Enterprise AI infrastructure</td>
+</tr>
+<tr>
+<td>3</td>
+<td>30</td>
+<td>Multiple model providers</td>
+</tr>
+<tr>
+<td>3</td>
+<td>31</td>
+<td>AWS security and governance</td>
+</tr>
+<tr>
+<td>3</td>
+<td>32</td>
+<td>Website: AWS Bedrock</td>
+</tr>
+<tr>
+<td>3</td>
+<td>33</td>
+<td>6. Mistral AI</td>
+</tr>
+<tr>
+<td>3</td>
+<td>34</td>
+<td>Open-weight models</td>
+</tr>
+<tr>
+<td>3</td>
+<td>35</td>
+<td>European deployment options</td>
+</tr>
+<tr>
+<td>3</td>
+<td>36</td>
+<td>Good cost flexibility</td>
+</tr>
+<tr>
+<td>3</td>
+<td>37</td>
+<td>Website: Mistral</td>
+</tr>
+<tr>
+<td>3</td>
+<td>38</td>
+<td>7. Groq</td>
+</tr>
+<tr>
+<td>3</td>
+<td>39</td>
+<td>Very fast inference</td>
+</tr>
+<tr>
+<td>3</td>
+<td>40</td>
+<td>Open-model hosting</td>
+</tr>
+<tr>
+<td>3</td>
+<td>41</td>
+<td>Useful for real-time applications</td>
+</tr>
+<tr>
+<td>3</td>
+<td>42</td>
+<td>Website: Groq</td>
+</tr>
+<tr>
+<td>3</td>
+<td>43</td>
+<td>8. Together AI</td>
+</tr>
+<tr>
+<td>3</td>
+<td>44</td>
+<td>Large open-model selection</td>
+</tr>
+<tr>
+<td>3</td>
+<td>45</td>
+<td>Fine-tuning</td>
+</tr>
+<tr>
+<td>3</td>
+<td>46</td>
+<td>Serverless inference</td>
+</tr>
+<tr>
+<td>3</td>
+<td>47</td>
+<td>Website: Together AI</td>
+</tr>
+<tr>
+<td>3</td>
+<td>48</td>
+<td>9. DeepSeek</td>
+</tr>
+<tr>
+<td>3</td>
+<td>49</td>
+<td>Cost-conscious model options</td>
+</tr>
+<tr>
+<td>3</td>
+<td>50</td>
+<td>Reasoning and coding</td>
+</tr>
+<tr>
+<td>3</td>
+<td>51</td>
+<td>Open-model ecosystem</td>
+</tr>
+<tr>
+<td>3</td>
+<td>52</td>
+<td>Website: DeepSeek API</td>
+</tr>
+<tr>
+<td>3</td>
+<td>53</td>
+<td>10. Cohere</td>
+</tr>
+<tr>
+<td>3</td>
+<td>54</td>
+<td>Enterprise search</td>
+</tr>
+<tr>
+<td>3</td>
+<td>55</td>
+<td>Embeddings and reranking</td>
+</tr>
+<tr>
+<td>3</td>
+<td>56</td>
+<td>Retrieval-augmented generation (RAG)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>57</td>
+<td>Website: Cohere</td>
+</tr>
+<tr>
+<td>3</td>
+<td>58</td>
+<td>These selections reflect their respective strengths, rather than a universal performance ranking. <a href="http://www.serplark.com">www.serplark.com</a> theaileaderboard.org serpastra.com dit.ai</td>
+</tr>
+<tr>
+<td>3</td>
+<td>59</td>
+<td>Quick comparison</td>
+</tr>
+<tr>
+<td>3</td>
+<td>60</td>
+<td>Platform  ·  Best use case  ·  Main advantage</td>
+</tr>
+<tr>
+<td>3</td>
+<td>61</td>
+<td>OpenAI  ·  General AI applications  ·  Complete ecosystem</td>
+</tr>
+<tr>
+<td>3</td>
+<td>62</td>
+<td>Anthropic  ·  Coding and agents  ·  Reasoning</td>
+</tr>
+<tr>
+<td>3</td>
+<td>63</td>
+<td>Gemini  ·  Multimodal applications  ·  Audio/video</td>
+</tr>
+<tr>
+<td>3</td>
+<td>64</td>
+<td>OpenRouter  ·  Multiple AI models  ·  Unified API</td>
+</tr>
+<tr>
+<td>3</td>
+<td>65</td>
+<td>Bedrock  ·  Enterprise  ·  Cloud governance</td>
+</tr>
+<tr>
+<td>3</td>
+<td>66</td>
+<td>Mistral  ·  Open models  ·  Deployment flexibility</td>
+</tr>
+<tr>
+<td>3</td>
+<td>67</td>
+<td>Groq  ·  Real-time AI  ·  Speed</td>
+</tr>
+<tr>
+<td>3</td>
+<td>68</td>
+<td>Together AI  ·  Open-source AI  ·  Model selection</td>
+</tr>
+<tr>
+<td>3</td>
+<td>69</td>
+<td>DeepSeek  ·  Budget AI  ·  Cost efficiency</td>
+</tr>
+<tr>
+<td>3</td>
+<td>70</td>
+<td>Cohere  ·  Enterprise search  ·  RAG</td>
+</tr>
+<tr>
+<td>3</td>
+<td>71</td>
+<td>My recommendations</td>
+</tr>
+<tr>
+<td>3</td>
+<td>72</td>
+<td>Depending on what you're building:</td>
+</tr>
+<tr>
+<td>3</td>
+<td>73</td>
+<td>AI SaaS business: OpenAI + Anthropic.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>74</td>
+<td>AI agent platform: OpenAI + Anthropic.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>75</td>
+<td>Lowest-cost model experimentation: OpenRouter.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>76</td>
+<td>High-volume inference: Groq or Together AI.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>77</td>
+<td>Enterprise AI: AWS Bedrock.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>78</td>
+<td>Multimodal applications: Gemini.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>79</td>
+<td>A question that will help narrow this down</td>
+</tr>
+<tr>
+<td>3</td>
+<td>80</td>
+<td>What are you primarily looking to use AI APIs for?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>81</td>
+<td>1. What are you building?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>82</td>
+<td>2. What's your biggest priority?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>83</td>
+<td>3. What's your budget?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>84</td>
+<td>[Find my best AI API platforms]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>85</td>
+<td>I can then narrow this down to the best platforms, API pricing, and an architecture that avoids unnecessary API costs.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-10">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 10</span><span>Scope and limits</span></div>
+<h2 id="scope-and-limits">Scope and limits</h2>
+<p>Three independent US English searches provide a snapshot of this prompt. They cannot establish how frequently OpenAny appears for other prompts or why a specific page was selected.</p><h3 id="evidence-boundaries">Evidence boundaries</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Round 1</td>
+<td>2026-12-15 03:02:35 +00:00 UTC</td>
+</tr>
+<tr>
+<td>Round 2</td>
+<td>2026-12-15 17:05:55 +00:00 UTC</td>
+</tr>
+<tr>
+<td>Round 3</td>
+<td>2026-12-15 17:05:57 +00:00 UTC</td>
+</tr>
+<tr>
+<td>Matching</td>
+<td>Page comparisons retain query parameters and ignore fragments. Host counts omit the www prefix.</td>
+</tr>
+<tr>
+<td>Attribution</td>
+<td>Pages are associated with a round. The two queries in round 2 cannot be individually assigned to pages.</td>
+</tr>
+<tr>
+<td>Interpretation</td>
+<td>The first round was collected earlier. Content ideas are hypotheses. No audit of existing OpenAny pages was conducted.</td>
+</tr>
+</tbody>
+</table></div><p><a href="queries.csv">queries.csv</a></p><p><a href="candidates.csv">candidates.csv</a></p><p><a href="citations.csv">citations.csv</a></p>
+</section>
+      </article>
+      <section class="source-register" id="source-register">
+        <header class="page-masthead">
+          <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+          <span class="page-descriptor">B2A Gateway</span>
+        </header>
+        <div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Appendix</span></div>
+        <h2>Source register</h2>
+        <ol><li><a href="https://www.serplark.com/blog/best-ai-api-platforms/?utm_source=chatgpt.com">Best AI API Platforms in 2026: 10 Tools Compared | Serplark · 3/3</a></li>
+<li><a href="https://www.serplark.com/blog/best-ai-platforms/?utm_source=chatgpt.com">Best AI Platforms in 2026: 8 Tools Compared | Serplark · 3/3</a></li>
+<li><a href="https://www.serplark.com/blog/best-ai-inference-platforms-for-enterprise-use/?utm_source=chatgpt.com">Best AI Inference Platforms for Enterprise Use in 2026: 10 Tools Compared · 1/3</a></li>
+<li><a href="https://www.hertiv.com/blog/best-ai-api-platforms?utm_source=chatgpt.com">Best AI API Platforms: 7 Picks Compared | Hertiv blog · 3/3</a></li>
+<li><a href="https://artificial-intelligence.info/best-ai/api-platforms/?utm_source=chatgpt.com">Best AI API Platforms in 2026 | Artificial-Intelligence.info · 3/3</a></li>
+<li><a href="https://theaileaderboard.org/posts/best-llm-apis?utm_source=chatgpt.com">Best LLM APIs in 2026: 8 Providers Compared | The AI Leaderboard · 3/3</a></li>
+<li><a href="https://www.itechguides.com/top-8-free-and-paid-apis-for-your-llm/?utm_source=chatgpt.com">Top 8 Free and Paid APIs for Your LLM in 2026 · 1/3</a></li>
+<li><a href="https://www.itechguides.com/best-openai-api-alternatives-for-developers-building-ai-apps/?utm_source=chatgpt.com">Best OpenAI API Alternatives: Claude, Gemini, Bedrock and More · 3/3</a></li>
+<li><a href="https://serpastra.com/blog/best-llm-api-providers?utm_source=chatgpt.com">9 Best LLM API Providers in 2026, Compared · 3/3</a></li>
+<li><a href="https://dit.ai/blog/llm-api-providers?utm_source=chatgpt.com">Best LLM API Providers in 2026: 15 APIs Compared | DIT.ai · 3/3</a></li>
+<li><a href="https://aitoolfor.org/categories/programming/ai-dev-platforms/?utm_source=chatgpt.com">83 Best AI Developer Platforms and APIs in 2026 · 3/3</a></li>
+<li><a href="https://www.getmaxim.ai/articles/llm-api-providers/?utm_source=chatgpt.com">Top 10 LLM API Providers and How to Use Them Through One Gateway · 2/3</a></li>
+<li><a href="https://academic.oup.com/view-large/525098859?utm_source=chatgpt.com">Table 1. Open in new tab Overview of... | Oxford Academic · 3/3</a></li>
+<li><a href="https://www.biorxiv.org/content/10.64898/2026.06.13.732088v1.full.pdf?utm_source=chatgpt.com#page=61">[Nat.Methods] MetaHarmonizer · 3/3</a></li>
+<li><a href="https://www.biorxiv.org/content/10.64898/2026.06.12.731844v1.full.pdf?utm_source=chatgpt.com#page=6">FlowBench: agentic bioinformatics · 2/3</a></li>
+<li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0097849326000154?utm_source=chatgpt.com">Evaluating LLMs’ abilities to create charts, a systematic approach - ScienceDirect · 3/3</a></li>
+<li><a href="https://www.sciencedirect.com/org/science/article/pii/S2156183426000070?utm_source=chatgpt.com">A Comparative Study of Cloud GPU Offerings for AI/ML Engineers - ScienceDirect · 3/3</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13375586/pdf/?utm_source=chatgpt.com#page=9">General-purpose large language models outperform specialized clinical AI tools on medical benchmarks · 2/3</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11605263/pdf/?utm_source=chatgpt.com#page=16">Untitled · 2/3</a></li>
+<li><a href="https://azure.microsoft.com/en-gb/products/ai-foundry/tools?utm_source=chatgpt.com">Foundry Tools | Microsoft Azure · 2/3</a></li>
+<li><a href="https://link.springer.com/chapter/10.1007/978-3-032-08872-7_5?utm_source=chatgpt.com">Systems and Tools to Use NLP and LLMs: Getting Started | Springer Nature Link · 2/3</a></li>
+<li><a href="https://link.springer.com/article/10.1186/s40537-025-01330-3?utm_source=chatgpt.com">Meta-analysis of large language models: benchmarking DeepSeek-R1 against ChatGPT, Gemini, Qwen, and LLaMA | Journal of Big Data | Springer Nature Link · 3/3</a></li>
+<li><a href="https://link.springer.com/content/pdf/10.1007/s10791-026-09905-1.pdf?utm_source=chatgpt.com#page=12">Demir and Yavuz *Discover Computing* (2026) 29:20 · 3/3</a></li>
+<li><a href="https://s3.amazonaws.com/media.mediapost.com/uploads/2026_AI_tools.pdf?utm_source=chatgpt.com#page=4">[Data Table] Ranking the Top 100 Most Popular AI Tools in the World by Web Visits · 3/3</a></li>
+<li><a href="https://platform.openai.com/pricing/?utm_source=chatgpt.com">Pricing | OpenAI API · 1/3</a></li>
+<li><a href="https://developers.openai.com/api/docs/pricing?utm_source=chatgpt.com">Pricing | OpenAI API · 1/3</a></li>
+<li><a href="https://www.itserva.com/blog/best-ai-inference-platforms-for-enterprise-use/?utm_source=chatgpt.com">8 Best AI Inference Platforms for Enterprise 2026 | itserva · 1/3</a></li>
+<li><a href="https://www.itserva.com/blog/best-enterprise-ai-platforms/?utm_source=chatgpt.com">8 Best Enterprise AI Platforms for 2026, Ranked | itserva · 1/3</a></li>
+<li><a href="https://www.g2.com/articles/ai-api-pricing?utm_source=chatgpt.com">How Much Do AI APIs Cost? A 2026 Pricing Guide · 1/3</a></li>
+<li><a href="https://www.guideflow.com/blog/ai-sdk?utm_source=chatgpt.com">12 best AI SDK tools for 2026 - Guideflow Blog · 2/3</a></li>
+<li><a href="https://www.datacamp.com/blog/best-llm-api-providers?utm_source=chatgpt.com">The 10 Best LLM API Providers: Which Fits Your AI Workflow? | DataCamp · 1/3</a></li>
+<li><a href="https://apiscout.dev/guides/best-ai-apis-for-developers-2026?utm_source=chatgpt.com">Top AI APIs for Developers 2026: Ranked | APIScout · 2/3</a></li>
+<li><a href="https://www.biorxiv.org/content/10.64898/2026.05.13.724985v1.full.pdf?utm_source=chatgpt.com#page=2">Evaluating open LLMs for agentic analysis orchestration in a typical biomedical lab · 1/3</a></li>
+<li><a href="https://www.biorxiv.org/content/10.64898/2026.09.03.749010v1.full.pdf?utm_source=chatgpt.com#page=4">BioSecBench-Function: A Verifiable Benchmark for Reasoning about Biological Function from Experimental Data · 1/3</a></li>
+<li><a href="https://link.springer.com/article/10.1007/s10791-026-09905-1?utm_source=chatgpt.com">Evaluating the performance of generative artificial intelligence models in multidimensional data analysis tasks: a comparative study with large language models | Discover Computing | Springer Nature Link · 1/3</a></li>
+<li><a href="https://azure.microsoft.com/en-us/products/ai-foundry/tools/language?utm_source=chatgpt.com">Azure Language in Foundry Tools | Microsoft Azure · 1/3</a></li>
+<li><a href="https://bioinformatics.ccr.cancer.gov/class_manager/file/class_file/view/cf135e47240a811545ce1f08693dcd43?utm_source=chatgpt.com#page=11"># Cloud Services Providers Overview &amp; GenAI Capabilities · 1/3</a></li>
+<li><a href="https://infro.io/models?utm_source=chatgpt.com">AI models: API pricing, providers and model ids · INFRO · 1/3</a></li>
+<li><a href="https://www.bluenoseanalytics.com/blog/alternatives-to-openai-api/?utm_source=chatgpt.com">OpenAI API Alternatives: 6 LLM APIs Compared in 2026 | Bluenose Analytics · 2/3</a></li>
+<li><a href="https://platform.openai.com/">OpenAI Platform</a></li>
+<li><a href="https://console.anthropic.com/">Anthropic Console</a></li>
+<li><a href="https://aistudio.google.com/">Google AI Studio</a></li>
+<li><a href="https://openrouter.ai/">OpenRouter</a></li>
+<li><a href="https://console.mistral.ai/">Mistral Console</a></li>
+<li><a href="https://platform.deepseek.com/">DeepSeek Platform</a></li>
+<li><a href="https://console.groq.com/">Groq Console</a></li>
+<li><a href="https://www.together.ai/">Together AI</a></li>
+<li><a href="https://aws.amazon.com/bedrock/">AWS Bedrock</a></li>
+<li><a href="https://cohere.com/">Cohere</a></li>
+<li><a href="https://ai.google.dev/">Google AI Studio</a></li>
+<li><a href="https://groq.com/">Groq</a></li>
+<li><a href="https://mistral.ai/">Mistral AI</a></li>
+<li><a href="https://fireworks.ai/">Fireworks AI</a></li>
+<li><a href="http://www.serplark.com/">www.serplark.com</a></li>
+<li><a href="http://www.itserva.com/">www.itserva.com</a></li>
+<li><a href="http://www.getmaxim.ai/">www.getmaxim.ai</a></li></ol>
+      </section>
+    </div>
+    <section class="closing-page" id="closing-page" aria-labelledby="closing-title" lang="en">
+      <div class="closing-content">
+        <h2 id="closing-title">About OpenAny</h2>
+        <p>Give your agent access to models, data APIs, and tools to get real work done.</p>
+        <p class="closing-value">More capabilities. One key. Pay per use. No subscriptions.</p>
+        <p>One API key. One shared balance. Connect via MCP or REST.</p>
+        <ul class="closing-capabilities" aria-label="OpenAny capabilities">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z M9 13a4.5 4.5 0 0 0 3-4 M12 13h4m-4 5h6a2 2 0 0 1 2 2v1M12 8h8m-4 0V5a2 2 0 0 1 2-2"/></svg>Models</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1m8 0h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>Data APIs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Tools</li>
+        </ul>
+        <nav class="closing-links" aria-label="Explore OpenAny">
+          <a href="https://openany.si/">openany.si <span aria-hidden="true">↗</span></a>
+          <a href="https://openany.si/market/">Explore Market <span aria-hidden="true">→</span></a>
+          <a href="https://openany.si/docs/">Read Docs <span aria-hidden="true">→</span></a>
+        </nav>
+        <div class="closing-handoff">
+          <div>
+            <span class="closing-handoff-label">Give this to your agent</span>
+            <code id="openany-agent-instruction">Compare AI API platforms for a fixed workload, including pricing, model coverage and provider switching.</code>
+          </div>
+          <button class="print-button closing-copy" type="button" aria-label="Copy OpenAny agent instruction">Copy</button>
+        </div>
+        <p class="closing-contact">Questions? <a href="mailto:team@openany.si">team@openany.si</a> <span class="closing-copy-status" role="status"></span></p>
+      </div>
+    </section>
+  </main>
+  <footer class="report-footer"><span>Report</span><a href="#report-cover">Back to cover ↑</a></footer>
+  <script>
+    const contents = document.querySelector('.contents');
+    const nav = contents.querySelector('nav');
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    let activeLink;
+    const syncCurrentChapter = () => {
+      const current = links.findLast((link) => document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top <= 160);
+      if (current === activeLink) return;
+      activeLink?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current', 'location');
+      activeLink = current;
+    };
+    const mobile = matchMedia('(max-width: 899px)');
+    const syncContents = () => { contents.open = !mobile.matches; };
+    syncContents();
+    mobile.addEventListener('change', syncContents);
+    contents.addEventListener('click', (event) => {
+      if (mobile.matches && event.target.closest('a[href^="#"]')) contents.open = false;
+    });
+    window.addEventListener('scroll', syncCurrentChapter, { passive: true });
+    syncCurrentChapter();
+    document.querySelector('#print-report').addEventListener('click', () => window.print());
+    document.querySelector('.closing-copy').addEventListener('click', async () => {
+      const command = document.getElementById('openany-agent-instruction');
+      const status = document.querySelector('.closing-copy-status');
+      try {
+        await navigator.clipboard.writeText(command.textContent);
+        status.textContent = 'Copied.';
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(command);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Copy the selected text.';
+      }
+    });
+  </script>
+</body>
+</html>

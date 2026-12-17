@@ -1,0 +1,1767 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>AI Agent Gateway — Keyword Research (Google US)</title>
+  <style>
+    :root {
+      --blue: #0047ff;
+      --ink: #12161d;
+      --body: #414b5a;
+      --muted: #5d6777;
+      --line: #e2e6ed;
+      --soft: #f6f8fa;
+      --inset: 64px;
+      --mono: ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    body { margin: 0; background: #f2f4f7; color: var(--body); font: 16px/26px system-ui, sans-serif; }
+    :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    a { color: var(--blue); text-underline-offset: 4px; overflow-wrap: anywhere; }
+    h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+    h1 { margin: 0; font-size: 44px; line-height: 54px; }
+    h2 { margin: 0 0 20px; font-size: 26px; line-height: 36px; }
+    h3 { margin: 24px 0 8px; font-size: 18px; line-height: 28px; }
+    h4, h5, h6 { margin: 20px 0 8px; font-size: 16px; line-height: 24px; }
+    p, ol, ul { margin: 0 0 16px; }
+    ol, ul { padding-inline-start: 24px; }
+    li + li { margin-top: 4px; }
+    :is(.report-header, main, .report-footer) {
+      width: min(100%, 1040px);
+      margin-inline: auto;
+      background: white;
+      border-inline: 1px solid var(--line);
+    }
+    :is(.report-header, .cover, .executive-summary, .report-layout, .closing-page, .report-footer) {
+      padding-inline: var(--inset);
+    }
+    .report-header, .report-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 64px;
+      padding-block: 12px;
+    }
+    .report-header { border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+    .brand-link { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
+    .brand-link img { display: block; flex-shrink: 0; }
+    .brand-accent { color: var(--blue); }
+    .page-descriptor { margin-inline-start: auto; color: var(--muted); font: 12px/20px var(--mono); }
+    .print-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: white;
+      color: var(--body);
+      font: 500 14px/20px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .print-button:hover { background: var(--soft); }
+    .cover, .closing-page { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .cover { min-height: min(680px, calc(100svh - 64px)); padding-block: 64px 24px; }
+    .cover-content { margin-block: auto; }
+    .cover-meta { margin: 28px 0 0; color: var(--muted); font-size: 14px; line-height: 22px; }
+    .cover-meta time { display: block; color: var(--ink); font-family: var(--mono); }
+    .cover-bottom {
+      width: 100%; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+      font-size: 14px; line-height: 22px;
+    }
+    .executive-summary { padding-block: 32px; background: var(--soft); border-block: 1px solid var(--line); }
+    .executive-summary > :last-child { margin-bottom: 0; }
+    .seo-scorecard { margin-bottom: 20px; }
+    .seo-score + .seo-score { margin-top: 16px; }
+    .seo-score h3 { margin: 0 0 4px; }
+    .seo-score h3 strong { color: var(--blue); white-space: nowrap; }
+    .seo-score p { margin-bottom: 4px; overflow-wrap: anywhere; }
+    .seo-score details { margin-top: 4px; }
+    .seo-scorecard > p { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+    .report-layout { position: relative; padding-top: 32px; }
+    .report-sidebar { margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .print-contents { display: none; }
+    .contents summary { padding: 12px 8px; color: var(--body); font: 500 12px/20px system-ui, sans-serif; cursor: pointer; }
+    :is(.contents, .print-contents) ol { list-style: none; margin: 0 0 8px; padding: 0; }
+    :is(.contents, .print-contents) li + li { margin-top: 0; }
+    .contents nav a, .print-contents a {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: 10px;
+      padding: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 18px;
+      text-decoration: none;
+    }
+    .contents nav a:is(:hover, :focus-visible, [aria-current="location"]) { background: #edf2ff; color: var(--blue); }
+    .nav-number { font: 10px/18px var(--mono); }
+    .back-cover { display: inline-block; margin: 16px 8px 8px; color: var(--muted); font-size: 12px; line-height: 18px; text-decoration: none; }
+    .back-cover:hover { text-decoration: underline; }
+    .chapter { padding-bottom: 32px; }
+    .chapter + .chapter { padding-top: 24px; border-top: 1px solid var(--line); }
+    .page-masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 44px;
+      margin-bottom: 24px;
+      padding-block: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-masthead .brand-link { color: var(--muted); font-size: 14px; line-height: 20px; }
+    .page-masthead .page-descriptor { font-size: 10px; }
+    .chapter-kicker { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; color: var(--muted); font-size: 12px; line-height: 20px; }
+    .chapter-number { flex-shrink: 0; color: var(--blue); font: 10px/20px var(--mono); }
+    .report-body, .source-register { min-width: 0; overflow-wrap: anywhere; }
+    .source-register { padding-block: 28px 40px; border-top: 1px solid var(--line); }
+    .source-register li { padding-block: 8px; border-bottom: 1px solid var(--line); }
+    blockquote { margin: 24px 0; padding-inline-start: 16px; border-inline-start: 2px solid #c5cfdf; color: var(--muted); }
+    pre, code { font: 14px/22px var(--mono); background: var(--soft); }
+    code { padding: 2px 4px; }
+    pre { padding: 16px; overflow: auto; }
+    pre code { padding: 0; }
+    .table-frame { margin: 24px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; }
+    th, td { min-width: 88px; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { text-align: start; color: var(--ink); background: var(--soft); }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .closing-page { min-height: min(520px, 80svh); padding-block: 40px; border-top: 1px solid var(--line); }
+    .closing-content { width: 100%; }
+    .closing-content h2 { margin-bottom: 16px; }
+    .closing-value { margin-bottom: 8px; color: var(--ink); font-weight: 600; }
+    .closing-capabilities, .closing-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+    .closing-capabilities { margin: 24px 0 28px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+    .closing-capabilities li { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+    .closing-capabilities svg { width: 16px; height: 16px; }
+    .closing-links { padding-top: 16px; margin-bottom: 12px; border-top: 1px solid var(--line); font-size: 12px; }
+    .closing-links a:first-child { font-size: 14px; }
+    .closing-handoff {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+      padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft);
+    }
+    .closing-handoff > div { min-width: 0; overflow-wrap: anywhere; }
+    .closing-handoff-label { display: block; color: var(--muted); font: 12px/20px var(--mono); text-transform: uppercase; }
+    .closing-handoff code { padding: 0; background: none; font-size: 12px; }
+    .closing-copy { color: var(--blue); }
+    .closing-contact { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .report-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 22px; }
+    @media screen and (min-width: 900px) {
+      :is(.report-header, main, .report-footer) {
+        width: min(1040px, calc(100% - 212px));
+        margin-left: max(196px, calc((100% - 1040px) / 2));
+      }
+      .report-sidebar { position: absolute; inset: 32px auto 0 -180px; width: 160px; margin: 0; border: 0; }
+      .contents { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: thin; }
+      .contents summary { list-style: none; }
+      .contents summary::-webkit-details-marker { display: none; }
+    }
+    @media screen and (max-width: 1100px) { :root { --inset: 40px; } }
+    @media screen and (max-width: 760px) {
+      :root { --inset: 24px; }
+      h1 { font-size: 34px; line-height: 44px; }
+      h2 { font-size: 24px; line-height: 32px; }
+      .cover { min-height: min(560px, calc(100svh - 64px)); padding-top: 40px; }
+      .report-layout { padding-top: 12px; }
+    }
+    @media screen and (max-width: 360px) { .report-header .page-descriptor { display: none; } }
+    @page {
+      size: A4;
+      margin: 16mm;
+      @top-left { content: "OpenAny"; font: 500 8pt/12pt system-ui, sans-serif; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+      @top-center { content: ""; border-bottom: 1px solid #e2e6ed; }
+      @top-right { content: "B2A Gateway"; font: 8pt/12pt ui-monospace, monospace; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+    }
+    @media print {
+      :root { --inset: 0; }
+      body { background: white; font-size: 12pt; line-height: 18pt; }
+      main { width: 100%; border: 0; }
+      .report-header, .report-footer, .report-sidebar, .cover-bottom, .closing-copy, .closing-copy-status, .page-masthead { display: none; }
+      .cover { min-height: 244mm; padding: 0; break-after: page; }
+      .executive-summary { background: white; padding-block: 0; border: 0; break-after: page; }
+      .report-layout { padding-top: 0; }
+      .print-contents { display: block; break-after: page; }
+      .chapter, .source-register { padding-block: 16px; }
+      .chapter-kicker, h2, h3, h4 { break-after: avoid; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+      .table-frame { overflow: visible; }
+      th, td { min-width: 0; }
+      pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+      .closing-page { min-height: 240mm; border: 0; break-before: page; break-inside: avoid; }
+    }
+  </style>
+    <!-- Keyword charts -->
+    <style>
+      #chapter-1 > ul:first-of-type,.quadrants { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:20px 0; list-style:none; padding:0 }
+      #chapter-1 li,.quadrants div { background:#edf4ff; color:#12386a; border-radius:8px; padding:16px; border-top:4px solid #1258c2; margin:0; break-inside:avoid }
+      #chapter-1 li strong,.quadrants strong { display:block; font-size:24px; line-height:32px; margin:6px 0 }
+      .quadrants div:first-child { background:#e2f6ef; color:#075c48; border-color:#008366 }
+      .quadrants div:nth-child(3) { background:#f3f2ff; border-color:#7161c8 }
+      .quadrants div:last-child { background:#fff3e1; color:#754114; border-color:#c67a26 }
+      .chapter td,.chapter th { font-variant-numeric:tabular-nums; min-width:56px; padding:10px 8px; overflow-wrap:anywhere }
+      .chapter td:first-child { min-width:110px }
+      #chapter-9 td:last-child { min-width:154px }
+      .kw-bar { display:block; width:100px; height:8px; background:#e0eafa; border-radius:4px; margin-top:6px; overflow:hidden }
+      .kw-bar i { display:block; height:100%; background:#135fc5 }
+      .kw-plot { width:240px; height:68px; display:block; color:#087562; max-width:100% }
+      .kw-plot circle { fill:currentColor }
+      #chapter-8 summary { cursor:pointer; font-size:12px; color:#21568e }
+      @media print { .kw-bar,.quadrants { print-color-adjust:exact } .chapter td,.chapter th,.chapter td:first-child,#chapter-9 td:last-child { font-size:10px; min-width:0; padding:4px } }
+    </style>
+    <!-- End keyword charts -->
+</head>
+<body>
+  <header class="report-header">
+    <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAGPUlEQVR4nO2bS2/TShiGPxfBolya8wvI2YHExRUCiQVqz5INlxUgFqT8gRrEhtVpxYIl6RYBbVdskE4X7JsKIUACNf0FDeoPOK56WfRmni+t2zixE9sZp0nVRxrP66TKzPfON/aM01iSMTnY3t4eotic2pZl5TzPy4tIXoJUeK/Cey66fOLECS1zLnCeGRbFOKdPn7apnlCGCUh1ajClTFUSkem1tTXVRjFmAAOd29zcfOJ5nsNpXrKhgiHFkydPTpMYLudtY1HagrhzGxsbo3TMIfgcL2UObbm0VTx16tQEPri8lJq2DCDVNc2LdCZH3XHUCCqHqTFNnQqLkhgGPU+6T3qeNyxdAEaUmBYjJENFEpLYgLNnz97b2dmZ9A5p1KPABLevr29kZWVlhtPYJDKAlJ/0PK8gXQxGFJkSz5CxiG1ALwTvgwlTmDCCbIlFaUl/f/9/VPcovcTM+vr6feqmtDSgl0a+njiZYFEi6eXgfTBhAhMcZCiRBujVnvW7pn7Pw57iftTdIdSAvfv8PKOf47TnIQtc1gmDYeuEUANI/VmvSxY5psCEElPhH2QAixKA4AsEP4k8cmDCCCZMSQ0BA0h93dEtekck9evBAJ0KfzMVXE6rBAzgfj8mIv9SjEPjsrq6igpCxnHsKOOsD8Zkj30DGPxMR79bDKAfgSzYN4COOAT/BpmaDx8+yNOnT1GN0HBXGKDQl2dcC4rIAwNI/0WqvKTk7du38vjxY1R4UDSayAD923Pnzgk7T87MQl/KGDCIFIuinbAZ/XlkKmqD9+EzOR5Ao9Wg6qn/O4XOcdxlYGBAtra2UGahP4O0U/YNKGLAKDIxFy5ckF+/fqEa4XM57kKDsQygUxyDcHkSrk8oc9CfCdpyfAN01WcjU3H9+nUplUpSD58pZ86cQVUbbGoADzOE5SoqHP/vTEF/qtPAwl19qPk/r7VFKxNoMNKAqPeUz58/y4MHD1Dm4aHqX5bJTY9t2/L161dUEDWBdkKD1NejRl6n19LSEiobdJNkcfUfE4OLn6hMSIpmRgcYVwNmEHcpxrhy5Yp8+/YNlQ69/ZGVqGxh6k1bOF0iRYc4N0raTKA/HDsDBsxpBiyi85IQ5g/H5ly7dk1mZ2dR8dCRT0vKjKmoAR4iMdxCOHYPaTPn2IBjA44N6K+IyHmKcW7fvi2fPn1CtYY7UXXF2GF+Z3Yb1OWrPh9ICv3h2Bn826DxhdCdO3fk48ePqHR0ygQMmFYDxsTgUjjtyNfTIRPGjW6GooJnilU3PWGboVu3bsmXL19QjWRtAou5+8a2ww8fPpT379+jgugjLQ2edAs1QIO8ceNG6IpRjcvywljdDlNrJ8o0dhWZikePHsm7d+9QQfzglWYGKJcvX5bv37+jgtCvTEygPwvcym3fgCINjSITc+nSJfnx4wcqSG3wCg02NUCJ+iz6ZtwE+jOBAY5vgE0j88hUvHjxQsbHx1G78FkNHabBlgYoFy9elJ8/f6IOqP8bE9CfQQwoW+gq3A0q0saC6Pnz5/Lq1StUeIdpMJYBSq0JYe+3C31ZIHgbKfsG0JDDyL1Bpubly5fy+vVrVCM0GtsA5ebNm209VGkGfXmGAUXkgQHcDPSrsQomDHBqHBpNZEBW0I9lvhrL882Yy+mBAQrTYEwMLopqoeGuMADCvxxVSIJMs+CwYRACo68EDFAYkQIGTCKPHBjQ/B8kfDChhAlDyCMDwc8R/LDUEWoAMyHPVChjwpGYCgSvqW+7cf9JSmEVZ2yTdNjopodvn2aQDUQaoDAVimTBKLJnYfQnSH0HGUpTAxRMmMKEJ8ieg+CnCb4gTWhpgML6YIbqLqVniBO8EssApZcyIW7wSmwDFEzo+msCwTed8/UkMkDRuwN7fc2GAU67BgJf7uvrK0Rd7aNIbICyt05QE4Y4PXQIfo77fCHsPt+KVAb4MCUKsvuzuUPJBgJfpnJI+SlJSVsGKGSDPlR16IzTKSNoa5m29IeTRRd4KTVtG+CDD7qTLNAxh9PzFOMQ+ALVFOk+Rdwuum2MGVALU8OmKsjuj6evUqdmL+iSEDipXqY2SiYG1EJi5NhTDFNsgsmLSB5T8tKYJb8ty6qISIX3K6zf9efzJQba5bXM+ANYj+C8rSQqKQAAAABJRU5ErkJggg==" width="20" height="20" alt="">
+      <span>Open<span class="brand-accent">Any</span></span>
+    </a>
+    <span class="page-descriptor">B2A Gateway</span>
+    <button class="print-button" id="print-report" type="button" title="Print / PDF" aria-label="Print report or save as PDF">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path>
+        <rect x="6" y="14" width="12" height="8" rx="1"></rect>
+      </svg>
+      <span>Print / PDF</span>
+    </button>
+  </header>
+  <main id="report-cover">
+    <section class="cover" aria-labelledby="ai-agent-gateway-keyword-research-google-us">
+      <div class="cover-content">
+        <h1 id="ai-agent-gateway-keyword-research-google-us">AI Agent Gateway — Keyword Research (Google US)</h1>
+        <p class="cover-meta">Generated (UTC) <time datetime="2026-12-15">2026-12-15</time></p>
+      </div>
+      <div class="cover-bottom"><a href="#executive-summary">Executive summary ↓</a></div>
+    </section>
+    <section class="executive-summary" id="executive-summary">
+      <h2>Executive summary</h2>
+      <p>Two seeds, "AI agent gateway" and "AI agent API gateway", returned 50 of 1,007,574 Google US ideas totalling 40,586,000 monthly searches. Neither seed appeared in the sample and no row names a gateway, router or proxy product, so the data describes AI adjacency rather than the gateway category. 32 rows were excluded, 18 kept, and exactly 1 ("ai assistant", score 60) clears the filters. Use this as a demand-adjacency map and a mandate to run a gateway-specific collection before committing budget.</p>
+    </section>
+    <div class="report-layout">
+      <aside class="report-sidebar">
+        <details class="contents" open>
+          <summary>In this report</summary>
+          <nav aria-label="In this report"><ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Market overview</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Business fit</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Search demand</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Intent</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Ranking difficulty</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Opportunity matrix</span></a></li>
+<li><a href="#chapter-7"><span class="nav-number" aria-hidden="true">07</span><span class="nav-title">Commercial value</span></a></li>
+<li><a href="#chapter-8"><span class="nav-number" aria-hidden="true">08</span><span class="nav-title">Trends</span></a></li>
+<li><a href="#chapter-9"><span class="nav-number" aria-hidden="true">09</span><span class="nav-title">Priority keywords</span></a></li>
+<li><a href="#chapter-10"><span class="nav-number" aria-hidden="true">10</span><span class="nav-title">Topic clusters</span></a></li>
+<li><a href="#chapter-11"><span class="nav-number" aria-hidden="true">11</span><span class="nav-title">Content roadmap</span></a></li>
+<li><a href="#chapter-12"><span class="nav-number" aria-hidden="true">12</span><span class="nav-title">Evidence</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source register</span></a></li></ol></nav>
+          <a class="back-cover" href="#report-cover">↑ Back to cover</a>
+        </details>
+      </aside>
+      <nav class="print-contents" aria-label="In this report">
+        <h2>In this report</h2>
+        <ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Market overview</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Business fit</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Search demand</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Intent</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Ranking difficulty</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Opportunity matrix</span></a></li>
+<li><a href="#chapter-7"><span class="nav-number" aria-hidden="true">07</span><span class="nav-title">Commercial value</span></a></li>
+<li><a href="#chapter-8"><span class="nav-number" aria-hidden="true">08</span><span class="nav-title">Trends</span></a></li>
+<li><a href="#chapter-9"><span class="nav-number" aria-hidden="true">09</span><span class="nav-title">Priority keywords</span></a></li>
+<li><a href="#chapter-10"><span class="nav-number" aria-hidden="true">10</span><span class="nav-title">Topic clusters</span></a></li>
+<li><a href="#chapter-11"><span class="nav-number" aria-hidden="true">11</span><span class="nav-title">Content roadmap</span></a></li>
+<li><a href="#chapter-12"><span class="nav-number" aria-hidden="true">12</span><span class="nav-title">Evidence</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source register</span></a></li></ol>
+      </nav>
+      <article class="report-body" id="report-body">
+        <section class="chapter" id="chapter-1">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 01</span><span>Market overview</span></div>
+<h2 id="market-overview">Market overview</h2>
+<p><strong>Scope.</strong> Google US, English (location 2840), two seeds: "AI agent gateway" and "AI agent API gateway". One Keyword Ideas request returned 50 of 1,007,574 available ideas ordered by search volume. The local filter `minVolume: 10` was applied, and every returned row survived it, so the filter is inert on this sample. No offset, pagination token or additional filter was sent.</p>
+<div style="max-width:100%;overflow-x:auto"><table class="analysis-table"><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody>
+<tr><td>Terms in sample</td><td>50</td></tr>
+<tr><td>Total ideas available</td><td>1,007,574</td></tr>
+<tr><td>Sample monthly volume (sum)</td><td>40,586,000</td></tr>
+<tr><td>Terms kept after review</td><td>18</td></tr>
+<tr><td>Topics kept</td><td>4</td></tr>
+<tr><td>Excluded terms</td><td>32</td></tr>
+</tbody></table></div>
+<p><strong>Coverage.</strong> The sample is entirely head terms. All 50 rows sit at 100,000 monthly searches or more, and 49 of 50 are one to three words. Long-tail coverage is effectively absent: the only four-or-more-word term that survives review is "google gemini ai assistant" (201,000/mo, KD 100), and it is kept only as a support term. Question-shaped phrases are unobserved — the brief's own question seed, "how much does an AI agent API call cost", produced no matching row.</p>
+<p><strong>Exact seed gaps.</strong> Both seeds are reported as absent: "AI agent gateway" and "AI agent API gateway" did not come back in the returned 50. That means the volume, CPC and difficulty of the actual product category are <strong>unmeasured, not zero</strong>. The gap is a coverage limit of this collection, not evidence that nobody searches for gateways. Because the ordering was by volume and the sample was capped at 50 rows, low-volume infrastructure phrases would have been crowded out by the consumer "ai *" head terms even if the API holds them.</p>
+<p><strong>No gateway vocabulary.</strong> No row contains "gateway", "router", "proxy", "LLM" or "MCP" in a routing sense, and none references API keys, quotas, per-agent limits, fallback or observability. What came back is generic AI demand: chat assistants, detection and image tools, consumer brands, and hyperscaler platforms. The token "ai" is doing all the matching work, which is why the sample looks large and reads as irrelevant.</p>
+<p><strong>Filters and exclusions actually applied.</strong> By the time of this chapter those are: 32 terms excluded as off-topic, 18 retained, and one term — "ai assistant" — passing both the local filter (KD ≤ 30 was not enforced at collection time, so difficulty was reviewed editorially) and the business-fit gate. No term in the sample carries a fit estimate of 60 or more for a gateway product except that one.</p>
+<p><strong>How to read the volume.</strong> Sample volume sums are additive across rows but overlap heavily in meaning: "ai", "ai mode", "google ai mode" and "ai overview" describe one behavioural shift toward answer engines, not four separate audiences. The 40,586,000 figure is therefore a ceiling on topical attention around the word "AI", and none of it is addressable demand for infrastructure. Per-row volumes are measured and complete (0 missing values for volume, CPC, competition, difficulty, intent and growth), but they are not additive as a market size.</p>
+<p><strong>What this chapter establishes for the rest of the report.</strong> Three framing points carry forward. First, every volume, difficulty and CPC figure later quoted belongs to an adjacent topic, not to the product category. Second, the honest shortlist is one term, which sets the strategic posture: build a beachhead page, not a content programme. Third, the measurement itself is cheap (under two cents), so the correct next action is another collection with gateway-intent seeds rather than more analysis of this one.</p>
+<p><strong>Collection limits stated plainly.</strong> The sample is a single request at one market and language, capped at 50 rows, ordered by search volume. It carries no rankings object, so there is no URL or domain data, no organic top ten and no verified competitor gap — desktop or mobile. Those absences are reported once here and again in the evidence chapter; they are not compensated for by inference anywhere in this report.</p><ul>
+<li>Terms <strong>50</strong></li>
+<li>Sample volume <strong>40,586,000</strong></li>
+<li>Kept <strong>18</strong></li>
+<li>Topics <strong>4</strong></li>
+</ul><p>Google · 2840 / en · AI agent gateway · AI agent API gateway</p><p>Pool / returned · 1007574 / 50 · Filters {"minVolume":10}</p><p>Missing exact seeds · AI agent gateway / AI agent API gateway /</p>
+</section>
+<section class="chapter" id="chapter-2">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 02</span><span>Business fit</span></div>
+<h2 id="business-fit">Business fit</h2>
+<p><strong>Audience.</strong> The buyer is a platform engineering lead, platform SRE or AI-infrastructure owner who already runs agents against several models and needs one control plane for routing, key and credential management, per-agent quota, retry and fallback, observability and spend control. They arrive with an operational problem, not a product preference. The site's stated product category — an AI agent gateway, equivalently an AI API gateway — sets the test for every row in this report: would someone planning that control plane plausibly type this, and would a page about that control plane plausibly answer them? The brief's two seeds are read as two packaging options for one product: "AI agent gateway" stresses per-agent identity and tool calls, "AI agent API gateway" stresses multi-provider model routing. Neither was returned by the collection, so no phrase in the sample actually names the product.</p>
+<p><strong>Editorial categories applied.</strong> Fit is an editorial estimate, not a measurement. No user-supplied relevance scores existed, so every value below is a judgment recorded against the exact term; all 50 rows were assigned exactly once, and the excluded rows keep their reasons in the export.</p>
+<div style="max-width:100%;overflow-x:auto"><table class="analysis-table"><thead><tr><th>Category</th><th>Terms</th><th>Volume</th><th>Share of sample</th><th>Fit band</th><th>Rationale</th></tr></thead><tbody>
+<tr><td>Excluded</td><td>32</td><td>20,796,000</td><td>51.2%</td><td>0</td><td>Detector, humaniser and media-generation tools; third-party consumer brands (poly ai, polybuzz ai, character ai, duck ai, magic school ai, handshake ai, our dream ai, question ai); adult queries; platform home pages such as github</td></tr>
+<tr><td>Related</td><td>8</td><td>9,733,000</td><td>24.0%</td><td>45</td><td>Conversational-assistant and AI-fundamentals demand: interested readers, wrong buying centre</td></tr>
+<tr><td>Other brand</td><td>7</td><td>5,252,000</td><td>12.9%</td><td>25</td><td>aws, google ai, google ai studio, google cloud, google cloud console, google gemini ai, google gemini ai assistant</td></tr>
+<tr><td>Prospect</td><td>3</td><td>4,805,000</td><td>11.8%</td><td>40</td><td>AI answer-engine queries: ai mode, google ai mode, ai overview</td></tr>
+</tbody></table></div>
+<p><strong>Exclusions.</strong> Half the sample by count — 32 rows carrying 51.2% of the returned volume — is off-topic and was set to zero fit with a stated reason. Two clusters account for all of it. The first is evaluation and media tooling (ai detector, ai checker, ai detector free, free ai checker, gptzero ai detector, ai humanizer, humanize ai, is this ai, ai image generator and its variants, ai photo and picture generators, free ai video generator, adobe firefly ai image generator). These share the token "ai" and nothing else: a reader searching for a detector or an image generator is not evaluating request routing, rate limits or token accounting. The second is third-party consumer and entertainment brands plus platform home pages, including several adult-intent queries that no infrastructure site should pursue. Keeping these rows in the export with their reasons preserves the audit trail; the practical effect is that roughly 20.8 million monthly searches of apparent "AI demand" are unavailable to this product regardless of effort. Excluded terms may return to the plan only if a later collection surfaces them with genuine routing or governance context.</p>
+<p><strong>What survives, and how thin it is.</strong> Only 18 rows passed both the editorial review and the difficulty screen, and the kept set keeps 4,805,000 answer-engine searches, 2,143,000 assistant searches, 5,252,000 hyperscaler-brand searches (support only) and 7,590,000 definitional searches (ai and what is ai, not targetable). Expressed in fit terms: 45 for assistant demand, 40 for answer engines, 25 for vendor brands, 15 for fundamentals. Not one term reaches 60 except "ai assistant" in the checker's own shortlist, and even there the estimate sits at 45 with the low difficulty and high CPC carrying the score. That is the honest position: the product's category is absent from the evidence, so fit is being inferred from adjacency, and the inference is conservative on purpose.</p>
+<p><strong>Ambiguous cases flagged for a decision before drafting.</strong></p>
+<p>• <strong>Agent gateway versus API gateway positioning.</strong> No row in the sample separates the two readings, and both seed phrases are unmeasured. Committing to agent-runtime framing (per-agent identity, tool calls, multi-step task budgets) or model-API framing (multi-provider routing, failover, cost arbitrage) changes titles, landing pages and paid targeting. Decide this first; it is the single largest unresolved item in the report. - <strong>"ai mode", "google ai mode", "ai overview".</strong> These lead the kept scores on volume and low measured difficulty (ai mode: 4,090,000 searches, KD 39, score 77), yet the searcher wants a Google product surface. They stay as prospect terms at 40 fit: usable for a positioning essay about how answer engines consume and cost AI calls, never as conversion targets. - <strong>"conversational ai" versus "ai chat bot".</strong> Both look enterprise from a keyword view and both are commercial or transactional, but their histories are unreliable (conversational ai swings between 3,600 and 823,000 month to month; ai chat bot carries a single 11,100,000 spike). Fit stays at 45 pending a clean series, and a comparison page should not be committed on either. - <strong>Hyperscaler and model brands (aws, google cloud, google gemini ai).</strong> These are vendor-owned navigational surfaces. They are marked "other brand" rather than excluded because integration content can mention them, but they should never carry their own pillar page. - <strong>"free ai" and "what is ai".</strong> Low difficulty or high growth, but the intent (free access, definitions) is structurally opposed to paid infrastructure. Both sit below the usable fit line.</p>
+<p><strong>What this means for the plan.</strong> The dataset does not describe the buyer's category; it describes the public conversation around AI that the buyer stands inside. Three consequences follow. First, no paid spend should be justified from this sample: the high CPCs on assistant queries are set by vendors bidding for chatbot customers, not for gateway trials. Second, content should be built for the adjacent reader and then bridged deliberately — position, then compare, then calculate cost — rather than pretending a head term is a category term. Third, the missing gateway vocabulary is the top gap: the next collection should be seeded with routing, key management, per-agent quota, failover, observability and token spend language, and a low median volume in that result would be normal for a B2B infrastructure category rather than a failure. Until then, treat every fit score here as a hypothesis about audience, not evidence of demand.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Terms</th>
+<th>Volume</th>
+<th>Share%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excluded</td>
+<td>32</td>
+<td>20796000</td>
+<td>51.24</td>
+</tr>
+<tr>
+<td>Related</td>
+<td>8</td>
+<td>9733000</td>
+<td>23.98</td>
+</tr>
+<tr>
+<td>Other brand</td>
+<td>7</td>
+<td>5252000</td>
+<td>12.94</td>
+</tr>
+<tr>
+<td>Prospect</td>
+<td>3</td>
+<td>4805000</td>
+<td>11.84</td>
+</tr>
+</tbody>
+</table></div><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Category</th>
+<th>Decision</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>poly ai</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+<tr>
+<td>polybuzz ai</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+<tr>
+<td>our dream ai</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+<tr>
+<td>github</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+<tr>
+<td>spicy ai</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+<tr>
+<td>ai detector</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>ai humanizer</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>meta ai</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+<tr>
+<td>undressing ai</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+<tr>
+<td>humanize ai</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>ai checker</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>ai clothing remover</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+<tr>
+<td>duck ai</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+<tr>
+<td>magicschool ai</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+<tr>
+<td>ai image generator</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>character ai</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+<tr>
+<td>gptzero ai detector</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>ai image editors</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>ai image editor</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>ai generator</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>free ai video generator</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>free ai checker</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>adobe firefly ai image generator</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>question ai</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+<tr>
+<td>ai detector free</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>ai photo generator</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>ai girlfriend</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+<tr>
+<td>ai picture generator</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>is this ai</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>microsoft ai</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+<tr>
+<td>free ai image generator</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Detection, humanising and image-generation tool demand (including brand variants); semantically adjacent to “AI” but unrelated to gateway routing, auth or spend control.</td>
+</tr>
+<tr>
+<td>handshake ai</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Third-party consumer products, off-topic brands or adult content with no relation to an AI agent API gateway.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-3">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 03</span><span>Search demand</span></div>
+<h2 id="search-demand">Search demand</h2>
+<p><strong>Head terms carry nearly all of the volume.</strong> Every one of the 18 kept rows is a one- to three-word head phrase, and the top eight account for almost all kept demand: ai 7,480,000 · ai mode 4,090,000 · google ai 3,350,000 · ai chat bot 1,220,000 · google ai mode 550,000 · google ai studio 550,000 · google gemini ai 550,000 · aws 301,000. Add "ai assistant" (246,000) and the rest of the sample sits below it. These phrases describe AI as a phenomenon — a search product, a vendor, a chatbot — not AI as infrastructure. Volume here measures attention, not addressable demand: the seed pair "AI agent gateway" / "AI agent API gateway" that generated the collection returned <strong>no matching row</strong>, so the category's own demand is unmeasured rather than zero.</p>
+<p><strong>Longer phrases are almost absent.</strong> Exactly one kept term has four or more words: "google gemini ai assistant" (201,000 monthly searches, KD 100, and a history that collapses from 823,000 to 6,600 within five months). In the full 50-row sample that term is also the *only* long-tail row, which is unusual for a 50-idea pull and is explained by the checker's ordering: limit 50, ordered by search volume descending. Head terms were returned first by construction, so modifier-rich infrastructure phrases — if they exist at all — were never in scope. No pagination or offset was requested, and the sample stops at 100,757 of 1,007,574 available ideas.</p>
+<p><strong>Observed suggestions versus proposed ideas.</strong> The distinction matters for anyone planning pages, so the split is stated explicitly.</p>
+<p>*Observed — returned by the API as suggestions from these seeds:* ai mode, ai overview, ai assistant, ai chat bot, conversational ai, ask ai, chat ai, free ai, plus the brand and platform rows (google ai, google ai mode, google ai studio, google cloud, google cloud console, aws, google gemini ai, google gemini ai assistant). The "ai *" completions pattern is present too — ai checker, ai detector, ai generator, ai image editor — but it is a token-matching artefact of the seed word "AI" and carries no gateway meaning; it is the single largest reason 32 rows were excluded.</p>
+<p>*Proposed — editorial topics with no measured volume from this collection:* the brief's cost question ("how much does an AI agent API call cost") did not appear among the returned 50, and <strong>no question-shaped phrase appeared at all</strong>. Cost per call, cached versus uncached tokens, per-agent rate limits, routing and fallback, key rotation, observability and spend caps are all proposed. They inherit this report's structure and priority logic, but not its numbers. Writing volumes next to them would be fabrication.</p>
+<p><strong>Editorial questions are a genuine gap.</strong> A category with a real buying centre normally shows question demand — "what is an agent gateway", "gateway vs direct API", "how to limit agent spend". The absence is ambiguous: it can mean the questions are asked in a different vocabulary (agent orchestration, LLM proxy, MCP server), or that the category is too young to have a question layer in this market. The first reading is more likely and is testable with a single follow-up collection.</p>
+<p><strong>Ambiguous adjacency to watch.</strong> Three clusters inflate the demand picture without converting:</p>
+<p>• <strong>Answer-engine terms</strong> (ai mode +110.8%, ai overview +102.3%, google ai mode +57.7%) are rising fast and, on volume alone, would justify a pillar. The searcher wants Google's feature; the site can only contribute commentary about how agents consume and cost those surfaces. - <strong>Assistant terms</strong> (ai assistant −74.4%, conversational ai −72.2%, ai chat bot −98.1% after an 11,100,000 spike) are the only commercially priced kept phrases but are in structural decline, and their intent is a chatbot purchase. - <strong>Definitional head terms</strong> (ai, what is ai) hold 7,590,000 searches between them at KD 100 and 67 with no infrastructure intent.</p>
+<p><strong>What the demand shape implies.</strong> Total kept volume is 25,042,000 across 18 terms, yet the demand that maps to a gateway page — routing, quota, keys, spend — is zero in the sample. The practical conclusion is directional: teams are searching for AI capability in enormous numbers, but this dataset contains no measured funnel from that interest to gateway infrastructure. The next collection should seed gateway vocabulary directly (multi-model routing, agent observability, token spend control, LLM proxy) and accept a median volume in the hundreds; a B2B infrastructure category with 500-search terms is normal, not a failure. Until then, "search demand" for the product is an open question, and every figure above describes its surroundings rather than the category itself.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Terms</th>
+<th>Volume</th>
+<th>Share%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≥100,000</td>
+<td>50</td>
+<td>40586000</td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div><h3 id="demand">Demand</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Volume</th>
+<th>KD</th>
+<th>CPC</th>
+<th>Intent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ai</td>
+<td>7480000</td>
+<td>100</td>
+<td>3.54</td>
+<td>informational</td>
+</tr>
+<tr>
+<td>ai mode</td>
+<td>4090000</td>
+<td>39</td>
+<td>6.14</td>
+<td>informational</td>
+</tr>
+<tr>
+<td>google ai</td>
+<td>3350000</td>
+<td>84</td>
+<td>0.58</td>
+<td>informational</td>
+</tr>
+<tr>
+<td>ai chat bot</td>
+<td>1220000</td>
+<td>68</td>
+<td>5.22</td>
+<td>transactional</td>
+</tr>
+<tr>
+<td>google ai mode</td>
+<td>550000</td>
+<td>85</td>
+<td>7.11</td>
+<td>informational</td>
+</tr>
+<tr>
+<td>google ai studio</td>
+<td>550000</td>
+<td>79</td>
+<td>1.5</td>
+<td>informational</td>
+</tr>
+<tr>
+<td>google gemini ai</td>
+<td>550000</td>
+<td>100</td>
+<td>0.91</td>
+<td>informational</td>
+</tr>
+<tr>
+<td>aws</td>
+<td>301000</td>
+<td>64</td>
+<td>5.27</td>
+<td>informational</td>
+</tr>
+<tr>
+<td>ai assistant</td>
+<td>246000</td>
+<td>30</td>
+<td>10.26</td>
+<td>commercial</td>
+</tr>
+<tr>
+<td>ask ai</td>
+<td>201000</td>
+<td>51</td>
+<td>2.44</td>
+<td>informational</td>
+</tr>
+</tbody>
+</table></div><h3 id="longer-queries">Longer queries</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Volume</th>
+<th>KD</th>
+<th>CPC</th>
+<th>Intent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>google gemini ai assistant</td>
+<td>201000</td>
+<td>100</td>
+<td>3.94</td>
+<td>informational</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-4">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 04</span><span>Intent</span></div>
+<h2 id="intent">Intent</h2>
+<p>Each kept term is counted once by its primary intent; every row carries a known intent (0 missing), so the counts below are exact rather than sampled.</p>
+<h3>At a glance</h3>
+<div style="max-width:100%;overflow-x:auto"><table class="analysis-table"><thead><tr><th>Primary intent</th><th>Kept terms</th><th>Share of kept set</th><th>Typical page</th></tr></thead><tbody>
+<tr><td>Informational</td><td>14</td><td>78%</td><td>Guide</td></tr>
+<tr><td>Commercial</td><td>2</td><td>11%</td><td>Comparison</td></tr>
+<tr><td>Transactional</td><td>1</td><td>6%</td><td>Purchase / sign-up</td></tr>
+<tr><td>Navigational</td><td>1</td><td>6%</td><td>Brand page</td></tr>
+</tbody></table></div>
+<p>Across the full 50-row sample the split is informational 32 (65.9% of sample volume), transactional 11 (20.6%), commercial 5 (8.7%), navigational 2 (4.8%). The kept set shifts slightly *away* from informational relative to the sample because several large transactional rows (ai detector, ai image generator, free ai video generator) were excluded as tool demand rather than gateway demand.</p>
+<h3>Commercial and transactional kept terms</h3>
+<p>Only three terms carry a buying intent: <strong>ai assistant</strong> (commercial; secondary informational), <strong>conversational ai</strong> (commercial; secondary informational) and <strong>ai chat bot</strong> (transactional; secondary commercial). Together they are 1,667,000 monthly searches at CPCs of $5.22–$12.13.</p>
+<p>All three sell an *assistant*, not a gateway. The buyer visible in the result set wants a chat product; nothing in the query names routing, keys, quotas or spend. A gateway conversion path therefore has to be built by the page — title, comparison framing and calculator — and cannot be inherited from the query's intent label.</p>
+<p><strong>ai assistant</strong> is the strongest of the three because it is the only kept term at KD 30, and its secondary informational intent is what makes a comparison page viable: the page can rank for a commercial query while still answering "what is an AI assistant". <strong>conversational ai</strong> looks enterprise-flavoured and has the highest CPC in the sample ($12.13) but its monthly series swings between 3,600 and 823,000, so the intent label is not backed by a stable audience. <strong>ai chat bot</strong> is transactional-primary, which is the closest match to a sign-up page, but KD 68 and a single 11,100,000 spike in 2026-08 make both its volume and its intent strength unreliable.</p>
+<h3>Secondary intent belongs in a separate budget</h3>
+<p>Two kept terms carry meaningful foreign intent and both change how a page should be written:</p>
+<p>• <strong>ai assistant</strong> and <strong>conversational ai</strong> both list *informational* as a foreign intent. This is the useful overlap: an informational commercial hybrid where a comparison page can capture both readers. - <strong>google ai</strong> and <strong>google ai studio</strong> list *navigational* as a foreign intent. Searchers want the vendor console. Editorial angles cannot compete with the destination itself, so these remain support links only. - <strong>ai chat bot</strong> lists *commercial* as a foreign intent, which is why its checker score (54) sits above several informational rows of similar volume.</p>
+<p>The remaining fourteen kept rows are informational-primary with no commercial or transactional secondary intent. They are audience-building terms, not revenue terms, and should be planned as one glossary or positioning layer rather than as a funnel.</p>
+<h3>Conversion path, stated separately</h3>
+<p>The sample supports two of five steps and nothing more:</p>
+<p>1. <strong>Query → explainer on routing and spend</strong> — supported only in the sense that "ai assistant" tolerates informational framing; no observed gateway query exists. 2. <strong>Comparison of approaches</strong> (self-hosted proxy vs vendor gateway vs managed platform) — supported by the commercial intent on 2 terms. 3. <strong>Pricing calculator</strong> — <strong>proposed</strong>, unmeasured. 4. <strong>Sign-up / trial</strong> — <strong>proposed</strong>, unmeasured; no transactional kept term describes infrastructure. 5. <strong>Branded re-entry</strong> — unmeasured; no gateway brand appears in the sample.</p>
+<h3>What not to conclude</h3>
+<p>The commercial and transactional labels here describe *chatbot* purchase intent, priced by vendors bidding for that audience. Do not transfer the sample's commercial volume (3,523,000 across five rows, of which only three survive review) to gateway purchase intent, and do not read the LOW ad-competition scores on every kept term as a lack of competitors — it more likely reflects a thin ad market for a category whose buyers use different vocabulary. Validate intent with one exact-match test on <strong>ai assistant</strong> before any spend on <strong>conversational ai</strong> or <strong>ai chat bot</strong>.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Intent</th>
+<th>Terms</th>
+<th>Volume</th>
+<th>Page</th>
+<th>Share%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>informational</td>
+<td>32</td>
+<td>26758000</td>
+<td>Guide</td>
+<td>65.93</td>
+</tr>
+<tr>
+<td>transactional</td>
+<td>11</td>
+<td>8340000</td>
+<td>Purchase</td>
+<td>20.55</td>
+</tr>
+<tr>
+<td>commercial</td>
+<td>5</td>
+<td>3523000</td>
+<td>Comparison</td>
+<td>8.68</td>
+</tr>
+<tr>
+<td>navigational</td>
+<td>2</td>
+<td>1965000</td>
+<td>Brand page</td>
+<td>4.84</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-5">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 05</span><span>Ranking difficulty</span></div>
+<h2 id="ranking-difficulty">Ranking difficulty</h2>
+<p>Difficulty is measured (KD 0–100) on all 50 rows; none are missing, so every kept term has a comparable estimate.</p>
+<p><strong>Attainable band (KD ≤ 30):</strong> 9 rows, 2,832,000 volume (7.0% of sample). Eight of the nine are excluded brands — poly ai (25), polybuzz ai (18), our dream ai (9), spicy ai (22), undressing ai (10), ai clothing remover (0) — and the ninth is <strong>"ai assistant", KD 30, 246,000/mo, $10.26 CPC</strong>, the only attainable term that survived review.</p>
+<p><strong>Mid band (KD 31–60):</strong> 9 rows, 5,459,000 (13.5%). Kept: ai mode (39), free ai (31), conversational ai (44), ask ai (51), ai overview (57).</p>
+<p><strong>Established-site band (KD 61–100):</strong> 32 rows, 32,295,000 (79.6%), median KD 80. Kept: aws (64), what is ai (67), ai chat bot (68), google cloud console (68), chat ai (70), google ai studio (79), google cloud (79), google ai (84), google gemini ai (100), ai (100), google gemini ai assistant (100).</p>
+<p><strong>Attainable versus established targets.</strong> Only one kept term sits below KD 31, and it is commercial-primary, which is the best combination in the dataset. Five mid-band terms are usable editorial targets because they carry informational or commercial intent that a gateway page can answer: "ai mode" (KD 39 at 4,090,000 volume is the standout volume-to-difficulty ratio), "free ai" (31), "conversational ai" (44), "ask ai" (51) and "ai overview" (57). Everything at KD ≥ 64 is owned by Google, AWS and consumer AI brands and should be treated as link-earning support, not a ranking target. Buying intent does not make a hard term easier: "ai chat bot" is the highest-volume transactional kept term at 1,220,000, but KD 68 puts it out of reach in the first cycle.</p>
+<p><strong>Where the difficulty figure is weak.</strong> KD is a link-and-authority proxy. Five kept histories contain spikes large enough to suggest the difficulty estimate refers to a different query landscape than today's: ai chat bot (KD 68 after an 11,100,000 print), google gemini ai assistant (KD 100 after a launch-window surge), ai assistant (lowest KD but falling −74.4%), conversational ai (KD 44 with month-to-month swings from 3,600 to 823,000), and ai mode (KD 39 against 4,090,000 volume — unusually low for a phrase Google itself serves).</p>
+<p><strong>The unmeasured gap dominates this chapter.</strong> Both seeds are absent, so the gateway category's own difficulty is unknown. A KD 39 on an answer-engine query says nothing about how hard "multi-model routing" or "per-agent rate limits" will be. Do not extrapolate: the kept terms are consumer and vendor queries with a different competitive field.</p>
+<p><strong>Recommended test.</strong> Lead with "ai assistant" at KD 30 on a comparison page; hold "ai mode" (KD 39) as a positioning essay; use "conversational ai" (KD 44, $12.13 CPC) only once its series stabilises. Treat KD ≥ 80 rows as background for internal linking, and replace this ranking-difficulty picture with a gateway-seeded collection before the next planning cycle.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Terms</th>
+<th>Volume</th>
+<th>Share%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>61–100</td>
+<td>32</td>
+<td>32295000</td>
+<td>79.57</td>
+</tr>
+<tr>
+<td>31–60</td>
+<td>9</td>
+<td>5459000</td>
+<td>13.45</td>
+</tr>
+<tr>
+<td>0–30</td>
+<td>9</td>
+<td>2832000</td>
+<td>6.98</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-6">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 06</span><span>Opportunity matrix</span></div>
+<h2 id="opportunity-matrix">Opportunity matrix</h2>
+<p>## Opportunity matrix  The matrix places every kept term on two axes: volume against the <strong>sample median of kept rows (223,500 monthly searches)</strong> and difficulty against <strong>KD ≤ 30</strong>. Quadrant names follow the checker's convention: Priority (at or above median volume, KD ≤ 30) · Strategic (at or above median, KD > 30) · Niche (below median, KD ≤ 30) · Review (below median, KD > 30).  | Quadrant | Count | Terms | Why they land here | |---|---|---|---| | Priority | 1 | ai assistant | 246,000/mo · KD 30 · $10.26 · score 60 | | Strategic | 8 | ai mode · google ai mode · aws · ai chat bot · ai · google ai · google ai studio · google gemini ai | 135,000–7,480,000/mo but KD 39–100 | | Niche | 0 | — | the easy low-volume band contains only excluded brands | | Review | 9 | conversational ai · ai overview · ask ai · free ai · google cloud · chat ai · what is ai · google gemini ai assistant · google cloud console | 110,000–201,000/mo with KD 44–100 |  <strong>Why these cutoffs.</strong> The median is computed over kept rows only, not the full sample, so the split answers "which kept term is bigger than its peers" rather than "which term is big in absolute terms". With 18 kept rows the median sits between the ninth and tenth values and falls at 223,500 — the point where "ai assistant" (246,000) separates from "ask ai", "conversational ai" and "google gemini ai assistant" (all 201,000). KD ≤ 30 is the attainable line used throughout this report; it is a convention, not a verified SERP measurement, and it is the stricter of the two thresholds, which is why the Priority quadrant holds a single term.  <strong>Priority (1).</strong> "ai assistant" is the only kept row that is simultaneously above the median and under KD 30. It is also the only kept row with commercial primary intent *and* a difficulty below 31 — and it is the one kept term whose growth is catastrophic (−74.4%, from 450,000 in 2026-03 to 60,500 in 2026-11). The quadrant says "act"; the trend says "act now, and do not build a long-lived asset on it".  <strong>Strategic (8).</strong> High volume held by entities we cannot outrank: Google's answer surfaces (ai mode KD 39, google ai mode KD 85, google ai KD 84, google ai studio KD 79, google gemini ai KD 100), the generic head terms (ai 7,480,000, KD 100), AWS (KD 64) and consumer chatbot demand (ai chat bot, KD 68). These are audience and context terms: they belong inside other pages as sections and links, never as targets.  <strong>Niche is empty — and that is informative.</strong> Nine sample rows do sit at KD ≤ 30, but eight of them are excluded consumer brands (poly ai KD 25, polybuzz ai 18, our dream 3 exclusions at KD 9, spicy ai 22, undressing ai 10, ai clothing remover 0). In this dataset, low difficulty tracks irrelevance almost perfectly. Do not read the empty Niche quadrant as "no easy wins exist"; read it as "no easy, *relevant* wins appear in an adjacency sample".  <strong>Review (9).</strong> Below-median volume with mid-to-high difficulty. Two deserve a second look: "conversational ai" (201,000, KD 44, $12.13) is the best commercial profile in the sample and only misses the median by 22,500 searches, and "ai overview" (165,000, KD 57) is rising and supports the answer-engine essay. Both are capped by difficulty or volatility, so they stay support pages.  <strong>Missing pairs — the real gap.</strong> Every empty cell of this matrix has the same cause. No gateway term appears in any quadrant because both seeds are absent from the returned sample, and the 50 rows are head-dominated (all ≥ 100,000/mo, 49 of 50 at three words or fewer). So the matrix contains:  - <strong>No product-category pair at all</strong> — nothing for routing, keys, quotas, observability or spend. - <strong>No long-tail or niche pair</strong> — no low-volume, low-difficulty term exists in the kept set, so no "start here cheaply" option is visible. - <strong>No high-volume, low-difficulty pair beyond one term</strong> — the Priority quadrant is a single cell, which is the structural limit of this brief.  <strong>What would fill the empty cells.</strong> A gateway-intent collection (multi-model routing, per-agent quota, API key management, token spend control, agent observability) run with the same market and a tighter word-count band. Expect a median volume in the hundreds or low thousands rather than millions; recompute this matrix on that sample's own median before ranking anything. If a follow-up sample returns gateway terms with any measurable volume, the Priority quadrant — not the Strategic one — is where they should be tested first, because infrastructure categories are usually easier to rank in than "ai *" head terms.  <strong>Caveat.</strong> Both axes use measured values (volume and KD present on all 50 rows, none missing); quadrant membership is arithmetic, not judgment. The judgment sits only in the review layer that removed 32 rows before the matrix was drawn — if any excluded brand belonged in scope, the Niche quadrant would populate immediately.</p><p>Volume threshold · 223500　 KD ≤ 30</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Quadrant</th>
+<th>Terms</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Priority</td>
+<td>1</td>
+<td>ai assistant</td>
+</tr>
+<tr>
+<td>Strategic</td>
+<td>8</td>
+<td>ai mode · google ai mode · aws</td>
+</tr>
+<tr>
+<td>Niche</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>9</td>
+<td>conversational ai · ai overview · ask ai</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-7">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 07</span><span>Commercial value</span></div>
+<h2 id="commercial-value">Commercial value</h2>
+<p>All 50 rows carry a CPC and an ad-competition score; none are missing. Competition is reported on a 0–1 scale, and <strong>every kept term scores LOW (at or below 0.39)</strong>, so ad competition barely discriminates on this sample. Organic difficulty does the separating instead.</p>
+<div style="max-width:100%;overflow-x:auto"><table class="analysis-table"><thead><tr><th>Term</th><th>CPC (USD)</th><th>Ad competition</th><th>KD</th><th>Kept</th><th>Primary intent</th></tr></thead><tbody>
+<tr><td>conversational ai</td><td>12.13</td><td>0.26 LOW</td><td>44</td><td>yes</td><td>commercial (+ informational)</td></tr>
+<tr><td>ai assistant</td><td>10.26</td><td>0.28 LOW</td><td>30</td><td>yes</td><td>commercial (+ informational)</td></tr>
+<tr><td>google ai mode</td><td>7.11</td><td>0.01 LOW</td><td>85</td><td>yes</td><td>informational</td></tr>
+<tr><td>ai mode</td><td>6.14</td><td>0.01 LOW</td><td>39</td><td>yes</td><td>informational</td></tr>
+<tr><td>aws</td><td>5.27</td><td>0.19 LOW</td><td>64</td><td>yes</td><td>informational</td></tr>
+<tr><td>ai chat bot</td><td>5.22</td><td>0.25 LOW</td><td>68</td><td>yes</td><td>transactional (+ commercial)</td></tr>
+<tr><td>ai overview</td><td>4.80</td><td>0.02 LOW</td><td>57</td><td>yes</td><td>informational</td></tr>
+<tr><td>free ai</td><td>3.63</td><td>0.35 MEDIUM</td><td>31</td><td>yes</td><td>informational</td></tr>
+<tr><td>google cloud</td><td>3.21</td><td>0.39 MEDIUM</td><td>79</td><td>yes</td><td>informational</td></tr>
+<tr><td>google ai</td><td>0.58</td><td>0.06 LOW</td><td>84</td><td>yes</td><td>informational</td></tr>
+</tbody></table></div>
+<p><strong>What the three signals say together.</strong> High CPC plus low difficulty is normally the strongest spend signal, and here it points at exactly two phrases: “conversational ai” ($12.13 at KD 44) and “ai assistant” ($10.26 at KD 30). Both are the most expensive clicks in the kept set and the only two with commercial-primary intent. The catch is the advertiser pool: CPC on assistant vocabulary is set by vendors bidding for *chatbot* customers, not by gateway vendors. A $10–$12 click that lands on infrastructure pricing is therefore mispriced until an experiment proves otherwise. Conversely, “ai mode” carries a $6.14 CPC at a low measured KD of 39, but its competition score is 0.01 and its intent is informational — the price reflects headline attention, not purchase readiness. “free ai” shows the clearest mismatch: $3.63 at KD 31 with MEDIUM competition, yet the modifier signals a buyer who will not pay for a managed gateway at all.</p>
+<p><strong>Organic difficulty versus paid cost diverges.</strong> The cheapest clicks are the hardest to rank for and the least commercial: “google ai” costs $0.58 but sits at KD 84 with navigational secondary intent, and “ai overview” costs $4.80 at KD 57 with no buying signal. Spending where organic difficulty is already out of reach buys traffic the site cannot convert or support, so the low-CPC rows should not be read as bargains.</p>
+<p><strong>Buyer validation before recommending spend.</strong> The commercial and transactional subset kept is exactly three terms — conversational ai, ai assistant and ai chat bot — totalling 1,667,000 monthly searches at CPCs from $5.22 to $12.13. Their intent, however, is assistant-shaped. Recommended sequence:</p>
+<p>1. Run a small exact-match test on <strong>“ai assistant” only</strong>, pointing at a dedicated comparison page with the spend calculator; it is the sole term below KD 30. 2. Measure trial sign-ups per 1,000 clicks against a branded-campaign baseline before widening. 3. Consider <strong>“conversational ai”</strong> second, and only after its monthly series stabilises — history swings between 3,600 and 823,000, which makes its $12.13 CPC unreliable as a planning input. 4. Do not buy <strong>“ai mode”</strong>, <strong>“google ai mode”</strong>, <strong>“google ai”</strong> or <strong>“google ai studio”</strong>: answer-engine and vendor queries with no routing intent, whatever the CPC suggests.</p>
+<p><strong>Budget framing.</strong> Because 32 rows (51.2% of sample volume) were excluded on fit, the `buyers` shortlist the checker produces is three terms, not ten. Treat that as the ceiling for paid testing this cycle, not a portfolio to scale.</p>
+<p><strong>Not measured.</strong> Gateway-category CPCs are unknown — both exact seeds were absent from the returned sample, so no cost signal exists for the product's own vocabulary. Cost per acquisition, conversion rates and competitor bid pressure are also absent from this dataset. Report USD figures as provider averages only, and re-validate ad competition once a gateway-intent collection exists.</p><h3 id="cpc-leaders">CPC leaders</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>CPC</th>
+<th>Ads</th>
+<th>KD</th>
+<th>Intent</th>
+<th>Secondary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>conversational ai</td>
+<td>12.13</td>
+<td>0.26</td>
+<td>44</td>
+<td>commercial</td>
+<td>informational</td>
+</tr>
+<tr>
+<td>ai assistant</td>
+<td>10.26</td>
+<td>0.28</td>
+<td>30</td>
+<td>commercial</td>
+<td>informational</td>
+</tr>
+<tr>
+<td>google ai mode</td>
+<td>7.11</td>
+<td>0.01</td>
+<td>85</td>
+<td>informational</td>
+<td>—</td>
+</tr>
+<tr>
+<td>ai mode</td>
+<td>6.14</td>
+<td>0.01</td>
+<td>39</td>
+<td>informational</td>
+<td>—</td>
+</tr>
+<tr>
+<td>aws</td>
+<td>5.27</td>
+<td>0.19</td>
+<td>64</td>
+<td>informational</td>
+<td>—</td>
+</tr>
+<tr>
+<td>ai chat bot</td>
+<td>5.22</td>
+<td>0.25</td>
+<td>68</td>
+<td>transactional</td>
+<td>commercial</td>
+</tr>
+<tr>
+<td>ai overview</td>
+<td>4.8</td>
+<td>0.02</td>
+<td>57</td>
+<td>informational</td>
+<td>—</td>
+</tr>
+<tr>
+<td>google gemini ai assistant</td>
+<td>3.94</td>
+<td>0.03</td>
+<td>100</td>
+<td>informational</td>
+<td>navigational</td>
+</tr>
+<tr>
+<td>free ai</td>
+<td>3.63</td>
+<td>0.35</td>
+<td>31</td>
+<td>informational</td>
+<td>—</td>
+</tr>
+<tr>
+<td>ai</td>
+<td>3.54</td>
+<td>0.12</td>
+<td>100</td>
+<td>informational</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div><h3 id="buyer-intent">Buyer intent</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>CPC</th>
+<th>Ads</th>
+<th>KD</th>
+<th>Intent</th>
+<th>Secondary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>conversational ai</td>
+<td>12.13</td>
+<td>0.26</td>
+<td>44</td>
+<td>commercial</td>
+<td>informational</td>
+</tr>
+<tr>
+<td>ai assistant</td>
+<td>10.26</td>
+<td>0.28</td>
+<td>30</td>
+<td>commercial</td>
+<td>informational</td>
+</tr>
+<tr>
+<td>ai chat bot</td>
+<td>5.22</td>
+<td>0.25</td>
+<td>68</td>
+<td>transactional</td>
+<td>commercial</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-8">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 08</span><span>Trends</span></div>
+<h2 id="trends">Trends</h2>
+<p>## Trends  Growth compares the last three months in each series (2026-09 → 2026-11) with the previous three (2026-06 → 2026-08). All 50 rows returned complete 12-month histories, so no growth value is missing and no row was dropped for absent data. Classification follows the ±10% rule: above +10% is rising, below −10% is falling, and anything between is stable.  Among the 18 kept terms the split is lopsided:  | Direction | Kept terms | Combined volume | Terms | |---|---|---|---| | Rising (> +10%) | 9 | 16,321,000 | ai mode +110.8%, google ai +110.6%, what is ai +113.9%, ai overview +102.3%, ai +105.9%, google ai mode +57.7%, free ai +22.7%, aws +22.4%, google cloud +22.2% | | Falling (&#x3C; −10%) | 7 | 3,103,000 | ai chat bot −98.1%, google gemini ai assistant −98.6%, ai assistant −74.4%, conversational ai −72.2%, google gemini ai −67.1%, google ai studio −28.1%, google cloud console −23.2% | | Stable (±10%) | 2 | 366,000 | ask ai +6.9%, chat ai −7.3% |  Rising terms hold 82.5% of kept volume, but they are almost entirely generic "ai" and vendor-brand queries — the part of the sample the review marked as prospect or other-brand fit (15–40). Falling terms hold the conversational cluster, which includes the only priority pick. The direction of the market and the direction of the business are not aligned in this dataset.  <strong>One genuine structural riser.</strong> "ai mode" climbs across every quarter in the series: 1,220,000 (Dec 2025) → 1,500,000 → 1,830,000 → 2,740,000 → 3,350,000 held for four months → 4,090,000 → 6,120,000 → 7,480,000 → 9,140,000 (Nov 2026). That is a threefold annual rise with no single spike, which is the pattern of a product actually entering mainstream use. "google ai" shows a similar but shallower curve (+110.6%, 1,830,000 → 7,480,000). Paired with the same-entity variants "google ai mode" and "ai overview" (+57.7% and +102.3%), this is the clearest trend signal in the sample.  <strong>Spikes that must not be read as demand.</strong>  - <strong>ai chat bot</strong> printed 11,100,000 in 2026-08 against a 40,500 baseline in 2026-11. The −98.1% figure is a post-spike artefact of one anomalous month, not a collapse; the 1,220,000 annual average is similarly inflated. Do not spend against either number. - <strong>google gemini ai assistant</strong> peaked at 823,000 in 2026-07 and now reads 6,600. The −98.6% is a launch-window surge that has fully decayed — this pattern repeats across model-release months and will recur with the next release. - <strong>ai assistant</strong>, the single priority term, peaked at 450,000 in 2026-03 and has declined every month since: 368,000 → 201,000 → 165,000 → 74,000 → 74,000 → 60,500. −74.4% is a real, sustained decline rather than a spike correction. The one term that passes the difficulty filter is also the one losing the most ground among kept mid-difficulty terms. - <strong>conversational ai</strong> is unusable for trend reading: 246,000 → 60,500 → 8,100 → 823,000 → 6,600 → 3,600 → 301,000 → 165,000 → 450,000 → 246,000 → 5,400 → 3,600. Adjacent months differ by two orders of magnitude. Its −72.2% and its $12.13 CPC should both be treated as unreliable until a second collection confirms them. - <strong>adobe firefly ai image generator</strong> (excluded) shows the same launch-decay shape: 550,000 in 2026-04 → 880 in 2026-11.  <strong>Autumn effect.</strong> Eight of the nine rising kept terms peak in 2026-10 or 2026-11, and the whole "ai" family lifts across 2026-09 → 2026-11. The pattern is consistent with an autumn news and product-release cycle, and equally consistent with ordinary recurring seasonality. <strong>One year of data cannot confirm seasonality</strong>, so this report flags the shape and does not build a calendar on it. A second year — or a month-over-month comparison of the same window in a later collection — is required before any seasonal content plan is justified.  <strong>Gaps.</strong> No monthly reading is missing for any kept row, so the trend table is complete for this sample. What is absent is history for the category itself: neither seed phrase was returned, so there is no time series for gateway demand at all. Nothing in this chapter describes how interest in agent gateways has moved.  <strong>Planning consequence.</strong> The rising quarter favours a positioning essay on answer engines (chapter 11, page 2), which rides the only confirmed riser. The falling quarter argues for building and measuring the "ai assistant" comparison page now, while the term still carries 246,000 monthly searches, rather than assuming the decline will reverse. The "ai agent API call cost" calculator is trend-neutral — it earns traffic from questions rather than volume — which is why it stays in the roadmap despite having no measured series. Re-collect the seeds within one quarter; today's trend evidence is directional, single-year and entirely about AI adjacency, and it should not be renewed into a second planning cycle unchanged.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Terms</th>
+<th>Volume</th>
+<th>Share%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rising</td>
+<td>9</td>
+<td>16321000</td>
+<td>82.47</td>
+</tr>
+<tr>
+<td>Falling</td>
+<td>7</td>
+<td>3103000</td>
+<td>15.68</td>
+</tr>
+<tr>
+<td>Stable</td>
+<td>2</td>
+<td>366000</td>
+<td>1.85</td>
+</tr>
+</tbody>
+</table></div><h3 id="rising">Rising</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Volume</th>
+<th>Change%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>what is ai</td>
+<td>110000</td>
+<td>113.9</td>
+</tr>
+<tr>
+<td>ai mode</td>
+<td>4090000</td>
+<td>110.8</td>
+</tr>
+<tr>
+<td>google ai</td>
+<td>3350000</td>
+<td>110.6</td>
+</tr>
+<tr>
+<td>ai</td>
+<td>7480000</td>
+<td>105.9</td>
+</tr>
+<tr>
+<td>ai overview</td>
+<td>165000</td>
+<td>102.3</td>
+</tr>
+<tr>
+<td>google ai mode</td>
+<td>550000</td>
+<td>57.7</td>
+</tr>
+<tr>
+<td>free ai</td>
+<td>110000</td>
+<td>22.7</td>
+</tr>
+<tr>
+<td>aws</td>
+<td>301000</td>
+<td>22.4</td>
+</tr>
+<tr>
+<td>google cloud</td>
+<td>165000</td>
+<td>22.2</td>
+</tr>
+</tbody>
+</table></div><h3 id="falling">Falling</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Volume</th>
+<th>Change%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>google gemini ai assistant</td>
+<td>201000</td>
+<td>-98.6</td>
+</tr>
+<tr>
+<td>ai chat bot</td>
+<td>1220000</td>
+<td>-98.1</td>
+</tr>
+<tr>
+<td>ai assistant</td>
+<td>246000</td>
+<td>-74.4</td>
+</tr>
+<tr>
+<td>conversational ai</td>
+<td>201000</td>
+<td>-72.2</td>
+</tr>
+<tr>
+<td>google gemini ai</td>
+<td>550000</td>
+<td>-67.1</td>
+</tr>
+<tr>
+<td>google ai studio</td>
+<td>550000</td>
+<td>-28.1</td>
+</tr>
+<tr>
+<td>google cloud console</td>
+<td>135000</td>
+<td>-23.2</td>
+</tr>
+</tbody>
+</table></div><h3 id="stable">Stable</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Volume</th>
+<th>Change%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ask ai</td>
+<td>201000</td>
+<td>6.9</td>
+</tr>
+<tr>
+<td>chat ai</td>
+<td>165000</td>
+<td>-7.3</td>
+</tr>
+</tbody>
+</table></div><h3 id="monthly-demand">Monthly demand</h3><p>No matches</p>
+</section>
+<section class="chapter" id="chapter-9">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 09</span><span>Priority keywords</span></div>
+<h2 id="priority-keywords">Priority keywords</h2>
+<p>Scores weight within-sample percentiles: demand 30, CPC 20, growth 15, inverse difficulty 25, business fit 10. Every kept row carries all five components (weight 100), and no row is missing volume or difficulty, so no weight drops out and no score is suppressed. Read scores as "best in this 50-row sample", not as market-wide rankings — a 77 here means top of this list, and it is not comparable with scores from the next collection.</p>
+<p>Priority follows the checker's rule: business fit ≥ 60 first, then score. Business fit is editorial, not measured, and the review placed the entire kept set in the 15–45 band, so only one term clears the gate. Everything below it is listed in score order with its status stated plainly, because a high score built on a low-fit term is a ranking opportunity, not a business one.</p>
+<h3>1. ai assistant — score 60.5 · Priority · fit 45</h3>
+<p>Components 30×0.590 + 25×0.700 + 20×0.950 + 15×0.090 + 10×0.450.</p>
+<p>• <strong>Volume</strong> 246,000 (above the 223,500 kept median). - <strong>Difficulty</strong> KD 30 — the only kept term at or under the attainable line. - <strong>CPC</strong> $10.26, second highest in the kept set. - <strong>Growth</strong> −74.4%, the weakest of any priority candidate. - <strong>History</strong> 450,000 peak (2026-03) → 60,500 (2026-11).</p>
+<p><strong>Drivers.</strong> CPC (0.950 percentile) and inverse difficulty (0.700) carry this pick; volume adds 0.590. The growth percentile is 0.090 — near the floor — and the monthly series declines monotonically from March onward.</p>
+<p><strong>Uncertainty.</strong> This is the strongest *available* term, not a strong term. It is commercial but aimed at assistants rather than gateways, and it is contracting. Any recommendation to spend rests on a landing page that reframes assistant intent as routing intent; that reframe is an assumption the data cannot confirm.</p>
+<h3>2. ai mode — score 77.2 · Strategic · fit 40</h3>
+<p>Components 30×0.950 + 25×0.610 + 20×0.850 + 15×0.810 + 10×0.400.</p>
+<p><strong>Drivers.</strong> It is technically the sample's top scorer: volume 4,090,000 (highest percentile), CPC $6.14, and +110.8% growth. Three consecutive quarters rise (1,220,000 → 3,350,000 → 9,140,000).</p>
+<p><strong>Why it is not a priority.</strong> Editorial fit 40 — the searcher wants Google's answer feature, not infrastructure — and KD 39 sits above the 30 line. It fails the fit gate before its score is considered.</p>
+<p><strong>Uncertainty.</strong> A threefold annual rise with month-on-month jumps (5,180,000 → 9,140,000 between October and November) often reflects measurement re-attribution rather than organic growth. Treat the trend as directionally real, the magnitude as unreliable.</p>
+<h3>3. google ai mode — score 57.5 · Strategic · fit 40</h3>
+<p>Components 30×0.720 + 25×0.150 + 20×0.890 + 15×0.690 + 10×0.400.</p>
+<p><strong>Drivers.</strong> The sample's highest kept CPC ($7.11) and second-highest volume (550,000) hold the score up even though inverse difficulty contributes only 0.150.</p>
+<p><strong>Uncertainty.</strong> KD 85 means Google's own properties occupy the result. The +57.7% growth is real but the series is jagged (1,000,000 in 2026-06, 450,000 in 2026-07, 1,500,000 in 2026-09), so it is not a stable line to plan against. Support page only — ideally the same page as #2.</p>
+<h3>4. aws — score 55.5 · Strategic · fit 25</h3>
+<p>Components 30×0.650 + 25×0.360 + 20×0.810 + 15×0.590 + 10×0.250.</p>
+<p><strong>Drivers.</strong> Moderate on every axis: 301,000 volume, KD 64, $5.27 CPC, +22.4% growth. Nothing is extreme, which is why it neither fails badly nor deserves investment.</p>
+<p><strong>Uncertainty.</strong> A platform brand query with ambiguous ownership; fit 25 reflects that. Its value is as a section inside an integration guide ("agents on AWS"), not as a target. Note the history is flat at 246,000–301,000 all year — the +22.4% comes from a low prior quarter, not from a rising curve.</p>
+<h3>5. ai chat bot — score 54.0 · Strategic · fit 45</h3>
+<p>Components 30×0.850 + 25×0.320 + 20×0.790 + 15×0.030 + 10×0.450.</p>
+<p><strong>Drivers.</strong> The highest volume among kept buying-intent terms (1,220,000) plus a solid $5.22 CPC.</p>
+<p><strong>Uncertainty: high.</strong> Growth is −98.1%, produced by a single 11,100,000 print in 2026-08 against a baseline of roughly 30,000–110,000. The 1,220,000 average is largely an artefact of that month. KD 68 also places it beyond the attainable band. Do not spend against this number until a re-collection shows a stable series.</p>
+<h3>6. conversational ai — score 54.4 · Review · fit 45</h3>
+<p>Components 30×0.480 + 25×0.560 + 20×0.970 + 15×0.110 + 10×0.450.</p>
+<p><strong>Drivers.</strong> The best commercial profile in the sample: CPC $12.13 (top percentile) with KD 44 — the second-lowest kept difficulty. Primary intent is commercial.</p>
+<p><strong>Uncertainty.</strong> The history swings between 3,600 and 823,000 in adjacent months (60,500 → 8,100 → 823,000 → 6,600 in 2025-12 through 2026-03), so neither the −72.2% growth nor the 201,000 average can be trusted. This is the term most worth re-measuring, and the most likely enterprise entry point if the series stabilises.</p>
+<h3>Deliberately not prioritised</h3>
+<p>These rank respectably but fail on fit or feasibility, and the reason is stated so the exclusion is auditable rather than silent:</p>
+<div style="max-width:100%;overflow-x:auto"><table class="analysis-table"><thead><tr><th>Term</th><th>Score</th><th>KD</th><th>Why not</th></tr></thead><tbody>
+<tr><td>ai</td><td>53.3</td><td>100</td><td>Maximum difficulty, fit 15, definitional intent</td></tr>
+<tr><td>ai overview</td><td>50.5</td><td>57</td><td>Answer-engine query; fit 40; belongs inside #2</td></tr>
+<tr><td>google ai</td><td>46.6</td><td>84</td><td>Navigational secondary intent; $0.58 CPC; fit 25</td></tr>
+<tr><td>ask ai</td><td>45.4</td><td>51</td><td>Stable (+6.9%) but generic end-user intent</td></tr>
+<tr><td>free ai</td><td>42.9</td><td>31</td><td>"Free" demand contradicts paid infrastructure</td></tr>
+<tr><td>google ai studio</td><td>37.1</td><td>79</td><td>Vendor console query, falling −28.1%, fit 25</td></tr>
+<tr><td>what is ai</td><td>30.9</td><td>67</td><td>Definitional; the growth percentile is its only strength</td></tr>
+<tr><td>chat ai</td><td>34.1</td><td>70</td><td>Stable but mid-difficulty and fit 45 with no routing story</td></tr>
+<tr><td>google cloud / google cloud console</td><td>35.0 / 22.3</td><td>79 / 68</td><td>Navigational platform queries</td></tr>
+<tr><td>google gemini ai (assistant)</td><td>27.3 / 30.2</td><td>100 / 100</td><td>Maximum difficulty; −67.1% and −98.6% growth</td></tr>
+</tbody></table></div>
+<h3>What the ranking does and does not tell you</h3>
+<p>• <strong>It does tell you</strong> where attention sits inside this sample: on assistants and answer engines, at prices of $5–$12 per click. - <strong>It does not tell you</strong> whether gateway terms convert, because both seeds are absent and no row names routing, keys, quotas or observability. Volume, CPC and difficulty for the actual category remain unmeasured. - <strong>The percentile caveat matters.</strong> Every score is relative to 50 head terms with volumes in the hundreds of thousands. A B2B infrastructure sample with volumes in the hundreds would re-rank all of these.</p>
+<p><strong>Recommendation.</strong> Test #1 only, with a dedicated comparison page and sign-up tracking; publish #2 as a positioning essay that links to it; hold #3, #3-b and #4 until a gateway-specific collection and a clean trend series exist. Re-collect before renewing any priority argument, and re-derive scores rather than carrying these forward.</p><p>No matches</p>
+</section>
+<section class="chapter" id="chapter-10">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 10</span><span>Topic clusters</span></div>
+<h2 id="topic-clusters">Topic clusters</h2>
+<p>Four clusters survive the review. Aggregates are over kept rows only (18 of 50); volume sums overlap in meaning because the same behavioural shift is counted under several phrases, and difficulty figures are medians of measured KD.</p>
+<div style="max-width:100%;overflow-x:auto"><table class="analysis-table"><thead><tr><th>Cluster</th><th>Terms</th><th>Volume</th><th>Share of kept</th><th>Median KD</th><th>Main term</th><th>Supporting</th></tr></thead><tbody>
+<tr><td>AI fundamentals</td><td>2</td><td>7,590,000</td><td>38.4%</td><td>83.5</td><td>ai</td><td>what is ai</td></tr>
+<tr><td>Hyperscaler and model brands</td><td>7</td><td>5,252,000</td><td>26.5%</td><td>79</td><td>aws</td><td>google ai · google ai studio · google cloud · google gemini ai assistant</td></tr>
+<tr><td>AI answer engines</td><td>3</td><td>4,805,000</td><td>24.3%</td><td>57</td><td>ai mode</td><td>google ai mode · ai overview</td></tr>
+<tr><td>Conversational assistants</td><td>6</td><td>2,143,000</td><td>10.8%</td><td>47.5</td><td>ai assistant</td><td>ai chat bot · conversational ai · ask ai · free ai</td></tr>
+</tbody></table></div>
+<h3>Demand versus difficulty</h3>
+<p>Demand and difficulty run in opposite directions across these four clusters, and that inversion is the chapter's main finding. The two largest clusters hold roughly 65% of kept volume but sit at median KD 79–83.5. "ai" alone carries 7,480,000 monthly searches at KD 100 — the maximum — with a CPC of only $3.54. "google ai" (3,350,000, KD 84) and "google gemini ai" (550,000, KD 100) are the same story in the brand cluster. Attention there is real, priced, and owned by Google and a handful of publishers; nothing in that band is a realistic ranking target for a gateway site.</p>
+<p>The clusters that score lower on volume are the ones with openings. <strong>Conversational assistants</strong> is the only cluster with median KD below 50 (47.5) and the only one containing a commercial-primary term. Its 10.8% share of kept volume is the trade an infrastructure site should accept: fewer searches, but the reader is choosing a product rather than reading about a phenomenon.</p>
+<p><strong>AI answer engines</strong> sits in between — median KD 57, three near-synonymous terms, and the strongest growth in the sample (+110.8% for "ai mode", +102.3% for "ai overview"). Its difficulty is not uniform: the unbranded "ai mode" is KD 39 while the branded "google ai mode" is KD 85, even though the branded phrase has the higher CPC ($7.11 vs $6.14). One cluster, two very different entry points.</p>
+<h3>Shared landing-page intent</h3>
+<p>Each cluster maps to one page, not one page per keyword. Terms separate cleanly by what the reader expects to land on:</p>
+<p>• <strong>AI fundamentals → glossary/definition page.</strong> "ai" and "what is ai" ask for a definition. This page exists to absorb brand-agnostic readers and link onward; it is never a conversion page. - <strong>Hyperscaler and model brands → support sections inside integration content.</strong> "aws", "google cloud", "google cloud console" and the Gemini variants have navigational secondary intent and belong as H2s inside the AWS integration guide, not as standalone URLs. - <strong>AI answer engines → one positioning essay.</strong> "ai mode", "google ai mode" and "ai overview" share a single intent: how answer engines consume, cost and route AI calls. Three H2s on one page cover all three terms without cannibalisation. - <strong>Conversational assistants → the comparison and pricing page.</strong> This is the only cluster whose landing intent matches a commercial decision, and the only cluster that should link into the spend calculator.</p>
+<p>Three of the four clusters therefore supply supporting links rather than targets. Counting them as separate content bets would overstate the roadmap by roughly a factor of three.</p>
+<h3>Cluster-level risks</h3>
+<p>• <strong>The assistant cluster is shrinking.</strong> "ai assistant" fell from a 450,000 peak in March 2026 to 60,500 in November; "conversational ai" cannot be read at all (246,000 → 6,600 → 823,000 → 3,600 across adjacent months). Cluster volume is real today but not stable. - <strong>The answer-engine cluster is a listener, not a buyer.</strong> Editorial fit was set at 40 for all three terms: the searchers want Google's feature, not gateway infrastructure. - <strong>The brand cluster is mislabelled by its own metrics.</strong> "aws" scores respectably (56) on volume and CPC, which invites it into the target list; its intent and KD 64 argue against that.</p>
+<h3>Missing cluster</h3>
+<p>The product's own cluster — routing, key management, per-agent quota, fallback, latency, token spend — is entirely absent. No returned row contains gateway, router, proxy or infrastructure vocabulary, and both seeds are missing from the output, so this cluster's demand is unmeasured rather than zero. If a gateway-specific collection returns it with any volume, split it into two clusters: <strong>operation</strong> (routing, retries, observability) and <strong>governance</strong> (identity, quotas, spend control), because those map to different landing pages and different buyers inside the same organisation.</p>
+<h3>What to do next</h3>
+<p>Start with the assistant cluster (the only sub-50-KD group with commercial intent), publish one answer-engine essay rather than three pages, and hold the fundamentals and brand clusters as supporting content only. Re-collect the gateway seeds before treating these four clusters as the complete map.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Terms</th>
+<th>Volume</th>
+<th>KD</th>
+<th>Primary</th>
+<th>Supporting</th>
+<th>Share%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI fundamentals</td>
+<td>2</td>
+<td>7590000</td>
+<td>83.5</td>
+<td>ai</td>
+<td>what is ai</td>
+<td>38.35</td>
+</tr>
+<tr>
+<td>Hyperscaler and model brands</td>
+<td>7</td>
+<td>5252000</td>
+<td>79</td>
+<td>aws</td>
+<td>google ai · google ai studio · google cloud · google gemini ai assistant</td>
+<td>26.54</td>
+</tr>
+<tr>
+<td>AI answer engines</td>
+<td>3</td>
+<td>4805000</td>
+<td>57</td>
+<td>ai mode</td>
+<td>google ai mode · ai overview</td>
+<td>24.28</td>
+</tr>
+<tr>
+<td>Conversational assistants</td>
+<td>6</td>
+<td>2143000</td>
+<td>47.5</td>
+<td>ai assistant</td>
+<td>ai chat bot · conversational ai · ask ai · free ai</td>
+<td>10.83</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-11">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 11</span><span>Content roadmap</span></div>
+<h2 id="content-roadmap">Content roadmap</h2>
+<p>One page per priority, consolidated where terms share a landing-page intent. Only <strong>ai assistant</strong> is a measured priority; every other row is a support page whose unmeasured supporting phrases are labelled <strong>proposed</strong>.</p>
+<div style="max-width:100%;overflow-x:auto"><table class="analysis-table"><thead><tr><th>#</th><th>Priority</th><th>Page type</th><th>Proposed title</th><th>Secondary phrases</th><th>Next step</th><th>Row metrics</th></tr></thead><tbody>
+<tr><td>1</td><td>ai assistant</td><td>Comparison + pricing</td><td>"AI Assistant vs AI Agent Gateway: what you actually need for multi-model agents"</td><td>conversational ai, ai chat bot (measured; support only)</td><td>Draft with a spend calculator; measure trial sign-ups per 1,000 clicks</td><td>246,000/mo · KD 30 · $10.26 · score 60 · −74.4%</td></tr>
+<tr><td>2</td><td>ai mode</td><td>Positioning essay</td><td>"When answer engines become agents: routing, cost and control"</td><td>google ai mode, ai overview (measured)</td><td>Publish after #1; link it as the positioning piece</td><td>4,090,000/mo · KD 39 · $6.14 · +110.8%</td></tr>
+<tr><td>3</td><td>conversational ai</td><td>Enterprise comparison</td><td>"Conversational AI platforms and the routing layer underneath"</td><td>per-agent quota, fallback, token spend control (proposed)</td><td>Hold until a clean three-month series exists</td><td>201,000/mo · KD 44 · $12.13 · −72.2%</td></tr>
+<tr><td>4</td><td>aws</td><td>Integration guide</td><td>"Running agent traffic through a gateway on AWS: keys, quotas and spend"</td><td>google cloud, google cloud console (measured, navigational)</td><td>Build a working demo before drafting</td><td>301,000/mo · KD 64 · $5.27 · +22.4%</td></tr>
+<tr><td>5</td><td>ai agent API call cost (brief seed, not measured)</td><td>Cost explainer + calculator</td><td>"What an AI agent API call actually costs — and where gateways cut the bill"</td><td>how much does an AI agent API call cost (brief), cached vs uncached calls (proposed)</td><td>Re-collect the question cluster before briefing writers</td><td>No measured row returned</td></tr>
+</tbody></table></div>
+<p><strong>Consolidation rules.</strong> One essay carries "ai mode", "google ai mode" and "ai overview" as three H2s — never three pages. "aws", "google cloud", "google cloud console" and the Gemini variants live inside #4 as sections, not as standalone pages. Do not build targets for "ai", "what is ai", "free ai", "ask ai" or "chat ai": KD 31–100, generic intent, no routing story.</p>
+<p><strong>Why #1 first.</strong> It is the only kept term under the attainable line (KD 30), the second-highest CPC ($10.26) and the only commercial-primary term below the sample median-volume cutoff of 223,500. The catch is its decline: 450,000 searches in 2026-03 down to 60,500 in 2026-11 (−74.4%). Publish while the term still carries 246,000 monthly searches, and pair it with a calculator so the page converts on inelastic infrastructure demand rather than on the query alone. Build the comparison honestly: most readers want a chat product, so the page must show where a gateway fits and where it does not.</p>
+<p><strong>Why #5 second.</strong> The brief's question seed returned no row, so volume is unknown — but a cost explainer is the asset that survives keyword drift and feeds every other page. Ship it even if re-collection confirms low volume; treat it as a conversion asset, not a traffic bet.</p>
+<p><strong>Why #3 waits and #4 needs a demo.</strong> "conversational ai" has the best commercial profile in the sample ($12.13 CPC, KD 44) but a history that swings between 3,600 and 823,000, so its CPC is not yet trustworthy for spend. "aws" is a brand query (KD 64) that only earns a slot once a working integration demo exists behind it.</p>
+<p><strong>Sequencing and risk.</strong> #1 → #5 → #2 → #4, with #3 held for data. Re-collect the gateway seeds within one quarter; today's roadmap leans on adjacency (fit 40–45) and should not be renewed on the same evidence. If the next collection returns routing, keys or observability terms, promote them above #2 and split the gateway topic into operation and governance clusters.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Page</th>
+<th>Title</th>
+<th>Support</th>
+<th>Rationale</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ai assistant</td>
+<td>Comparison + pricing</td>
+<td>AI Assistant vs AI Agent Gateway: what you actually need for multi-model agents</td>
+<td>conversational ai, ai chat bot (measured, support sections only); per-agent quota and spend caps (proposed)</td>
+<td>246,000/mo, KD 30, CPC $10.26, score 60, growth -74.4%: the only kept term below KD 30, the only Priority quadrant pick and the only commercial-primary term under the 223,500 median-volume cutoff.</td>
+<td>Draft with a spend calculator and an explicit 'gateway is not an assistant' framing; instrument trial sign-ups per 1,000 clicks before any paid test and re-measure the term quarterly.</td>
+</tr>
+<tr>
+<td>ai mode</td>
+<td>Positioning essay (guide)</td>
+<td>When answer engines become agents: routing, cost and control</td>
+<td>google ai mode, ai overview (measured, same page as H2s); cost of inference behind answer engines (proposed)</td>
+<td>4,090,000/mo, KD 39, $6.14, +110.8% and three consecutive quarters rising, but editorial fit is 40 because searchers want Google's product rather than infrastructure.</td>
+<td>Publish after the comparison page, link it as the positioning essay, and watch the 2026-09 to 2026-11 jump (6,120,000 to 9,140,000) for measurement re-attribution before quoting growth.</td>
+</tr>
+<tr>
+<td>conversational ai</td>
+<td>Enterprise comparison</td>
+<td>Conversational AI platforms and the routing layer underneath</td>
+<td>ai chat bot (measured); fallback routing, per-agent identity, token spend control (proposed)</td>
+<td>201,000/mo, KD 44, highest CPC in the sample at $12.13 with commercial-primary intent, but growth of -72.2% comes from a series swinging between 3,600 and 823,000, so the metric is unusable for budget decisions.</td>
+<td>Hold until a clean three-month series exists; then run a small exact-match campaign behind this page and compare conversion to the branded baseline.</td>
+</tr>
+<tr>
+<td>aws</td>
+<td>Integration guide</td>
+<td>Running agent traffic through a gateway on AWS: keys, quotas and spend</td>
+<td>google cloud, google cloud console (measured, navigational); Bedrock and API gateway walkthrough (proposed)</td>
+<td>301,000/mo, KD 64, $5.27, +22.4%: a brand query that only works as integration content, never as a primary target.</td>
+<td>Build a working demo and screenshots first; publish as a section cluster under one URL rather than separate pages for aws and google cloud.</td>
+</tr>
+<tr>
+<td>ai agent API call cost</td>
+<td>Cost explainer + calculator</td>
+<td>What an AI agent API call actually costs — and where gateways cut the bill</td>
+<td>how much does an AI agent API call cost (brief seed, no measured row); cached vs uncached calls, retry waste (proposed)</td>
+<td>The brief's question seed was not returned by the collection, so volume and CPC are unmeasured; the page is proposed on conversion value rather than measured demand.</td>
+<td>Re-collect the question cluster for volume, then ship the calculator regardless and route every other page's CTA to it.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-12">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 12</span><span>Evidence</span></div>
+<h2 id="evidence">Evidence</h2>
+<p><strong>Collection scope.</strong> One Keyword Ideas request against Google US (location 2840), English, with the two distinct seeds "AI agent gateway" and "AI agent API gateway". The request was ordered by monthly search volume, limited to 50 rows, with no offset token and no API-side filter. It returned 50 unique terms out of a reported pool of 1,007,574 ideas. Status: results. Every number in this report comes from that single response; nothing was re-collected.</p>
+<p><strong>Completeness of measurements.</strong> Missing values across all 50 rows: volume 0, CPC 0, competition 0, difficulty 0, intent 0, growth 0. Each kept row also carries a full 12-point monthly history, so growth figures (last three months versus the previous three) were computable for all 50 rows and no weight had to drop out of the score. The local filter `minVolume: 10` removed nothing, because the smallest row in the sample is 110,000; the gap between 50 returned and 18 kept comes solely from editorial exclusion and the difficulty review, not from volume.</p>
+<p><strong>Verified gaps — from the API, not from judgment.</strong></p>
+<p>• Both exact seeds are absent from the returned sample (`missingSeeds`). The volume, CPC and difficulty of the actual category are therefore unknown, not zero. Every statement about gateway demand in this report is an inference from adjacency. - No returned row contains gateway, router, proxy, key-management or API-infrastructure vocabulary. The sample is generic "ai *" demand: assistants, detectors, image tools, consumer brands, hyperscalers. - The brief's question seed, "how much does an AI agent API call cost", did not return a matching row, and no question-shaped phrase appears anywhere in the 50. Cost, latency, rate-limit and pricing questions are unmeasured. - The checker's candidate list is empty after the review's fit estimates were applied, which is the mechanical reason the report has one Priority term rather than a ranked set.</p>
+<p><strong>URL and domain rankings: not supplied.</strong> This brief contained no rankings object, so there is no ranked-term evidence, no organic top-ten capture and no verified competitor list — for desktop or mobile, paid or organic. The checker's gap and intersection modes (target host plus one or two competitors, per channel) were not run because no target host was provided. Any competitive framing elsewhere in this report is an inference from keyword metrics and market common sense, and should be re-tested against a SERP export before it shapes a page.</p>
+<p>If rankings are added later, keep them in the same market and one device per export, set `target` explicitly, and use `complete.organic` or `complete.paid` only where presence or absence is established for all compared hosts; a partial top ten alone cannot prove a gap.</p>
+<p><strong>Editorial values, explicitly not measured.</strong> The business-fit scores (45 related, 40 prospect, 25 other brand, 15 fundamentals, 0 excluded) are estimates used to order the sample, not observed data. The score itself is a within-sample percentile composite (demand 30, inverse difficulty 25, CPC 20, growth 15, fit 10), so "77" for ai mode means best-in-this-sample, not best-in-market, and scores are not comparable across collections. Proposed titles, supporting phrases and page types in the roadmap are recommendations; anything marked "proposed" has no measured search volume behind it.</p>
+<p><strong>Known data-quality warnings carried forward.</strong> Four histories behave in ways that should not be read as trends: ai chat bot (40,500 → 11,100,000 → 40,500 around 2026-08), google gemini ai assistant (823,000 peak, now 6,600), ai assistant (the Priority term, declining since 2026-03), and conversational ai (alternating between 3,600 and 823,000 across adjacent months). Seasonality cannot be established from one calendar year; the September–November rise across most "ai *" terms is noted, not interpreted.</p>
+<p><strong>Checks that could not be completed.</strong> Gateway-category volume and difficulty; the cost-question cluster; SERP, organic top-ten and competitor gap evidence; desktop-versus-mobile comparison; paid-ad presence. All are blocked on data this brief did not contain. None of them is reported as a finding or silently filled in.</p>
+<p><strong>What would change the conclusion.</strong> A gateway-intent collection (multi-model routing, per-agent quotas, key management, token spend control, agent observability) returning even a few hundred searches a month on two or three terms would replace this adjacency map with a real category plan. Until then, treat the single Priority term as a test, and the roadmap as provisional.</p><p>Missing records · CPC 0 · KD 0 · Ads 0 · Δ 0</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Words</th>
+<th>Volume</th>
+<th>CPC</th>
+<th>Ads</th>
+<th>Level</th>
+<th>KD</th>
+<th>Intent</th>
+<th>Secondary</th>
+<th>Change%</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ai mode</td>
+<td>2</td>
+<td>4090000</td>
+<td>6.14</td>
+<td>0.01</td>
+<td>LOW</td>
+<td>39</td>
+<td>informational</td>
+<td>—</td>
+<td>110.8</td>
+<td>77</td>
+</tr>
+<tr>
+<td>ai assistant</td>
+<td>2</td>
+<td>246000</td>
+<td>10.26</td>
+<td>0.28</td>
+<td>LOW</td>
+<td>30</td>
+<td>commercial</td>
+<td>informational</td>
+<td>-74.4</td>
+<td>60</td>
+</tr>
+<tr>
+<td>google ai mode</td>
+<td>3</td>
+<td>550000</td>
+<td>7.11</td>
+<td>0.01</td>
+<td>LOW</td>
+<td>85</td>
+<td>informational</td>
+<td>—</td>
+<td>57.7</td>
+<td>58</td>
+</tr>
+<tr>
+<td>aws</td>
+<td>1</td>
+<td>301000</td>
+<td>5.27</td>
+<td>0.19</td>
+<td>LOW</td>
+<td>64</td>
+<td>informational</td>
+<td>—</td>
+<td>22.4</td>
+<td>56</td>
+</tr>
+<tr>
+<td>ai chat bot</td>
+<td>3</td>
+<td>1220000</td>
+<td>5.22</td>
+<td>0.25</td>
+<td>LOW</td>
+<td>68</td>
+<td>transactional</td>
+<td>commercial</td>
+<td>-98.1</td>
+<td>54</td>
+</tr>
+<tr>
+<td>conversational ai</td>
+<td>2</td>
+<td>201000</td>
+<td>12.13</td>
+<td>0.26</td>
+<td>LOW</td>
+<td>44</td>
+<td>commercial</td>
+<td>informational</td>
+<td>-72.2</td>
+<td>54</td>
+</tr>
+<tr>
+<td>ai</td>
+<td>1</td>
+<td>7480000</td>
+<td>3.54</td>
+<td>0.12</td>
+<td>LOW</td>
+<td>100</td>
+<td>informational</td>
+<td>—</td>
+<td>105.9</td>
+<td>53</td>
+</tr>
+<tr>
+<td>ai overview</td>
+<td>2</td>
+<td>165000</td>
+<td>4.8</td>
+<td>0.02</td>
+<td>LOW</td>
+<td>57</td>
+<td>informational</td>
+<td>—</td>
+<td>102.3</td>
+<td>51</td>
+</tr>
+<tr>
+<td>google ai</td>
+<td>2</td>
+<td>3350000</td>
+<td>0.58</td>
+<td>0.06</td>
+<td>LOW</td>
+<td>84</td>
+<td>informational</td>
+<td>navigational</td>
+<td>110.6</td>
+<td>47</td>
+</tr>
+<tr>
+<td>ask ai</td>
+<td>2</td>
+<td>201000</td>
+<td>2.44</td>
+<td>0.24</td>
+<td>LOW</td>
+<td>51</td>
+<td>informational</td>
+<td>—</td>
+<td>6.9</td>
+<td>45</td>
+</tr>
+<tr>
+<td>free ai</td>
+<td>2</td>
+<td>110000</td>
+<td>3.63</td>
+<td>0.35</td>
+<td>MEDIUM</td>
+<td>31</td>
+<td>informational</td>
+<td>—</td>
+<td>22.7</td>
+<td>43</td>
+</tr>
+<tr>
+<td>google ai studio</td>
+<td>3</td>
+<td>550000</td>
+<td>1.5</td>
+<td>0.2</td>
+<td>LOW</td>
+<td>79</td>
+<td>informational</td>
+<td>navigational</td>
+<td>-28.1</td>
+<td>37</td>
+</tr>
+<tr>
+<td>google cloud</td>
+<td>2</td>
+<td>165000</td>
+<td>3.21</td>
+<td>0.39</td>
+<td>MEDIUM</td>
+<td>79</td>
+<td>informational</td>
+<td>navigational</td>
+<td>22.2</td>
+<td>35</td>
+</tr>
+<tr>
+<td>chat ai</td>
+<td>2</td>
+<td>165000</td>
+<td>2.32</td>
+<td>0.28</td>
+<td>LOW</td>
+<td>70</td>
+<td>informational</td>
+<td>—</td>
+<td>-7.3</td>
+<td>34</td>
+</tr>
+<tr>
+<td>what is ai</td>
+<td>3</td>
+<td>110000</td>
+<td>2.55</td>
+<td>0.21</td>
+<td>LOW</td>
+<td>67</td>
+<td>informational</td>
+<td>—</td>
+<td>113.9</td>
+<td>31</td>
+</tr>
+<tr>
+<td>google gemini ai assistant</td>
+<td>4</td>
+<td>201000</td>
+<td>3.94</td>
+<td>0.03</td>
+<td>LOW</td>
+<td>100</td>
+<td>informational</td>
+<td>navigational</td>
+<td>-98.6</td>
+<td>30</td>
+</tr>
+<tr>
+<td>google gemini ai</td>
+<td>3</td>
+<td>550000</td>
+<td>0.91</td>
+<td>0.24</td>
+<td>LOW</td>
+<td>100</td>
+<td>informational</td>
+<td>—</td>
+<td>-67.1</td>
+<td>27</td>
+</tr>
+<tr>
+<td>google cloud console</td>
+<td>3</td>
+<td>135000</td>
+<td>1.25</td>
+<td>0.32</td>
+<td>LOW</td>
+<td>68</td>
+<td>navigational</td>
+<td>—</td>
+<td>-23.2</td>
+<td>22</td>
+</tr>
+</tbody>
+</table></div><p><a href="keywords.csv">keywords.csv</a></p>
+</section>
+      </article>
+      <section class="source-register" id="source-register">
+        <header class="page-masthead">
+          <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+          <span class="page-descriptor">B2A Gateway</span>
+        </header>
+        <div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Appendix</span></div>
+        <h2>Source register</h2>
+        <p>No source links were included in this report.</p>
+      </section>
+    </div>
+    <section class="closing-page" id="closing-page" aria-labelledby="closing-title" lang="en">
+      <div class="closing-content">
+        <h2 id="closing-title">About OpenAny</h2>
+        <p>Give your agent access to models, data APIs, and tools to get real work done.</p>
+        <p class="closing-value">More capabilities. One key. Pay per use. No subscriptions.</p>
+        <p>One API key. One shared balance. Connect via MCP or REST.</p>
+        <ul class="closing-capabilities" aria-label="OpenAny capabilities">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z M9 13a4.5 4.5 0 0 0 3-4 M12 13h4m-4 5h6a2 2 0 0 1 2 2v1M12 8h8m-4 0V5a2 2 0 0 1 2-2"/></svg>Models</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1m8 0h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>Data APIs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Tools</li>
+        </ul>
+        <nav class="closing-links" aria-label="Explore OpenAny">
+          <a href="https://openany.si/">openany.si <span aria-hidden="true">↗</span></a>
+          <a href="https://openany.si/market/">Explore Market <span aria-hidden="true">→</span></a>
+          <a href="https://openany.si/docs/">Read Docs <span aria-hidden="true">→</span></a>
+        </nav>
+        <div class="closing-handoff">
+          <div>
+            <span class="closing-handoff-label">Give this to your agent</span>
+            <code id="openany-agent-instruction">Read https://openany.si/SKILL.md and connect OpenAny.</code>
+          </div>
+          <button class="print-button closing-copy" type="button" aria-label="Copy OpenAny agent instruction">Copy</button>
+        </div>
+        <p class="closing-contact">Questions? <a href="mailto:team@openany.si">team@openany.si</a> <span class="closing-copy-status" role="status"></span></p>
+      </div>
+    </section>
+  </main>
+  <footer class="report-footer"><span>Report</span><a href="#report-cover">Back to cover ↑</a></footer>
+  <script>
+    const contents = document.querySelector('.contents');
+    const nav = contents.querySelector('nav');
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    let activeLink;
+    const syncCurrentChapter = () => {
+      const current = links.findLast((link) => document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top <= 160);
+      if (current === activeLink) return;
+      activeLink?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current', 'location');
+      activeLink = current;
+    };
+    const mobile = matchMedia('(max-width: 899px)');
+    const syncContents = () => { contents.open = !mobile.matches; };
+    syncContents();
+    mobile.addEventListener('change', syncContents);
+    contents.addEventListener('click', (event) => {
+      if (mobile.matches && event.target.closest('a[href^="#"]')) contents.open = false;
+    });
+    window.addEventListener('scroll', syncCurrentChapter, { passive: true });
+    syncCurrentChapter();
+    document.querySelector('#print-report').addEventListener('click', () => window.print());
+    document.querySelector('.closing-copy').addEventListener('click', async () => {
+      const command = document.getElementById('openany-agent-instruction');
+      const status = document.querySelector('.closing-copy-status');
+      try {
+        await navigator.clipboard.writeText(command.textContent);
+        status.textContent = 'Copied.';
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(command);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Copy the selected text.';
+      }
+    });
+  </script>
+    <!-- Keyword charts -->
+    <script>
+    (() => {
+      const tables = n => [...document.querySelectorAll('#chapter-'+n+' table:not(.analysis-table)')];
+      const rows = table => [...(table?.querySelectorAll('tbody tr') ?? [])];
+      const cells = row => [...row.querySelectorAll('td')];
+      
+      function barChart(table, column, max) {
+        const entries = rows(table).map(row => cells(row).at(column)).filter(Boolean);
+        const peak = max || Math.max(0,...entries.map(c=>Number(c.textContent)||0));
+        for(const cell of entries){
+          const n=Number(cell.textContent);
+          if(!Number.isFinite(n)||!peak)continue;
+          const track=document.createElement('span'), bar=document.createElement('i');
+          track.className='kw-bar';
+          bar.style.width=Math.min(100,100*n/peak)+'%';
+          track.append(bar);
+          cell.append(track);
+        }
+      }
+      for(const n of [2,3,4,5,8,10])barChart(tables(n)[0],-1,100);
+      for(const table of tables(7))barChart(table,1);
+      barChart(tables(9)[0],8,100);
+      const matrix=tables(6)[0];
+      if(rows(matrix).length===4){
+        const grid=document.createElement('div');
+        grid.className='quadrants';
+        grid.setAttribute('role','group');
+        grid.setAttribute('aria-label','Demand and difficulty');
+        rows(matrix).forEach((row,i)=>{
+          const [label,count,examples]=cells(row);
+          const card=document.createElement('div'), title=document.createElement('strong');
+          title.textContent=label.textContent+' · '+count.textContent;
+          const x=['Low KD','High KD'];
+          const y=['High demand','Low demand'];
+          card.append(y[Math.floor(i/2)]+' / '+x[i%2],title,examples.textContent);
+          grid.append(card);
+        });
+        matrix.closest('.table-frame').replaceWith(grid);
+      }
+      const ns='http://www.w3.org/2000/svg';
+      for(const row of rows(tables(8).at(-1))){
+        const cell=cells(row)[1], raw=cell?.textContent.trim();
+        if(!raw?.includes('='))continue;
+        const points=raw.split(/\s+/).map(pair=>pair.split('='));
+        const peak=Math.max(1,...points.map(p=>Number(p[1])||0));
+        const svg=document.createElementNS(ns,'svg');
+        svg.setAttribute('class','kw-plot');
+        svg.setAttribute('viewBox','0 0 240 68');
+        svg.setAttribute('aria-label',raw);
+        const path=document.createElementNS(ns,'path');
+        let d='',move=true;
+        points.forEach(([date,value],i)=>{
+          if(!Number.isFinite(Number(value))){move=true;return}
+          const x=6+i*228/11,y=60-52*Number(value)/peak;
+          d+=(move?'M':'L')+x+' '+y+' ';
+          move=false;
+          const dot=document.createElementNS(ns,'circle'),tip=document.createElementNS(ns,'title');
+          dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r','2');
+          tip.textContent=date+' · '+value;dot.append(tip);svg.append(dot);
+        });
+        path.setAttribute('d',d);path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','2');svg.append(path);
+        const detail=document.createElement('details'),caption=document.createElement('summary');
+        caption.textContent=points[0][0]+' → '+points.at(-1)[0]+' · '+('Monthly values');
+        detail.append(caption,raw);cell.replaceChildren(svg,detail);
+      }
+    })();
+    </script>
+    <!-- End keyword charts -->
+</body>
+</html>

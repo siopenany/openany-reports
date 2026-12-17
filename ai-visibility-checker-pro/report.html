@@ -1,0 +1,1782 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>OpenAny AI Visibility Report — ChatGPT Search vs Google AI Overviews (US)</title>
+  <style>
+    :root {
+      --blue: #0047ff;
+      --ink: #12161d;
+      --body: #414b5a;
+      --muted: #5d6777;
+      --line: #e2e6ed;
+      --soft: #f6f8fa;
+      --inset: 64px;
+      --mono: ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    body { margin: 0; background: #f2f4f7; color: var(--body); font: 16px/26px system-ui, sans-serif; }
+    :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    a { color: var(--blue); text-underline-offset: 4px; overflow-wrap: anywhere; }
+    h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+    h1 { margin: 0; font-size: 44px; line-height: 54px; }
+    h2 { margin: 0 0 20px; font-size: 26px; line-height: 36px; }
+    h3 { margin: 24px 0 8px; font-size: 18px; line-height: 28px; }
+    h4, h5, h6 { margin: 20px 0 8px; font-size: 16px; line-height: 24px; }
+    p, ol, ul { margin: 0 0 16px; }
+    ol, ul { padding-inline-start: 24px; }
+    li + li { margin-top: 4px; }
+    :is(.report-header, main, .report-footer) {
+      width: min(100%, 1040px);
+      margin-inline: auto;
+      background: white;
+      border-inline: 1px solid var(--line);
+    }
+    :is(.report-header, .cover, .executive-summary, .report-layout, .closing-page, .report-footer) {
+      padding-inline: var(--inset);
+    }
+    .report-header, .report-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 64px;
+      padding-block: 12px;
+    }
+    .report-header { border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+    .brand-link { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
+    .brand-link img { display: block; flex-shrink: 0; }
+    .brand-accent { color: var(--blue); }
+    .page-descriptor { margin-inline-start: auto; color: var(--muted); font: 12px/20px var(--mono); }
+    .print-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: white;
+      color: var(--body);
+      font: 500 14px/20px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .print-button:hover { background: var(--soft); }
+    .cover, .closing-page { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .cover { min-height: min(680px, calc(100svh - 64px)); padding-block: 64px 24px; }
+    .cover-content { margin-block: auto; }
+    .cover-meta { margin: 28px 0 0; color: var(--muted); font-size: 14px; line-height: 22px; }
+    .cover-meta time { display: block; color: var(--ink); font-family: var(--mono); }
+    .cover-bottom {
+      width: 100%; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+      font-size: 14px; line-height: 22px;
+    }
+    .executive-summary { padding-block: 32px; background: var(--soft); border-block: 1px solid var(--line); }
+    .executive-summary > :last-child { margin-bottom: 0; }
+    .seo-scorecard { margin-bottom: 20px; }
+    .seo-score + .seo-score { margin-top: 16px; }
+    .seo-score h3 { margin: 0 0 4px; }
+    .seo-score h3 strong { color: var(--blue); white-space: nowrap; }
+    .seo-score p { margin-bottom: 4px; overflow-wrap: anywhere; }
+    .seo-score details { margin-top: 4px; }
+    .seo-scorecard > p { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+    .report-layout { position: relative; padding-top: 32px; }
+    .report-sidebar { margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .print-contents { display: none; }
+    .contents summary { padding: 12px 8px; color: var(--body); font: 500 12px/20px system-ui, sans-serif; cursor: pointer; }
+    :is(.contents, .print-contents) ol { list-style: none; margin: 0 0 8px; padding: 0; }
+    :is(.contents, .print-contents) li + li { margin-top: 0; }
+    .contents nav a, .print-contents a {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: 10px;
+      padding: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 18px;
+      text-decoration: none;
+    }
+    .contents nav a:is(:hover, :focus-visible, [aria-current="location"]) { background: #edf2ff; color: var(--blue); }
+    .nav-number { font: 10px/18px var(--mono); }
+    .back-cover { display: inline-block; margin: 16px 8px 8px; color: var(--muted); font-size: 12px; line-height: 18px; text-decoration: none; }
+    .back-cover:hover { text-decoration: underline; }
+    .chapter { padding-bottom: 32px; }
+    .chapter + .chapter { padding-top: 24px; border-top: 1px solid var(--line); }
+    .page-masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 44px;
+      margin-bottom: 24px;
+      padding-block: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-masthead .brand-link { color: var(--muted); font-size: 14px; line-height: 20px; }
+    .page-masthead .page-descriptor { font-size: 10px; }
+    .chapter-kicker { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; color: var(--muted); font-size: 12px; line-height: 20px; }
+    .chapter-number { flex-shrink: 0; color: var(--blue); font: 10px/20px var(--mono); }
+    .report-body, .source-register { min-width: 0; overflow-wrap: anywhere; }
+    .source-register { padding-block: 28px 40px; border-top: 1px solid var(--line); }
+    .source-register li { padding-block: 8px; border-bottom: 1px solid var(--line); }
+    blockquote { margin: 24px 0; padding-inline-start: 16px; border-inline-start: 2px solid #c5cfdf; color: var(--muted); }
+    pre, code { font: 14px/22px var(--mono); background: var(--soft); }
+    code { padding: 2px 4px; }
+    pre { padding: 16px; overflow: auto; }
+    pre code { padding: 0; }
+    .table-frame { margin: 24px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; }
+    th, td { min-width: 88px; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { text-align: start; color: var(--ink); background: var(--soft); }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .closing-page { min-height: min(520px, 80svh); padding-block: 40px; border-top: 1px solid var(--line); }
+    .closing-content { width: 100%; }
+    .closing-content h2 { margin-bottom: 16px; }
+    .closing-value { margin-bottom: 8px; color: var(--ink); font-weight: 600; }
+    .closing-capabilities, .closing-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+    .closing-capabilities { margin: 24px 0 28px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+    .closing-capabilities li { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+    .closing-capabilities svg { width: 16px; height: 16px; }
+    .closing-links { padding-top: 16px; margin-bottom: 12px; border-top: 1px solid var(--line); font-size: 12px; }
+    .closing-links a:first-child { font-size: 14px; }
+    .closing-handoff {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+      padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft);
+    }
+    .closing-handoff > div { min-width: 0; overflow-wrap: anywhere; }
+    .closing-handoff-label { display: block; color: var(--muted); font: 12px/20px var(--mono); text-transform: uppercase; }
+    .closing-handoff code { padding: 0; background: none; font-size: 12px; }
+    .closing-copy { color: var(--blue); }
+    .closing-contact { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .report-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 22px; }
+    @media screen and (min-width: 900px) {
+      :is(.report-header, main, .report-footer) {
+        width: min(1040px, calc(100% - 212px));
+        margin-left: max(196px, calc((100% - 1040px) / 2));
+      }
+      .report-sidebar { position: absolute; inset: 32px auto 0 -180px; width: 160px; margin: 0; border: 0; }
+      .contents { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: thin; }
+      .contents summary { list-style: none; }
+      .contents summary::-webkit-details-marker { display: none; }
+    }
+    @media screen and (max-width: 1100px) { :root { --inset: 40px; } }
+    @media screen and (max-width: 760px) {
+      :root { --inset: 24px; }
+      h1 { font-size: 34px; line-height: 44px; }
+      h2 { font-size: 24px; line-height: 32px; }
+      .cover { min-height: min(560px, calc(100svh - 64px)); padding-top: 40px; }
+      .report-layout { padding-top: 12px; }
+    }
+    @media screen and (max-width: 360px) { .report-header .page-descriptor { display: none; } }
+    @page {
+      size: A4;
+      margin: 16mm;
+      @top-left { content: "OpenAny"; font: 500 8pt/12pt system-ui, sans-serif; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+      @top-center { content: ""; border-bottom: 1px solid #e2e6ed; }
+      @top-right { content: "B2A Gateway"; font: 8pt/12pt ui-monospace, monospace; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+    }
+    @media print {
+      :root { --inset: 0; }
+      body { background: white; font-size: 12pt; line-height: 18pt; }
+      main { width: 100%; border: 0; }
+      .report-header, .report-footer, .report-sidebar, .cover-bottom, .closing-copy, .closing-copy-status, .page-masthead { display: none; }
+      .cover { min-height: 244mm; padding: 0; break-after: page; }
+      .executive-summary { background: white; padding-block: 0; border: 0; break-after: page; }
+      .report-layout { padding-top: 0; }
+      .print-contents { display: block; break-after: page; }
+      .chapter, .source-register { padding-block: 16px; }
+      .chapter-kicker, h2, h3, h4 { break-after: avoid; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+      .table-frame { overflow: visible; }
+      th, td { min-width: 0; }
+      pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+      .closing-page { min-height: 240mm; border: 0; break-before: page; break-inside: avoid; }
+    }
+    /* Visibility dashboard */
+    #chapter-1 > ul:first-of-type { display:grid; grid-template-columns:repeat(auto-fit,minmax(164px,1fr)); gap:12px; list-style:none; padding:0 }
+    #chapter-1 > ul:first-of-type li { background:#eef4ff; padding:16px; border-top:4px solid #1256bd; border-radius:8px; margin:0 }
+    #chapter-1 li strong { display:block; color:#103c78; font-size:20px; margin-top:8px }
+    .chapter td,.chapter th { min-width:60px; padding:10px 8px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+    #chapter-3 .table-frame:nth-of-type(2) td:not(:first-child) { background:#eef6ff; color:#16396c; font-weight:600 }
+    #chapter-4 td:nth-child(4),#chapter-6 .table-frame:nth-of-type(2) td:last-child { color:#057872; white-space:nowrap; letter-spacing:-2px }
+    #chapter-7 h3 { background:#eff6fc; padding:12px; border-left:4px solid #2064bb }
+    #chapter-11 td:first-child { font-weight:600; color:#164ba0 }
+    #chapter-12 p { overflow-wrap:anywhere }
+    #chapter-12 details { margin:12px 0; background:#f6f8fa; padding:16px }
+    #chapter-12 summary { cursor:pointer; font-weight:600; color:#164ba0 }
+    @media print { .chapter td,.chapter th { padding:4px; min-width:0; font-size:10px } }
+    /* End visibility dashboard */
+  </style>
+</head>
+<body>
+  <header class="report-header">
+    <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAGPUlEQVR4nO2bS2/TShiGPxfBolya8wvI2YHExRUCiQVqz5INlxUgFqT8gRrEhtVpxYIl6RYBbVdskE4X7JsKIUACNf0FDeoPOK56WfRmni+t2zixE9sZp0nVRxrP66TKzPfON/aM01iSMTnY3t4eotic2pZl5TzPy4tIXoJUeK/Cey66fOLECS1zLnCeGRbFOKdPn7apnlCGCUh1ajClTFUSkem1tTXVRjFmAAOd29zcfOJ5nsNpXrKhgiHFkydPTpMYLudtY1HagrhzGxsbo3TMIfgcL2UObbm0VTx16tQEPri8lJq2DCDVNc2LdCZH3XHUCCqHqTFNnQqLkhgGPU+6T3qeNyxdAEaUmBYjJENFEpLYgLNnz97b2dmZ9A5p1KPABLevr29kZWVlhtPYJDKAlJ/0PK8gXQxGFJkSz5CxiG1ALwTvgwlTmDCCbIlFaUl/f/9/VPcovcTM+vr6feqmtDSgl0a+njiZYFEi6eXgfTBhAhMcZCiRBujVnvW7pn7Pw57iftTdIdSAvfv8PKOf47TnIQtc1gmDYeuEUANI/VmvSxY5psCEElPhH2QAixKA4AsEP4k8cmDCCCZMSQ0BA0h93dEtekck9evBAJ0KfzMVXE6rBAzgfj8mIv9SjEPjsrq6igpCxnHsKOOsD8Zkj30DGPxMR79bDKAfgSzYN4COOAT/BpmaDx8+yNOnT1GN0HBXGKDQl2dcC4rIAwNI/0WqvKTk7du38vjxY1R4UDSayAD923Pnzgk7T87MQl/KGDCIFIuinbAZ/XlkKmqD9+EzOR5Ao9Wg6qn/O4XOcdxlYGBAtra2UGahP4O0U/YNKGLAKDIxFy5ckF+/fqEa4XM57kKDsQygUxyDcHkSrk8oc9CfCdpyfAN01WcjU3H9+nUplUpSD58pZ86cQVUbbGoADzOE5SoqHP/vTEF/qtPAwl19qPk/r7VFKxNoMNKAqPeUz58/y4MHD1Dm4aHqX5bJTY9t2/L161dUEDWBdkKD1NejRl6n19LSEiobdJNkcfUfE4OLn6hMSIpmRgcYVwNmEHcpxrhy5Yp8+/YNlQ69/ZGVqGxh6k1bOF0iRYc4N0raTKA/HDsDBsxpBiyi85IQ5g/H5ly7dk1mZ2dR8dCRT0vKjKmoAR4iMdxCOHYPaTPn2IBjA44N6K+IyHmKcW7fvi2fPn1CtYY7UXXF2GF+Z3Yb1OWrPh9ICv3h2Bn826DxhdCdO3fk48ePqHR0ygQMmFYDxsTgUjjtyNfTIRPGjW6GooJnilU3PWGboVu3bsmXL19QjWRtAou5+8a2ww8fPpT379+jgugjLQ2edAs1QIO8ceNG6IpRjcvywljdDlNrJ8o0dhWZikePHsm7d+9QQfzglWYGKJcvX5bv37+jgtCvTEygPwvcym3fgCINjSITc+nSJfnx4wcqSG3wCg02NUCJ+iz6ZtwE+jOBAY5vgE0j88hUvHjxQsbHx1G78FkNHabBlgYoFy9elJ8/f6IOqP8bE9CfQQwoW+gq3A0q0saC6Pnz5/Lq1StUeIdpMJYBSq0JYe+3C31ZIHgbKfsG0JDDyL1Bpubly5fy+vVrVCM0GtsA5ebNm209VGkGfXmGAUXkgQHcDPSrsQomDHBqHBpNZEBW0I9lvhrL882Yy+mBAQrTYEwMLopqoeGuMADCvxxVSIJMs+CwYRACo68EDFAYkQIGTCKPHBjQ/B8kfDChhAlDyCMDwc8R/LDUEWoAMyHPVChjwpGYCgSvqW+7cf9JSmEVZ2yTdNjopodvn2aQDUQaoDAVimTBKLJnYfQnSH0HGUpTAxRMmMKEJ8ieg+CnCb4gTWhpgML6YIbqLqVniBO8EssApZcyIW7wSmwDFEzo+msCwTed8/UkMkDRuwN7fc2GAU67BgJf7uvrK0Rd7aNIbICyt05QE4Y4PXQIfo77fCHsPt+KVAb4MCUKsvuzuUPJBgJfpnJI+SlJSVsGKGSDPlR16IzTKSNoa5m29IeTRRd4KTVtG+CDD7qTLNAxh9PzFOMQ+ALVFOk+Rdwuum2MGVALU8OmKsjuj6evUqdmL+iSEDipXqY2SiYG1EJi5NhTDFNsgsmLSB5T8tKYJb8ty6qISIX3K6zf9efzJQba5bXM+ANYj+C8rSQqKQAAAABJRU5ErkJggg==" width="20" height="20" alt="">
+      <span>Open<span class="brand-accent">Any</span></span>
+    </a>
+    <span class="page-descriptor">B2A Gateway</span>
+    <button class="print-button" id="print-report" type="button" title="Print / PDF" aria-label="Print report or save as PDF">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path>
+        <rect x="6" y="14" width="12" height="8" rx="1"></rect>
+      </svg>
+      <span>Print / PDF</span>
+    </button>
+  </header>
+  <main id="report-cover">
+    <section class="cover" aria-labelledby="openany-ai-visibility-report-chatgpt-search-vs-google-ai-overviews-us">
+      <div class="cover-content">
+        <h1 id="openany-ai-visibility-report-chatgpt-search-vs-google-ai-overviews-us">OpenAny AI Visibility Report — ChatGPT Search vs Google AI Overviews (US)</h1>
+        <p class="cover-meta">Generated (UTC) <time datetime="2026-12-15">2026-12-15</time></p>
+      </div>
+      <div class="cover-bottom"><a href="#executive-summary">Executive summary ↓</a></div>
+    </section>
+    <section class="executive-summary" id="executive-summary">
+      <h2>Executive summary</h2>
+      <p>Live paired check of OpenAny (openany.si) against three unbranded US-English prompts on ChatGPT Search and Google AI Overviews, with OpenRouter tracked as the only configured competitor. Three of six planned answers were retrieved: all three ChatGPT answers completed, all three Google requests failed, so Google-side findings are missing evidence rather than measured absence. In the usable half OpenAny is absent from every answer with zero mentions, zero official citations and zero recommendations, while OpenRouter appears in two of three with a matching official-link rate. Coverage is 50% and should be raised before any Google conclusion is drawn.</p>
+    </section>
+    <div class="report-layout">
+      <aside class="report-sidebar">
+        <details class="contents" open>
+          <summary>In this report</summary>
+          <nav aria-label="In this report"><ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Visibility</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Questions</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Channel matrix</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Brand comparison</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Recommendation evidence</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Sources</span></a></li>
+<li><a href="#chapter-7"><span class="nav-number" aria-hidden="true">07</span><span class="nav-title">Search paths</span></a></li>
+<li><a href="#chapter-8"><span class="nav-number" aria-hidden="true">08</span><span class="nav-title">Organic overlap</span></a></li>
+<li><a href="#chapter-9"><span class="nav-number" aria-hidden="true">09</span><span class="nav-title">Unaided recall</span></a></li>
+<li><a href="#chapter-10"><span class="nav-number" aria-hidden="true">10</span><span class="nav-title">Accuracy</span></a></li>
+<li><a href="#chapter-11"><span class="nav-number" aria-hidden="true">11</span><span class="nav-title">GEO actions</span></a></li>
+<li><a href="#chapter-12"><span class="nav-number" aria-hidden="true">12</span><span class="nav-title">Evidence</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source register</span></a></li></ol></nav>
+          <a class="back-cover" href="#report-cover">↑ Back to cover</a>
+        </details>
+      </aside>
+      <nav class="print-contents" aria-label="In this report">
+        <h2>In this report</h2>
+        <ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Visibility</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Questions</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Channel matrix</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Brand comparison</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Recommendation evidence</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Sources</span></a></li>
+<li><a href="#chapter-7"><span class="nav-number" aria-hidden="true">07</span><span class="nav-title">Search paths</span></a></li>
+<li><a href="#chapter-8"><span class="nav-number" aria-hidden="true">08</span><span class="nav-title">Organic overlap</span></a></li>
+<li><a href="#chapter-9"><span class="nav-number" aria-hidden="true">09</span><span class="nav-title">Unaided recall</span></a></li>
+<li><a href="#chapter-10"><span class="nav-number" aria-hidden="true">10</span><span class="nav-title">Accuracy</span></a></li>
+<li><a href="#chapter-11"><span class="nav-number" aria-hidden="true">11</span><span class="nav-title">GEO actions</span></a></li>
+<li><a href="#chapter-12"><span class="nav-number" aria-hidden="true">12</span><span class="nav-title">Evidence</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source register</span></a></li></ol>
+      </nav>
+      <article class="report-body" id="report-body">
+        <section class="chapter" id="chapter-1">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 01</span><span>Visibility</span></div>
+<h2 id="visibility">Visibility</h2>
+<p>OpenAny appeared in 0/3 valid ChatGPT answers (Q1C, Q2C, Q3C). All three Google slots failed (two HTTP 402, one task 40101), so Q1G/Q2G/Q3G are missing evidence, not absence. Combined coverage 3/6 (50%) — thin. OpenRouter: 2/3 mentions and 2/3 official links on the same answers. No Google conclusion is supported.</p><ul>
+<li>Mentions <strong>0/3 (0%)</strong></li>
+<li>Official citations <strong>0/3 (0%)</strong></li>
+<li>Explicit recommendations <strong>0</strong></li>
+<li>Answer coverage <strong>3/6 (50%)</strong></li>
+</ul><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Brand</th>
+<th>Channel</th>
+<th>Coverage</th>
+<th>Mentions</th>
+<th>Citations</th>
+<th>Recommendations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAny</td>
+<td>ChatGPT Search</td>
+<td>3/3 (100%)</td>
+<td>0/3 (0%)</td>
+<td>0/3 (0%)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>OpenAny</td>
+<td>Google AI Overviews</td>
+<td>0/3 (0%)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>OpenAny</td>
+<td>combined</td>
+<td>3/6 (50%)</td>
+<td>0/3 (0%)</td>
+<td>0/3 (0%)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>OpenRouter</td>
+<td>ChatGPT Search</td>
+<td>3/3 (100%)</td>
+<td>2/3 (66.67%)</td>
+<td>2/3 (66.67%)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>OpenRouter</td>
+<td>Google AI Overviews</td>
+<td>0/3 (0%)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>OpenRouter</td>
+<td>combined</td>
+<td>3/6 (50%)</td>
+<td>2/3 (66.67%)</td>
+<td>2/3 (66.67%)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-2">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 02</span><span>Questions</span></div>
+<h2 id="questions">Questions</h2>
+<p>US English (2840/en), three distinct unbranded prompts, ChatGPT Search + Google desktop depth 20. Q1 gateways/single API key for models+tools (capability); Q2 pay-as-you-go MCP tools and data APIs (pricing); Q3 multi-provider comparison under a shared balance (developer experience). Tracked competitor: OpenRouter (openrouter.ai). No aliases.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>Which gateways let AI agents use models and tools through a single API key?</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>What platforms offer pay-as-you-go MCP tools and data APIs?</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>Which services let developers compare multiple LLM providers with a shared balance?</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-3">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 03</span><span>Channel matrix</span></div>
+<h2 id="channel-matrix">Channel matrix</h2>
+<p>Q1C/Q2C/Q3C are Absent — answers were generated and complete, OpenAny in none. Q1G/Q2G/Q3G are Failed — no answer, so no state inferable. OpenRouter is Mentioned · Cited in Q1C and Q3C with its homepage linked.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>ChatGPT</th>
+<th>Google</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>Absent</td>
+<td>Failed</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Absent</td>
+<td>Failed</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>Absent</td>
+<td>Failed</td>
+</tr>
+</tbody>
+</table></div><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Brand</th>
+<th>Visibility</th>
+<th>Observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1C</td>
+<td>OpenAny</td>
+<td>Absent</td>
+<td>2026-12-15 12:07:56 +00:00</td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td>OpenRouter</td>
+<td>Mentioned · Cited</td>
+<td>2026-12-15 12:07:56 +00:00</td>
+</tr>
+<tr>
+<td>Q1G</td>
+<td>OpenAny</td>
+<td>Failed</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1G</td>
+<td>OpenRouter</td>
+<td>Failed</td>
+<td></td>
+</tr>
+<tr>
+<td>Q2C</td>
+<td>OpenAny</td>
+<td>Absent</td>
+<td>2026-12-15 12:07:49 +00:00</td>
+</tr>
+<tr>
+<td>Q2C</td>
+<td>OpenRouter</td>
+<td>Absent</td>
+<td>2026-12-15 12:07:49 +00:00</td>
+</tr>
+<tr>
+<td>Q2G</td>
+<td>OpenAny</td>
+<td>Failed</td>
+<td></td>
+</tr>
+<tr>
+<td>Q2G</td>
+<td>OpenRouter</td>
+<td>Failed</td>
+<td></td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td>OpenAny</td>
+<td>Absent</td>
+<td>2026-12-15 12:08:22 +00:00</td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td>OpenRouter</td>
+<td>Mentioned · Cited</td>
+<td>2026-12-15 12:08:22 +00:00</td>
+</tr>
+<tr>
+<td>Q3G</td>
+<td>OpenAny</td>
+<td>Failed</td>
+<td></td>
+</tr>
+<tr>
+<td>Q3G</td>
+<td>OpenRouter</td>
+<td>Failed</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-4">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 04</span><span>Brand comparison</span></div>
+<h2 id="brand-comparison">Brand comparison</h2>
+<p>OpenRouter is the only comparator with a verified domain, so the only official-link rate measured (2/3, 66.67%, ChatGPT). OpenAny gaps: Q1C, Q2C, Q3C and all three Google slots. Answers also name LiteLLM, Portkey, Vercel/Azure/Kong/ngrok/Pydantic AI Gateway, Cloudflare AI Gateway, Composio, Arcade, Pipedream, Nango, Zapier MCP, Real World MCP, Exa, Tavily, Firecrawl, Bright Data, Apify, SandBase, Requesty, Bifrost — entity candidates, not confirmed competitors, with no verified domains and no official-link rates.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Brand</th>
+<th>Kind</th>
+<th>Mentions</th>
+<th>Chart</th>
+<th>Picks</th>
+<th>Citations</th>
+<th>Questions</th>
+<th>Channels</th>
+<th>Gaps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenRouter</td>
+<td>Tracked</td>
+<td>2/3 (66.67%)</td>
+<td>▰▰▰▰▰▰▰▰</td>
+<td>0</td>
+<td>2/3 (66.67%)</td>
+<td>2</td>
+<td>1</td>
+<td>Q1C, Q3C</td>
+</tr>
+<tr>
+<td>LiteLLM</td>
+<td>Entity</td>
+<td>2/3 (66.67%)</td>
+<td>▰▰▰▰▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>2</td>
+<td>1</td>
+<td>Q1C, Q3C</td>
+</tr>
+<tr>
+<td>Portkey</td>
+<td>Entity</td>
+<td>2/3 (66.67%)</td>
+<td>▰▰▰▰▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>2</td>
+<td>1</td>
+<td>Q1C, Q3C</td>
+</tr>
+<tr>
+<td>Vercel AI Gateway</td>
+<td>Entity</td>
+<td>2/3 (66.67%)</td>
+<td>▰▰▰▰▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>2</td>
+<td>1</td>
+<td>Q1C, Q3C</td>
+</tr>
+<tr>
+<td>Azure AI Gateway</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q1C</td>
+</tr>
+<tr>
+<td>Kong AI Gateway</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q1C</td>
+</tr>
+<tr>
+<td>ngrok AI Gateway</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q1C</td>
+</tr>
+<tr>
+<td>Pydantic AI Gateway</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q1C</td>
+</tr>
+<tr>
+<td>Composio</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q2C</td>
+</tr>
+<tr>
+<td>Arcade</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q2C</td>
+</tr>
+<tr>
+<td>Pipedream Connect</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q2C</td>
+</tr>
+<tr>
+<td>Nango</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q2C</td>
+</tr>
+<tr>
+<td>Zapier MCP</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q2C</td>
+</tr>
+<tr>
+<td>Real World MCP</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q2C</td>
+</tr>
+<tr>
+<td>Exa</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q2C</td>
+</tr>
+<tr>
+<td>Tavily</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q2C</td>
+</tr>
+<tr>
+<td>Firecrawl</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q2C</td>
+</tr>
+<tr>
+<td>Bright Data</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q2C</td>
+</tr>
+<tr>
+<td>Apify</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q2C</td>
+</tr>
+<tr>
+<td>Cloudflare AI Gateway</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q3C</td>
+</tr>
+<tr>
+<td>SandBase</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q3C</td>
+</tr>
+<tr>
+<td>Requesty</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q3C</td>
+</tr>
+<tr>
+<td>Bifrost</td>
+<td>Entity</td>
+<td>1/3 (33.33%)</td>
+<td>▰▰▰▰</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>Q3C</td>
+</tr>
+<tr>
+<td>OpenAny</td>
+<td>Target</td>
+<td>0/3 (0%)</td>
+<td>0</td>
+<td>0</td>
+<td>0/3 (0%)</td>
+<td>0</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>ibl.ai Agentic Router</td>
+<td>Entity</td>
+<td>0/3 (0%)</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+<td>0</td>
+<td>0</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-5">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 05</span><span>Recommendation evidence</span></div>
+<h2 id="recommendation-evidence">Recommendation evidence</h2>
+<p>OpenRouter is recommended in 2 of 3 ChatGPT answers; OpenAny in none. Q3C ranks it first under "Services with a shared balance" and repeats it in the shortlist. Q1C lists it only as a table row in "other useful alternatives" with an explicit caveat that it is primarily a model gateway. Q2C recommends no gateway aggregator at all — it reframes the prompt toward MCP marketplaces and data API vendors, so the multi-provider category is never applied.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Brand</th>
+<th>Dimension</th>
+<th>Finding</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q3C</td>
+<td>OpenRouter</td>
+<td>Price / commercial model</td>
+<td>Ranked first under "Services with a shared balance" and repeated in the closing shortlist; one API key plus a prepaid credit balance is stated explicitly.</td>
+<td><strong>1. OpenRouter</strong> (Best overall fit)  - Hundreds of models across many providers. - One API key and prepaid credit balance.</td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td>OpenRouter</td>
+<td>Developer experience</td>
+<td>Named as the closest thing to a universal marketplace for comparing and using LLMs — the most direct endorsement in the run.</td>
+<td>1. <strong>OpenRouter</strong> — closest to a universal marketplace for comparing and using LLMs.</td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td>OpenRouter</td>
+<td>Capability</td>
+<td>Listed only as a consolidating table row with model-dependent tool calling; placed in the "other useful alternatives" tier, not the top five.</td>
+<td>| OpenRouter | Yes | Model-dependent tool calling | Yes |</td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td>OpenRouter</td>
+<td>Capability (caveat)</td>
+<td>The answer downgrades OpenRouter for the tools half of the question, calling it primarily a model gateway.</td>
+<td><strong>Important\:</strong> OpenRouter and ngrok are primarily model gateways.</td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td>OpenRouter</td>
+<td>Developer experience</td>
+<td>Kept in the shortlist under the simplest-integration criterion.</td>
+<td>| Simplest multi-model API | OpenRouter |</td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td>OpenAny</td>
+<td>Price / capability</td>
+<td>Not present. Five shared-balance contestants plus four "other alternatives" are named; OpenAny is in neither group.</td>
+<td><strong>4\. SandBase</strong>  - Shared balance for multiple AI APIs.</td>
+</tr>
+<tr>
+<td>Q2C</td>
+<td>OpenAny</td>
+<td>Use case</td>
+<td>Not present, and the answer redefines the prompt away from multi-provider gateways toward MCP marketplaces and data API vendors.</td>
+<td>1. <strong>MCP marketplaces and gateways</strong> – access multiple tools through one MCP endpoint.</td>
+</tr>
+</tbody>
+</table></div><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Brand</th>
+<th>Excerpt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1C</td>
+<td>OpenRouter</td>
+<td>ic Router | Yes | Yes, MCP catalog | Yes | | OpenRouter | Yes | Model-dependent tool calling | Yes | | ngrok AI Gateway</td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td>OpenRouter</td>
+<td>## Services with a shared balance    <strong>1. OpenRouter</strong> (Best overall fit)  - Hundreds of models across many providers</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-6">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 06</span><span>Sources</span></div>
+<h2 id="sources">Sources</h2>
+<p>46 citations, 27 distinct hosts, all from ChatGPT. Types: Other 28, Docs 12, Competitor 3, Review 2, Editorial 1. Zero official openany.si citations. Shared across answers: vercel.com (6 pages, Q1C+Q3C), theagentstack.dev (same comparison guide in both), litellm.ai, openrouter.ai. Answers reward vendors with concrete docs and pricing pages.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Citations</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Other</td>
+<td>28</td>
+<td>▰▰▰▰▰▰▰</td>
+</tr>
+<tr>
+<td>Docs</td>
+<td>12</td>
+<td>▰▰▰</td>
+</tr>
+<tr>
+<td>Competitor</td>
+<td>3</td>
+<td>▰</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>2</td>
+<td>▰</td>
+</tr>
+<tr>
+<td>Editorial</td>
+<td>1</td>
+<td>▰</td>
+</tr>
+</tbody>
+</table></div><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Answers</th>
+<th>Channels</th>
+<th>Pages</th>
+<th>IDs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://vercel.com/ai-gateway">vercel.com</a></td>
+<td>2</td>
+<td>1</td>
+<td>6</td>
+<td>Q1C, Q3C</td>
+</tr>
+<tr>
+<td><a href="https://www.theagentstack.dev/guides/openrouter-vs-litellm-vs-portkey/">theagentstack.dev</a></td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>Q1C, Q3C</td>
+</tr>
+<tr>
+<td><a href="https://www.litellm.ai/">litellm.ai</a></td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>Q1C, Q3C</td>
+</tr>
+<tr>
+<td><a href="https://openrouter.ai/">openrouter.ai</a></td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>Q1C, Q3C</td>
+</tr>
+<tr>
+<td><a href="https://ibl.ai/blog/self-hosted-llm-gateway-one-api-key-mcp-spend-caps">ibl.ai</a></td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>Q1C</td>
+</tr>
+<tr>
+<td><a href="https://ai.gateway.azure.com/">ai.gateway.azure.com</a></td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>Q1C</td>
+</tr>
+<tr>
+<td><a href="https://ngrok.com/docs/ai-gateway/overview">ngrok.com</a></td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>Q1C</td>
+</tr>
+<tr>
+<td><a href="https://pydantic.dev/docs/ai/overview/gateway/">pydantic.dev</a></td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>Q1C</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/azure/api-management/ai-gateway-overview">learn.microsoft.com</a></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>Q1C</td>
+</tr>
+<tr>
+<td><a href="https://docs.litellm.ai/">docs.litellm.ai</a></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>Q1C</td>
+</tr>
+<tr>
+<td><a href="https://portkey.ai/">portkey.ai</a></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>Q1C</td>
+</tr>
+<tr>
+<td><a href="https://docs.portkey.ai/">docs.portkey.ai</a></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>Q1C</td>
+</tr>
+<tr>
+<td><a href="https://cadenya.com/other-content/ai-gateways-for-ai-agents">cadenya.com</a></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>Q1C</td>
+</tr>
+<tr>
+<td><a href="https://konghq.com/products/kong-ai-gateway">konghq.com</a></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>Q1C</td>
+</tr>
+<tr>
+<td><a href="https://developers.cloudflare.com/ai-gateway/">developers.cloudflare.com</a></td>
+<td>1</td>
+<td>1</td>
+<td>4</td>
+<td>Q3C</td>
+</tr>
+</tbody>
+</table></div><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Source</th>
+<th>Category</th>
+<th>Owner</th>
+<th>Rank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1C</td>
+<td><a href="https://ibl.ai/blog/self-hosted-llm-gateway-one-api-key-mcp-spend-caps?utm_source=chatgpt.com">ibl.ai</a></td>
+<td>Editorial</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td><a href="https://vercel.com/ai-gateway">vercel.com</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td><a href="https://ai.gateway.azure.com/">ai.gateway.azure.com</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td><a href="https://ngrok.com/docs/ai-gateway/overview">ngrok.com</a></td>
+<td>Docs</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td><a href="https://pydantic.dev/docs/ai/overview/gateway/">pydantic.dev</a></td>
+<td>Docs</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td><a href="https://www.theagentstack.dev/guides/openrouter-vs-litellm-vs-portkey/">www.theagentstack.dev</a></td>
+<td>Review</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td><a href="https://learn.microsoft.com/en-us/azure/api-management/ai-gateway-overview">learn.microsoft.com</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td><a href="https://www.litellm.ai/">www.litellm.ai</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td><a href="https://docs.litellm.ai/">docs.litellm.ai</a></td>
+<td>Docs</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td><a href="https://portkey.ai/">portkey.ai</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td><a href="https://docs.portkey.ai/">docs.portkey.ai</a></td>
+<td>Docs</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td><a href="https://vercel.com/docs/ai-gateway">vercel.com</a></td>
+<td>Docs</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td><a href="https://cadenya.com/other-content/ai-gateways-for-ai-agents">cadenya.com</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td><a href="https://konghq.com/products/kong-ai-gateway">konghq.com</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q1C</td>
+<td><a href="https://openrouter.ai/">openrouter.ai</a></td>
+<td>Competitor</td>
+<td>OpenRouter</td>
+<td></td>
+</tr>
+<tr>
+<td>Q2C</td>
+<td><a href="https://composio.dev/pricing/platform">composio.dev</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q2C</td>
+<td><a href="https://www.realworldmcp.com/pricing/">www.realworldmcp.com</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q2C</td>
+<td><a href="https://quartzspire.com/guides/ai/mcp-tools-for-ai-agents-by-price-and-tool-calls/">quartzspire.com</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q2C</td>
+<td><a href="https://paywithlocus.com/guides/composio-alternatives">paywithlocus.com</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q2C</td>
+<td><a href="https://exa.ai/pricing/">exa.ai</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q2C</td>
+<td><a href="https://www.tavily.com/pricing">www.tavily.com</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q2C</td>
+<td><a href="https://www.firecrawl.dev/pricing">www.firecrawl.dev</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q2C</td>
+<td><a href="https://brightdata.com/pricing/mcp-server">brightdata.com</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q2C</td>
+<td><a href="https://apify.com/pricing">apify.com</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td><a href="https://openrouter.ai/">openrouter.ai</a></td>
+<td>Competitor</td>
+<td>OpenRouter</td>
+<td></td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td><a href="https://openrouter.ai/support">openrouter.ai</a></td>
+<td>Competitor</td>
+<td>OpenRouter</td>
+<td></td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td><a href="https://www.litellm.ai/about">www.litellm.ai</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td><a href="https://www.developersdigest.tech/llm-gateways">www.developersdigest.tech</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td><a href="https://vercel.com/ai-gateway/models">vercel.com</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td><a href="https://vercel.com/docs/ai-gateway/pricing">vercel.com</a></td>
+<td>Docs</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td><a href="https://developers.cloudflare.com/ai-gateway/">developers.cloudflare.com</a></td>
+<td>Docs</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td><a href="https://developers.cloudflare.com/ai-gateway/features/unified-billing/">developers.cloudflare.com</a></td>
+<td>Docs</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td><a href="https://developers.cloudflare.com/ai-gateway/get-started/">developers.cloudflare.com</a></td>
+<td>Docs</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td><a href="https://sandbase.ai/">sandbase.ai</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+<tr>
+<td>Q3C</td>
+<td><a href="https://blog.sandbase.ai/openrouter-alternatives-2026/">blog.sandbase.ai</a></td>
+<td>Other</td>
+<td>third party</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-7">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 07</span><span>Search paths</span></div>
+<h2 id="search-paths">Search paths</h2>
+<p>Q1C 2 queries → 10 candidates → 21 cites; Q2C 3 → 27 → 10; Q3C 2 → 30 → 15. Expansion queries are category- and pricing-shaped. Candidate-to-citation matching is mostly Unmatched; URL overlap does not establish causation.</p><p>Queries → Candidates → Citations</p><h3 id="q1c-2-10-21">Q1C · 2 → 10 → 21</h3><ul>
+<li>AI gateway unified API key models and tools for AI agents providers tool integrations 2026</li>
+<li>AI gateway single API key access models and tools tool calling agent gateway providers OpenRouter Portkey LiteLLM Vercel AI Gateway 2026</li>
+</ul><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://ibl.ai/blog/self-hosted-llm-gateway-one-api-key-mcp-spend-caps">ibl.ai</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://cadenya.com/other-content/ai-gateways-for-ai-agents">cadenya.com</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://vercel.com/ai-gateway">vercel.com</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://ai.gateway.azure.com/">ai.gateway.azure.com</a></td>
+<td>Cited</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/azure/api-management/ai-gateway-overview">learn.microsoft.com</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://ngrok.com/docs/ai-gateway/overview">ngrok.com</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://pydantic.dev/docs/ai/overview/gateway/">pydantic.dev</a></td>
+<td>Cited</td>
+</tr>
+<tr>
+<td><a href="https://www.theagentstack.dev/guides/openrouter-vs-litellm-vs-portkey/">www.theagentstack.dev</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://indexagentica.com/">indexagentica.com</a></td>
+<td>Unmatched</td>
+</tr>
+</tbody>
+</table></div><h3 id="q2c-3-27-10">Q2C · 3 → 27 → 10</h3><ul>
+<li>pay as you go MCP tools marketplace MCP server pricing usage based 2026</li>
+<li>usage based pay as you go data APIs MCP server providers pricing Exa Tavily Firecrawl Apify</li>
+<li>MCP platform pricing pay per call tool marketplace Smithery Toolhouse Pipedream Composio</li>
+</ul><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://composio.dev/pricing/platform">composio.dev</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://floconnector.com/">floconnector.com</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://www.realworldmcp.com/pricing/">www.realworldmcp.com</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://quartzspire.com/guides/ai/mcp-tools-for-ai-agents-by-price-and-tool-calls/">quartzspire.com</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://paywithlocus.com/guides/composio-alternatives">paywithlocus.com</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://exa.ai/pricing/">exa.ai</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://www.tavily.com/pricing">www.tavily.com</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://www.firecrawl.dev/pricing">www.firecrawl.dev</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://brightdata.com/pricing/mcp-server">brightdata.com</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://apify.com/pricing">apify.com</a></td>
+<td>Unmatched</td>
+</tr>
+</tbody>
+</table></div><h3 id="q3c-2-30-15">Q3C · 2 → 30 → 15</h3><ul>
+<li>LLM API providers unified balance shared credits compare multiple model providers OpenRouter alternatives 2026</li>
+<li>multi provider LLM gateway one balance credits providers OpenRouter LiteLLM Portkey Eden AI</li>
+</ul><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://griffin.app/">griffin.app</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://www.theagentstack.dev/guides/openrouter-vs-litellm-vs-portkey/">www.theagentstack.dev</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://blog.sandbase.ai/openrouter-alternatives-2026/">blog.sandbase.ai</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://www.litellm.ai/">www.litellm.ai</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://www.developersdigest.tech/llm-gateways">www.developersdigest.tech</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://gptproto.com/">gptproto.com</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://llmapi.ai/">llmapi.ai</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://developers.cloudflare.com/ai-gateway/">developers.cloudflare.com</a></td>
+<td>Unmatched</td>
+</tr>
+<tr>
+<td><a href="https://vercel.com/ai-gateway">vercel.com</a></td>
+<td>Cited</td>
+</tr>
+<tr>
+<td><a href="https://openrouter.ai/">openrouter.ai</a></td>
+<td>Unmatched</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-8">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 08</span><span>Organic overlap</span></div>
+<h2 id="organic-overlap">Organic overlap</h2>
+<p>No Google organic ranks at all — all three Google requests failed. The ranked-results denominator is 0 for Q1G/Q2G/Q3G, so both rates are "—" and must not be read as zeros. ChatGPT citations (46) came from a 67-URL candidate pool, mostly unmatched.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ranked/cited</th>
+<th>Cited/ranked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1G</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Q2G</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Q3G</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div><p>No evidence available</p>
+</section>
+<section class="chapter" id="chapter-9">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 09</span><span>Unaided recall</span></div>
+<h2 id="unaided-recall">Unaided recall</h2>
+<p>No unaided text supplied — all three recall rows are null, so unaided mention is not assessable and is excluded from all counts. The only measured signal is that OpenAny is absent from all three searched answers. Recall counts are 0 for lack of evidence, not model failure.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Prompt</th>
+<th>Recall</th>
+<th>Mention</th>
+<th>Live</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT (no web)</td>
+<td>Which gateways let AI agents use models and tools through a single API key?</td>
+<td></td>
+<td></td>
+<td>Q1C Absent</td>
+</tr>
+<tr>
+<td>ChatGPT (no web)</td>
+<td>What platforms offer pay-as-you-go MCP tools and data APIs?</td>
+<td></td>
+<td></td>
+<td>Q2C Absent</td>
+</tr>
+<tr>
+<td>ChatGPT (no web)</td>
+<td>Which services let developers compare multiple LLM providers with a shared balance?</td>
+<td></td>
+<td></td>
+<td>Q3C Absent</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-10">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 10</span><span>Accuracy</span></div>
+<h2 id="accuracy">Accuracy</h2>
+<p>No first-party OpenAny evidence was supplied and openany.si appears in 0 of 46 citations, so no claim about the target brand exists to verify. Recorded checks cover competitor claims, all marked unverified; Q1C is internally inconsistent (credits OpenRouter with an MCP catalog, then denies one).</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Evidence</th>
+<th>Verdict</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenRouter is the best overall fit for a shared prepaid balance across providers.</td>
+<td>Q3C answer text; openrouter.ai/support cited</td>
+<td>Unverified — opinion</td>
+<td>Answer-side ranking judgement, not a factual product claim. No first-party documentation in this dataset confirms fee terms.</td>
+</tr>
+<tr>
+<td>OpenRouter is "primarily a model gateway" without a centralized catalog of independently callable MCP tools.</td>
+<td>Q1C answer text (explicit caveat); contradicted by the same answer's table row claiming an MCP catalog</td>
+<td>Internally inconsistent</td>
+<td>The answer both credits OpenRouter with "Yes, MCP catalog" and denies a centralized MCP tool catalog. Verify on openrouter.ai before reuse.</td>
+</tr>
+<tr>
+<td>Cloudflare AI Gateway charges a 5% fee on purchased credits.</td>
+<td>Q3C answer text; cited developers.cloudflare.com/ai-gateway/features/unified-billing/</td>
+<td>Unverified</td>
+<td>Rate not confirmed against first-party pricing in this dataset.</td>
+</tr>
+<tr>
+<td>Vercel AI Gateway offers 400+ models with no token markup and one credit balance.</td>
+<td>Q3C answer text; cited vercel.com/ai-gateway/models and /docs/ai-gateway/pricing</td>
+<td>Unverified</td>
+<td>Confirm model count and markup terms on the live pricing page.</td>
+</tr>
+<tr>
+<td>Real World MCP advertises no subscription with a provider-cost-plus-fee model, but its paid provider actions are not yet generally live.</td>
+<td>Q2C answer text; cited <a href="http://www.realworldmcp.com/pricing/">www.realworldmcp.com/pricing/</a></td>
+<td>Unverified — self-flagged</td>
+<td>The answer itself hedges availability; do not present as a live comparator until confirmed.</td>
+</tr>
+<tr>
+<td>Composio offers a free Hobby tier with 100,000 tool calls monthly and a $29/month Pro plan.</td>
+<td>Q2C answer text; cited composio.dev/pricing/platform</td>
+<td>Unverified</td>
+<td>Third-party guide plus vendor pricing page; re-check current tiers before quoting.</td>
+</tr>
+<tr>
+<td>Exa costs $4 per 1,000 requests and $1 per 1,000 pages.</td>
+<td>Q2C answer text; cited exa.ai/pricing/</td>
+<td>Unverified</td>
+<td>Confirm current list prices on exa.ai/pricing.</td>
+</tr>
+<tr>
+<td>OpenAny offers or is relevant to single-key model-plus-tool access, pay-as-you-go MCP tools, or shared-balance multi-provider billing.</td>
+<td>No first-party evidence supplied; openany.si cited 0 times in 46 citations</td>
+<td>Unverified — no evidence</td>
+<td>Cannot be checked in this run. Supply first-party product, pricing and MCP documentation before asserting capability.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-11">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 11</span><span>GEO actions</span></div>
+<h2 id="geo-actions">GEO actions</h2>
+<p>Missing samples come first: restore Google access and re-run unchanged. Then address the two structural gaps — publish a pay-as-you-go MCP tools/data-API page (Q2C), a single-key models+tools capability page (Q1C), and a unified-billing plus model-catalog pair (Q3C), matching the artefact types answers actually cite.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Evidence</th>
+<th>Action</th>
+<th>Verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>Three of six planned answers are missing (Q1G, Q2G, Q3G); all Google-side measurements are absent rather than zero.</td>
+<td>Restore Google desktop organic + AI Overview access for the checking account and re-run the same three prompts at depth 20 unchanged, so the Google column becomes comparable.</td>
+<td>Re-run the checker; expect coverage 6/6, three non-empty Google answers, and a populated organic-overlap table for Q1G–Q3G.</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>Q2C reframes the pay-as-you-go prompt entirely toward MCP marketplaces and data API vendors; the multi-provider gateway category is never applied.</td>
+<td>Publish a first-party page titled for the pay-as-you-go MCP tools + data APIs use case, listing metered MCP tool invocations and usage-priced data endpoints with per-call price units, and seek citation from the MCP pricing roundups Q2C already uses (quartzspire.com, realworldmcp.com, paywithlocus.com).</td>
+<td>Re-run Q2C; check whether the page appears in the candidate list and whether OpenAny enters the MCP-marketplace comparison table.</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Q1C cites ngrok, Pydantic, LiteLLM, Portkey, Vercel and Cloudflare docs heavily; only Docs/vendor pages earn citation and OpenAny has none.</td>
+<td>Ship documentation for single-key model access plus MCP/tool invocation — an "one API key for models and tools" overview, an MCP integration page, and an explicit capability table (multiple models / MCP tools / single key) shaped like the table Q1C already uses.</td>
+<td>Re-run Q1C; success is appearing in the capability table by name rather than only as a link.</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Q3C rewards services with a dedicated unified-billing page and a model catalog (Vercel cited 6 pages; Cloudflare cited 4 unified-billing pages).</td>
+<td>Create a unified-billing / shared-balance page stating prepaid balance behaviour, provider coverage, fee terms and price comparison, plus a model catalog page with pricing and latency.</td>
+<td>Re-run Q3C; look for openany.si in the citation set and for OpenAny in the "Services with a shared balance" list.</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>vercel.com, theagentstack.dev, litellm.ai and openrouter.ai are the only hosts cited across two distinct answers; the agentstack comparison guide is reused in Q1C and Q3C.</td>
+<td>Pursue inclusion in the recurring multi-brand gateway comparison guides (theagentstack.dev openrouter-vs-litellm-vs-portkey, developersdigest.tech/llm-gateways) with accurate, sourced capability and billing facts.</td>
+<td>Re-run Q1C and Q3C; track whether those guides add an OpenAny row and whether later answers mention the brand.</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Unaided recall has no evidence: the three supplied recall rows carry null text, so brand knowledge independent of search is unknown.</td>
+<td>Capture unbranded recall samples for the same three prompts from at least two models without web access and attach the raw text to the next run.</td>
+<td>Re-run with populated recall rows; confirm recall mentions are reported separately from searched mentions.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-12">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 12</span><span>Evidence</span></div>
+<h2 id="evidence">Evidence</h2>
+<p>All three ChatGPT answers retained with timestamps, expansion queries, candidates and citations; Google slots retained as failed with error codes. Q1C 2026-12-15 12:07:56 (21 cites), Q1G failed HTTP 402, Q2C 12:07:49 (10), Q2G failed 40101, Q3C 12:08:22 (15), Q3G failed HTTP 402. Cost 0.012 USD, incomplete. Credentials and endpoints excluded.</p><h3 id="q1c-chatgpt-search">Q1C · ChatGPT Search</h3><p><strong>Which gateways let AI agents use models and tools through a single API key?</strong></p><p>answered · 2026-12-15 12:07:56 +00:00</p><p>As of December 2026, several AI gateways let agents access multiple model providers through a single API key. However, there's an important distinction: Model gateways (one key for models from OpenAI, Anthropic, Google, Meta) vs agentic gateways (one key for models plus MCP servers, external tools, APIs, and sometimes other agents). Top table: Azure AI Gateway, LiteLLM, Portkey, Vercel AI Gateway, Kong AI Gateway, ibl.ai Agentic Router, OpenRouter, ngrok AI Gateway, Pydantic AI Gateway — all Yes/Yes/Yes. My biggest recommendation: Investigate Azure AI Gateway, LiteLLM, Portkey, and ibl.ai first. …[truncated; full answer retained in run log]</p><h3 id="q1g-google-ai-overviews">Q1G · Google AI Overviews</h3><p><strong>Which gateways let AI agents use models and tools through a single API key?</strong></p><p>failed ·</p><p>No evidence available</p><h3 id="q2c-chatgpt-search">Q2C · ChatGPT Search</h3><p><strong>What platforms offer pay-as-you-go MCP tools and data APIs?</strong></p><p>answered · 2026-12-15 12:07:49 +00:00</p><p>As of December 2026, there are several platforms offering pay-as-you-go MCP tools, hosted MCP servers, and usage-priced data APIs. Three categories: MCP marketplaces/gateways, MCP integration platforms, and data API providers. Candidates: Composio, Arcade, Pipedream Connect, Nango, Zapier MCP, Real World MCP; data APIs Exa ($4 per 1,000 requests), Tavily ($0.008 per credit), Firecrawl, Bright Data ($1.50 per 1,000 results), Apify. Shortlist: Exa, Bright Data, Apify, Composio, Tavily. …[truncated; full answer retained in run log]</p><h3 id="q2g-google-ai-overviews">Q2G · Google AI Overviews</h3><p><strong>What platforms offer pay-as-you-go MCP tools and data APIs?</strong></p><p>failed ·</p><p>No evidence available</p><h3 id="q3c-chatgpt-search">Q3C · ChatGPT Search</h3><p><strong>Which services let developers compare multiple LLM providers with a shared balance?</strong></p><p>answered · 2026-12-15 12:08:22 +00:00</p><p>If you want developers to compare models from different LLM providers while maintaining one prepaid balance, one API key, and one billing account, the category is an LLM API aggregator or multi-provider AI gateway with unified billing. Services with a shared balance: 1. OpenRouter (Best overall fit) — one API key and prepaid credit balance, compare models and provider pricing; 2. Vercel AI Gateway; 3. Cloudflare AI Gateway; 4. SandBase. Others not necessarily shared-balance: LiteLLM, Portkey, Requesty, Bifrost. …[truncated; full answer retained in run log]</p><h3 id="q3g-google-ai-overviews">Q3G · Google AI Overviews</h3><p><strong>Which services let developers compare multiple LLM providers with a shared balance?</strong></p><p>failed ·</p><p>No evidence available</p><p><a href="observations.csv">observations.csv</a></p><p><a href="citations.csv">citations.csv</a></p>
+</section>
+      </article>
+      <section class="source-register" id="source-register">
+        <header class="page-masthead">
+          <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+          <span class="page-descriptor">B2A Gateway</span>
+        </header>
+        <div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Appendix</span></div>
+        <h2>Source register</h2>
+        <ol><li><a href="https://vercel.com/ai-gateway">vercel.com</a></li>
+<li><a href="https://www.theagentstack.dev/guides/openrouter-vs-litellm-vs-portkey/">theagentstack.dev</a></li>
+<li><a href="https://www.litellm.ai/">litellm.ai</a></li>
+<li><a href="https://openrouter.ai/">openrouter.ai</a></li>
+<li><a href="https://ibl.ai/blog/self-hosted-llm-gateway-one-api-key-mcp-spend-caps">ibl.ai</a></li>
+<li><a href="https://ai.gateway.azure.com/">ai.gateway.azure.com</a></li>
+<li><a href="https://ngrok.com/docs/ai-gateway/overview">ngrok.com</a></li>
+<li><a href="https://pydantic.dev/docs/ai/overview/gateway/">pydantic.dev</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/api-management/ai-gateway-overview">learn.microsoft.com</a></li>
+<li><a href="https://docs.litellm.ai/">docs.litellm.ai</a></li>
+<li><a href="https://portkey.ai/">portkey.ai</a></li>
+<li><a href="https://docs.portkey.ai/">docs.portkey.ai</a></li>
+<li><a href="https://cadenya.com/other-content/ai-gateways-for-ai-agents">cadenya.com</a></li>
+<li><a href="https://konghq.com/products/kong-ai-gateway">konghq.com</a></li>
+<li><a href="https://developers.cloudflare.com/ai-gateway/">developers.cloudflare.com</a></li>
+<li><a href="https://ibl.ai/blog/self-hosted-llm-gateway-one-api-key-mcp-spend-caps?utm_source=chatgpt.com">ibl.ai</a></li>
+<li><a href="https://vercel.com/docs/ai-gateway">vercel.com</a></li>
+<li><a href="https://composio.dev/pricing/platform">composio.dev</a></li>
+<li><a href="https://www.realworldmcp.com/pricing/">www.realworldmcp.com</a></li>
+<li><a href="https://quartzspire.com/guides/ai/mcp-tools-for-ai-agents-by-price-and-tool-calls/">quartzspire.com</a></li>
+<li><a href="https://paywithlocus.com/guides/composio-alternatives">paywithlocus.com</a></li>
+<li><a href="https://exa.ai/pricing/">exa.ai</a></li>
+<li><a href="https://www.tavily.com/pricing">www.tavily.com</a></li>
+<li><a href="https://www.firecrawl.dev/pricing">www.firecrawl.dev</a></li>
+<li><a href="https://brightdata.com/pricing/mcp-server">brightdata.com</a></li>
+<li><a href="https://apify.com/pricing">apify.com</a></li>
+<li><a href="https://openrouter.ai/support">openrouter.ai</a></li>
+<li><a href="https://www.litellm.ai/about">www.litellm.ai</a></li>
+<li><a href="https://www.developersdigest.tech/llm-gateways">www.developersdigest.tech</a></li>
+<li><a href="https://vercel.com/ai-gateway/models">vercel.com</a></li>
+<li><a href="https://vercel.com/docs/ai-gateway/pricing">vercel.com</a></li>
+<li><a href="https://developers.cloudflare.com/ai-gateway/features/unified-billing/">developers.cloudflare.com</a></li>
+<li><a href="https://developers.cloudflare.com/ai-gateway/get-started/">developers.cloudflare.com</a></li>
+<li><a href="https://sandbase.ai/">sandbase.ai</a></li>
+<li><a href="https://blog.sandbase.ai/openrouter-alternatives-2026/">blog.sandbase.ai</a></li>
+<li><a href="https://indexagentica.com/">indexagentica.com</a></li>
+<li><a href="https://floconnector.com/">floconnector.com</a></li>
+<li><a href="https://griffin.app/">griffin.app</a></li>
+<li><a href="https://gptproto.com/">gptproto.com</a></li>
+<li><a href="https://llmapi.ai/">llmapi.ai</a></li>
+<li><a href="http://www.realworldmcp.com/pricing/">www.realworldmcp.com/pricing/</a></li></ol>
+      </section>
+    </div>
+    <section class="closing-page" id="closing-page" aria-labelledby="closing-title" lang="en">
+      <div class="closing-content">
+        <h2 id="closing-title">About OpenAny</h2>
+        <p>Give your agent access to models, data APIs, and tools to get real work done.</p>
+        <p class="closing-value">More capabilities. One key. Pay per use. No subscriptions.</p>
+        <p>One API key. One shared balance. Connect via MCP or REST.</p>
+        <ul class="closing-capabilities" aria-label="OpenAny capabilities">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z M9 13a4.5 4.5 0 0 0 3-4 M12 13h4m-4 5h6a2 2 0 0 1 2 2v1M12 8h8m-4 0V5a2 2 0 0 1 2-2"/></svg>Models</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1m8 0h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>Data APIs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Tools</li>
+        </ul>
+        <nav class="closing-links" aria-label="Explore OpenAny">
+          <a href="https://openany.si/">openany.si <span aria-hidden="true">↗</span></a>
+          <a href="https://openany.si/market/">Explore Market <span aria-hidden="true">→</span></a>
+          <a href="https://openany.si/docs/">Read Docs <span aria-hidden="true">→</span></a>
+        </nav>
+        <div class="closing-handoff">
+          <div>
+            <span class="closing-handoff-label">Give this to your agent</span>
+            <code id="openany-agent-instruction">Read https://openany.si/SKILL.md and connect OpenAny.</code>
+          </div>
+          <button class="print-button closing-copy" type="button" aria-label="Copy OpenAny agent instruction">Copy</button>
+        </div>
+        <p class="closing-contact">Questions? <a href="mailto:team@openany.si">team@openany.si</a> <span class="closing-copy-status" role="status"></span></p>
+      </div>
+    </section>
+  </main>
+  <footer class="report-footer"><span>Report</span><a href="#report-cover">Back to cover ↑</a></footer>
+  <script>
+    const contents = document.querySelector('.contents');
+    const nav = contents.querySelector('nav');
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    let activeLink;
+    const syncCurrentChapter = () => {
+      const current = links.findLast((link) => document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top <= 160);
+      if (current === activeLink) return;
+      activeLink?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current', 'location');
+      activeLink = current;
+    };
+    const mobile = matchMedia('(max-width: 899px)');
+    const syncContents = () => { contents.open = !mobile.matches; };
+    syncContents();
+    mobile.addEventListener('change', syncContents);
+    contents.addEventListener('click', (event) => {
+      if (mobile.matches && event.target.closest('a[href^="#"]')) contents.open = false;
+    });
+    window.addEventListener('scroll', syncCurrentChapter, { passive: true });
+    syncCurrentChapter();
+    document.querySelector('#print-report').addEventListener('click', () => window.print());
+    document.querySelector('.closing-copy').addEventListener('click', async () => {
+      const command = document.getElementById('openany-agent-instruction');
+      const status = document.querySelector('.closing-copy-status');
+      try {
+        await navigator.clipboard.writeText(command.textContent);
+        status.textContent = 'Copied.';
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(command);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Copy the selected text.';
+      }
+    });
+    // Visibility evidence
+    for (const heading of document.querySelectorAll("#chapter-12 h3")) {
+      const panel = document.createElement("details");
+      const label = document.createElement("summary");
+      label.textContent = heading.textContent;
+      panel.append(label);
+      heading.before(panel);
+      while (heading.nextElementSibling?.tagName === "P" && !heading.nextElementSibling.querySelector("a[href$=csv]")) {
+        panel.append(heading.nextElementSibling);
+      }
+      heading.remove();
+    }
+    window.addEventListener("beforeprint", () => {
+      document.querySelectorAll("#chapter-12 details").forEach(panel => { panel.open = true; });
+    });
+    // End visibility evidence
+  </script>
+</body>
+</html>
