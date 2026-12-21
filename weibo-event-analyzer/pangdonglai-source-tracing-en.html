@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Pangdonglai private-label changes · Source verification</title>
+  <style>
+    :root {
+      --blue: #0047ff;
+      --ink: #12161d;
+      --body: #414b5a;
+      --muted: #5d6777;
+      --line: #e2e6ed;
+      --soft: #f6f8fa;
+      --inset: 64px;
+      --mono: ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    html:lang(zh) .label-en, html:not(:lang(zh)) .label-zh { display: none; }
+    body { margin: 0; background: #f2f4f7; color: var(--body); font: 16px/26px system-ui, sans-serif; }
+    :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    a { color: var(--blue); text-underline-offset: 4px; overflow-wrap: anywhere; }
+    h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+    h1 { margin: 0; font-size: 44px; line-height: 54px; }
+    h2 { margin: 0 0 20px; font-size: 26px; line-height: 36px; }
+    h3 { margin: 24px 0 8px; font-size: 18px; line-height: 28px; }
+    h4, h5, h6 { margin: 20px 0 8px; font-size: 16px; line-height: 24px; }
+    p, ol, ul { margin: 0 0 16px; }
+    ol, ul { padding-inline-start: 24px; }
+    li + li { margin-top: 4px; }
+    :is(.report-header, main, .report-footer) {
+      width: min(100%, 1040px);
+      margin-inline: auto;
+      background: white;
+      border-inline: 1px solid var(--line);
+    }
+    :is(.report-header, .cover, .executive-summary, .report-layout, .closing-page, .report-footer) {
+      padding-inline: var(--inset);
+    }
+    .report-header, .report-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 64px;
+      padding-block: 12px;
+    }
+    .report-header { border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+    .brand-link { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
+    .brand-link img { display: block; flex-shrink: 0; }
+    .brand-accent { color: var(--blue); }
+    .page-descriptor { margin-inline-start: auto; color: var(--muted); font: 12px/20px var(--mono); }
+    .print-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: white;
+      color: var(--body);
+      font: 500 14px/20px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .print-button:hover { background: var(--soft); }
+    .cover, .closing-page { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .cover { min-height: min(680px, calc(100svh - 64px)); padding-block: 64px 24px; }
+    .cover-content { margin-block: auto; }
+    .cover-meta { margin: 28px 0 0; color: var(--muted); font-size: 14px; line-height: 22px; }
+    .cover-meta time { display: block; color: var(--ink); font-family: var(--mono); }
+    .cover-bottom {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      width: 100%; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+      font-size: 14px; line-height: 22px;
+    }
+    .executive-summary { padding-block: 32px; background: var(--soft); border-block: 1px solid var(--line); }
+    .executive-summary > :last-child { margin-bottom: 0; }
+    .report-layout { position: relative; padding-top: 32px; }
+    .report-sidebar { margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .print-contents { display: none; }
+    .contents summary { padding: 12px 8px; color: var(--body); font: 500 12px/20px system-ui, sans-serif; cursor: pointer; }
+    :is(.contents, .print-contents) ol { list-style: none; margin: 0 0 8px; padding: 0; }
+    :is(.contents, .print-contents) li + li { margin-top: 0; }
+    .contents nav a, .print-contents a {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: 10px;
+      padding: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 18px;
+      text-decoration: none;
+    }
+    .contents nav a:is(:hover, :focus-visible, [aria-current="location"]) { background: #edf2ff; color: var(--blue); }
+    .nav-number { font: 10px/18px var(--mono); }
+    .back-cover { display: inline-block; margin: 16px 8px 8px; color: var(--muted); font-size: 12px; line-height: 18px; text-decoration: none; }
+    .back-cover:hover { text-decoration: underline; }
+    .chapter { padding-bottom: 32px; }
+    .chapter + .chapter { padding-top: 24px; border-top: 1px solid var(--line); }
+    .page-masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 44px;
+      margin-bottom: 24px;
+      padding-block: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-masthead .brand-link { color: var(--muted); font-size: 14px; line-height: 20px; }
+    .page-masthead .page-descriptor { font-size: 10px; }
+    .chapter-kicker { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; color: var(--muted); font-size: 12px; line-height: 20px; }
+    .chapter-number { flex-shrink: 0; color: var(--blue); font: 10px/20px var(--mono); }
+    .report-body, .source-register { min-width: 0; overflow-wrap: anywhere; }
+    .source-register { padding-block: 28px 40px; border-top: 1px solid var(--line); }
+    .source-register li { padding-block: 8px; border-bottom: 1px solid var(--line); }
+    blockquote { margin: 24px 0; padding-inline-start: 16px; border-inline-start: 2px solid #c5cfdf; color: var(--muted); }
+    pre, code { font: 14px/22px var(--mono); background: var(--soft); }
+    code { padding: 2px 4px; }
+    pre { padding: 16px; overflow: auto; }
+    pre code { padding: 0; }
+    .table-frame { margin: 24px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; }
+    th, td { min-width: 88px; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    :is(th, td):not([align]) { text-align: start; }
+    :is(th, td)[align="right"] { text-align: right; font-variant-numeric: tabular-nums; }
+    :is(th, td)[align="center"] { text-align: center; }
+    th { color: var(--ink); background: var(--soft); }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .closing-page { min-height: min(520px, 80svh); padding-block: 40px; border-top: 1px solid var(--line); }
+    .closing-content { width: 100%; }
+    .closing-content h2 { margin-bottom: 16px; }
+    .closing-value { margin-bottom: 8px; color: var(--ink); font-weight: 600; }
+    .closing-capabilities, .closing-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+    .closing-capabilities { margin: 24px 0 28px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+    .closing-capabilities li { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+    .closing-capabilities svg { width: 16px; height: 16px; }
+    .closing-links { padding-top: 16px; margin-bottom: 12px; border-top: 1px solid var(--line); font-size: 12px; }
+    .closing-links a:first-child { font-size: 14px; }
+    .closing-handoff {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+      padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft);
+    }
+    .closing-handoff > div { min-width: 0; overflow-wrap: anywhere; }
+    .closing-handoff-label { display: block; color: var(--muted); font: 12px/20px var(--mono); text-transform: uppercase; }
+    .closing-handoff code { padding: 0; background: none; font-size: 12px; }
+    .closing-copy { color: var(--blue); }
+    .closing-contact { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .report-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 22px; }
+    @media screen and (min-width: 900px) {
+      :is(.report-header, main, .report-footer) {
+        width: min(1040px, calc(100% - 212px));
+        margin-left: max(196px, calc((100% - 1040px) / 2));
+      }
+      .report-sidebar { position: absolute; inset: 32px auto 0 -180px; width: 160px; margin: 0; border: 0; }
+      .contents { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: thin; }
+      .contents summary { list-style: none; }
+      .contents summary::-webkit-details-marker { display: none; }
+    }
+    @media screen and (max-width: 1100px) { :root { --inset: 40px; } }
+    @media screen and (max-width: 760px) {
+      :root { --inset: 24px; }
+      h1 { font-size: 34px; line-height: 44px; }
+      h2 { font-size: 24px; line-height: 32px; }
+      .cover { min-height: min(560px, calc(100svh - 64px)); padding-top: 40px; }
+      .report-layout { padding-top: 12px; }
+    }
+    @media screen and (max-width: 360px) { .report-header .page-descriptor { display: none; } }
+    @page {
+      size: A4;
+      margin: 16mm;
+      @bottom-right { content: counter(page) " / " counter(pages); font: 9pt monospace; color: #5d6777; }
+      @top-left { content: "OpenAny"; font: 500 8pt/12pt system-ui, sans-serif; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+      @top-center { content: ""; border-bottom: 1px solid #e2e6ed; }
+      @top-right { content: "B2A Gateway"; font: 8pt/12pt ui-monospace, monospace; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+    }
+    @media print {
+      :root { --inset: 0; }
+      body { background: white; font-size: 12pt; line-height: 18pt; }
+      main { width: 100%; border: 0; }
+      .report-header, .report-footer, .report-sidebar, .cover-bottom, .closing-copy, .closing-copy-status, .page-masthead { display: none; }
+      .cover { min-height: 244mm; padding: 0; break-after: page; }
+      .cover h1 { font-size: 36px; line-height: 1.35; text-wrap: balance; }
+      .executive-summary { background: white; padding-block: 0 20px; border: 0; }
+      .chapter + .chapter, .source-register { break-before: page; border: 0; }
+      .chapter { font-size: 11pt; line-height: 16pt; }
+      .table-frame { margin-block: 16px; }
+      th, td { padding: 7px 9px; }
+      .report-layout { padding-top: 0; }
+      .print-contents { display: block; padding-top: 20px; break-after: page; }
+      .chapter, .source-register { padding-block: 8px; }
+      .chapter-kicker, h2, h3, h4 { break-after: avoid; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+      .table-frame { overflow: visible; }
+      th, td { min-width: 0; }
+      pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+      .source-register li { padding-block: 4px; }
+      .source-register h3 { margin-top: 12px; }
+      .source-register td, .source-register th { padding-block: 5px; }
+      .closing-page h2 { font-size: 18px; margin: 0; }
+      .closing-page { min-height: 240mm; border: 0; break-before: page; break-inside: avoid; }
+    }
+    /* Minimal research edition */
+    :root{--blue:#284d77;--ink:#151e29;--body:#344457;--muted:#566878;--line:#dfe5e9;--soft:#f6f8fa;--accent:#bc3c29;--mono:ui-monospace,Menlo,Consolas,monospace}
+    body{font-variant-numeric:tabular-nums;line-height:1.72;-webkit-font-smoothing:antialiased}
+    h1,h2,h3{letter-spacing:-.025em;text-wrap:balance}
+    .cover{min-height:0;padding-block:76px 20px;gap:18px}
+    .cover-content{width:100%;position:relative}
+    .wb .cover-content{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center;gap:0 30px}
+    .wb .cover h1{font-size:clamp(28px,4vw,46px);line-height:1.24;overflow-wrap:anywhere;margin:18px 0}
+    .w-edition{display:block;font-size:.66em;line-height:1.38;letter-spacing:-.015em;color:#435569;font-weight:520;margin-top:12px}
+    .w-label,.w-cap{font:600 11px/1.55 var(--mono);color:var(--accent);letter-spacing:.11em}
+    .w-label:before{content:'';display:inline-block;width:26px;vertical-align:middle;border-top:2px solid;margin-right:10px}
+    .w-period{font:12px/1.65 var(--mono);color:var(--muted)}
+    .w-visual{grid-area:1 / 2 / 5 / 3;position:relative;display:grid;place-items:center;min-height:220px}
+    .w-visual:before{content:'';position:absolute;inset:0;background:radial-gradient(circle,#889ba962 .8px,transparent 1px) 0 0/9px 9px;mask-image:radial-gradient(ellipse,#000 10%,transparent 72%)}
+    .w-visual img,.w-visual svg{width:58%;max-height:210px;object-fit:contain;position:relative}
+    .w-visual img{width:88%}
+    .wb .cover-meta{font-size:12px;margin-top:14px;display:flex;gap:12px}
+    .w-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;padding-top:22px;margin-top:28px;border-top:1px solid var(--line);gap:16px}
+    .w-stats div{font:13px/1.4 system-ui;color:var(--muted)}
+    .w-stats strong{display:block;color:var(--ink);font:550 30px/1.35 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+    .wb .cover-bottom{margin-top:6px}
+    .wb .executive-summary{background:#f6f8fa;padding-block:25px}
+    .wb .executive-summary h2{font-size:14px;margin:0 0 8px;color:var(--muted);letter-spacing:0}
+    .wb .executive-summary p{font-size:19px;line-height:1.6;font-weight:520;color:var(--ink)}
+    .w-decisions{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px;margin-top:18px;border-top:1px solid #dbe2e7;padding-top:14px}
+    .w-decisions div{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+    .w-decisions small{display:block;color:var(--muted);margin-bottom:5px;font-weight:600}
+    .w-pair .w-row{grid-template-columns:minmax(0,34%) 1fr 65px}
+    .w-pair .w-row span{overflow-wrap:anywhere}
+    .w-pair .w-track{height:9px;background:transparent;display:flex;align-items:center}
+    .w-pair .w-fill{height:9px;background:#d8e1ea!important;display:flex;align-items:center}
+    .w-pair .w-sub{height:4px;background:#235074}
+    .w-legend{color:var(--muted);font:12px/1.6 system-ui;margin-top:10px}
+    .w-legend::before{display:inline-block;content:'';width:18px;border-top:4px solid #235074;vertical-align:middle;margin-right:6px}
+    .wb .w-priorities td:nth-child(2) span{display:inline-block;border-left:2px solid #93a7b5;padding-left:8px;font-weight:550}
+    .wb tr[data-impact=high] td:nth-child(2) span{border-color:#b33120;color:#962916}
+    .wb tr[data-impact=medium] td:nth-child(2) span{border-color:#b17c34;color:#885818}
+    .wb .chapter .w-button{margin:0 0 12px}
+    .wb .w-legend-id{color:var(--muted)}
+    .w-index-count{color:var(--muted);font:12px/2 system-ui}
+    .wb .chapter{padding-block:32px}
+    .wb .chapter h2{font-size:25px;line-height:1.32;margin:0 0 20px}
+    .wb .chapter-kicker{margin-bottom:8px}
+    .wb .chapter-number{font:600 12px var(--mono);color:var(--accent)}
+    .wb table{width:100%;margin:20px 0;border:0;border-collapse:collapse;table-layout:fixed;font-size:13px;background:transparent}
+    .wb th,.wb td{padding:12px 9px;min-width:0;border:0;border-bottom:1px solid var(--line);background:white;color:var(--body);text-align:left;vertical-align:top;overflow-wrap:anywhere;line-height:1.6}
+    .wb th{font-size:12px;color:var(--muted);font-weight:550;background:var(--soft)}
+    .wb a{overflow-wrap:anywhere;text-underline-offset:3px}
+    .wb .page-masthead,.wb #source-register,.wb a[href="#source-register"],pre:has(code.language-weibo){display:none}
+    .wb .w-ref{font:11px var(--mono);color:var(--blue);text-decoration:none;white-space:nowrap}
+    .wb tr:target td{background:#fff3df}
+    .w-figure{margin:24px 0 28px;padding:19px 0;border-block:1px solid var(--line);break-inside:avoid}
+    .w-figure figcaption{display:flex;align-items:baseline;gap:14px;font-size:14px;color:var(--ink);font-weight:600;margin-bottom:17px}
+    .w-row{display:grid;grid-template-columns:30% minmax(0,1fr) 42px;gap:12px;align-items:center;margin-block:9px;font:13px/1.5 system-ui;font-variant-numeric:tabular-nums}
+    .w-row strong{text-align:right;font:12px var(--mono)}
+    .w-track{height:6px;background:var(--soft)}
+    .w-fill{height:100%;background:#466987}
+    .w-row:first-of-type .w-fill{background:var(--accent)}
+    .w-flow .w-track{height:1px;background:transparent}
+    .w-flow .w-fill{position:relative;height:2px}
+    .w-flow .w-fill:after{content:'';position:absolute;right:-3px;top:-3px;width:8px;height:8px;background:inherit;border-radius:50%}
+    .w-edges{margin:14px 0 8px;border-top:1px solid var(--line)}
+    .w-edge{display:grid;grid-template-columns:minmax(0,1.3fr) 54px minmax(0,1fr);gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}
+    .w-edge b{color:#314c65;font-weight:560}
+    .w-edge i{text-align:center;color:var(--accent);font:12px var(--mono)}
+    .w-edges small{display:block;margin:12px 0;color:var(--muted);font-size:12px}
+    .w-hist{display:flex;align-items:end;height:158px;gap:6px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(0deg,transparent 0 38px,#edf1f4 38px 39px)}
+    .w-bin{position:relative;flex:1;display:flex;align-items:center;justify-content:end;flex-direction:column;min-width:0;height:100%}
+    .w-bin i{width:min(28px,58%);background:#466987}.w-bin i.peak{background:var(--accent)}
+    .w-bin span,.w-bin b{font:11px/1.4 var(--mono);margin-bottom:5px}
+    .w-bin span{position:absolute;top:104%;color:var(--muted)}
+    .w-time{padding-bottom:44px}
+    .w-button,.w-search{border:1px solid #cdd7df;padding:8px 12px;font:13px/1.4 system-ui;background:white;color:var(--ink);max-width:100%}
+    .w-search{width:100%}.w-button{cursor:pointer}.wb blockquote{padding:14px 18px;border-left:2px solid var(--accent);background:var(--soft);color:var(--ink)}
+    @media screen and (max-width:720px){
+      .w-decisions{grid-template-columns:1fr;gap:14px}
+      .w-decisions small{margin-bottom:1px}
+      .w-pair .w-row{grid-template-columns:minmax(0,34%) 1fr 50px}
+      .wb .cover{padding-block:34px 16px}.wb .cover-content{display:flex;flex-direction:column;align-items:flex-start}
+      .w-visual{width:100%;min-height:100px;order:-1;margin-bottom:24px}.w-visual svg,.w-visual img{max-height:106px}
+      .w-stats{grid-template-columns:1fr 1fr;margin-top:6px}.w-stats strong{font-size:24px}
+      .wb .chapter h2{font-size:22px}.wb .executive-summary p{font-size:16px}
+      .wb .chapter table,.wb tbody{display:block}.wb .chapter thead{display:none}
+      .wb tr:not([hidden]){display:block;padding:8px 0;border-bottom:1px solid var(--line)}
+      .wb td{display:grid;grid-template-columns:minmax(68px,29%) minmax(0,1fr);border:0;padding:4px 0;gap:0 10px}
+      .wb td:before{content:attr(data-label);color:var(--muted);font-size:11px}
+      .wb td>span{min-width:0}.w-row{font-size:12px;gap:7px;grid-template-columns:34% 1fr 28px}
+    }
+    @media print{
+      .wb *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+      .wb .w-button,.wb .w-search,.wb .w-index-count{display:none}.wb tr[hidden]{display:table-row}
+      .wb .cover{min-height:0;padding:12mm 0;break-after:auto}
+      .wb .print-contents{display:none}.wb .chapter+.chapter{break-before:auto;border-top:1px solid var(--line)}
+      .wb .chapter{padding-block:6mm}.wb h2,.wb h3{break-after:avoid}.wb .chapter h2{font-size:19px}
+      .wb th,.wb td{font-size:10.5px;padding:6px 5px}.wb table{margin-block:12px}
+      .wb .chapter p{font-size:12px;line-height:1.5}.wb .w-figure{margin:12px 0}
+    }
+  </style>
+</head>
+<body>
+  <header class="report-header">
+    <a class="brand-link" href="#report-cover" aria-label="OpenAny · Back to cover">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAGPUlEQVR4nO2bS2/TShiGPxfBolya8wvI2YHExRUCiQVqz5INlxUgFqT8gRrEhtVpxYIl6RYBbVdskE4X7JsKIUACNf0FDeoPOK56WfRmni+t2zixE9sZp0nVRxrP66TKzPfON/aM01iSMTnY3t4eotic2pZl5TzPy4tIXoJUeK/Cey66fOLECS1zLnCeGRbFOKdPn7apnlCGCUh1ajClTFUSkem1tTXVRjFmAAOd29zcfOJ5nsNpXrKhgiHFkydPTpMYLudtY1HagrhzGxsbo3TMIfgcL2UObbm0VTx16tQEPri8lJq2DCDVNc2LdCZH3XHUCCqHqTFNnQqLkhgGPU+6T3qeNyxdAEaUmBYjJENFEpLYgLNnz97b2dmZ9A5p1KPABLevr29kZWVlhtPYJDKAlJ/0PK8gXQxGFJkSz5CxiG1ALwTvgwlTmDCCbIlFaUl/f/9/VPcovcTM+vr6feqmtDSgl0a+njiZYFEi6eXgfTBhAhMcZCiRBujVnvW7pn7Pw57iftTdIdSAvfv8PKOf47TnIQtc1gmDYeuEUANI/VmvSxY5psCEElPhH2QAixKA4AsEP4k8cmDCCCZMSQ0BA0h93dEtekck9evBAJ0KfzMVXE6rBAzgfj8mIv9SjEPjsrq6igpCxnHsKOOsD8Zkj30DGPxMR79bDKAfgSzYN4COOAT/BpmaDx8+yNOnT1GN0HBXGKDQl2dcC4rIAwNI/0WqvKTk7du38vjxY1R4UDSayAD923Pnzgk7T87MQl/KGDCIFIuinbAZ/XlkKmqD9+EzOR5Ao9Wg6qn/O4XOcdxlYGBAtra2UGahP4O0U/YNKGLAKDIxFy5ckF+/fqEa4XM57kKDsQygUxyDcHkSrk8oc9CfCdpyfAN01WcjU3H9+nUplUpSD58pZ86cQVUbbGoADzOE5SoqHP/vTEF/qtPAwl19qPk/r7VFKxNoMNKAqPeUz58/y4MHD1Dm4aHqX5bJTY9t2/L161dUEDWBdkKD1NejRl6n19LSEiobdJNkcfUfE4OLn6hMSIpmRgcYVwNmEHcpxrhy5Yp8+/YNlQ69/ZGVqGxh6k1bOF0iRYc4N0raTKA/HDsDBsxpBiyi85IQ5g/H5ly7dk1mZ2dR8dCRT0vKjKmoAR4iMdxCOHYPaTPn2IBjA44N6K+IyHmKcW7fvi2fPn1CtYY7UXXF2GF+Z3Yb1OWrPh9ICv3h2Bn826DxhdCdO3fk48ePqHR0ygQMmFYDxsTgUjjtyNfTIRPGjW6GooJnilU3PWGboVu3bsmXL19QjWRtAou5+8a2ww8fPpT379+jgugjLQ2edAs1QIO8ceNG6IpRjcvywljdDlNrJ8o0dhWZikePHsm7d+9QQfzglWYGKJcvX5bv37+jgtCvTEygPwvcym3fgCINjSITc+nSJfnx4wcqSG3wCg02NUCJ+iz6ZtwE+jOBAY5vgE0j88hUvHjxQsbHx1G78FkNHabBlgYoFy9elJ8/f6IOqP8bE9CfQQwoW+gq3A0q0saC6Pnz5/Lq1StUeIdpMJYBSq0JYe+3C31ZIHgbKfsG0JDDyL1Bpubly5fy+vVrVCM0GtsA5ebNm209VGkGfXmGAUXkgQHcDPSrsQomDHBqHBpNZEBW0I9lvhrL882Yy+mBAQrTYEwMLopqoeGuMADCvxxVSIJMs+CwYRACo68EDFAYkQIGTCKPHBjQ/B8kfDChhAlDyCMDwc8R/LDUEWoAMyHPVChjwpGYCgSvqW+7cf9JSmEVZ2yTdNjopodvn2aQDUQaoDAVimTBKLJnYfQnSH0HGUpTAxRMmMKEJ8ieg+CnCb4gTWhpgML6YIbqLqVniBO8EssApZcyIW7wSmwDFEzo+msCwTed8/UkMkDRuwN7fc2GAU67BgJf7uvrK0Rd7aNIbICyt05QE4Y4PXQIfo77fCHsPt+KVAb4MCUKsvuzuUPJBgJfpnJI+SlJSVsGKGSDPlR16IzTKSNoa5m29IeTRRd4KTVtG+CDD7qTLNAxh9PzFOMQ+ALVFOk+Rdwuum2MGVALU8OmKsjuj6evUqdmL+iSEDipXqY2SiYG1EJi5NhTDFNsgsmLSB5T8tKYJb8ty6qISIX3K6zf9efzJQba5bXM+ANYj+C8rSQqKQAAAABJRU5ErkJggg==" width="20" height="20" alt="">
+      <span>Open<span class="brand-accent">Any</span></span>
+    </a>
+    <span class="page-descriptor">B2A Gateway</span>
+    <button class="print-button" id="print-report" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path>
+        <rect x="6" y="14" width="12" height="8" rx="1"></rect>
+      </svg>
+      <span class="label-en">Print / PDF</span><span class="label-zh">打印 / PDF</span>
+    </button>
+  </header>
+  <main id="report-cover">
+    <section class="cover" aria-labelledby="pangdonglai-private-label-changes-source-verification">
+      <div class="cover-content">
+        <h1 id="pangdonglai-private-label-changes-source-verification">Pangdonglai private-label changes · Source verification</h1>
+        <p class="cover-meta">Generated (UTC) <time datetime="2026-12-21">2026-12-21</time></p>
+      </div>
+      <div class="cover-bottom">
+        <a href="#executive-summary">Executive summary ↓</a>
+        <a href="https://openany.si" target="_blank" rel="noopener noreferrer">openany.si</a>
+      </div>
+    </section>
+    <section class="executive-summary" id="executive-summary">
+      <h2>Executive summary</h2>
+      <p>Cite Pear Video as the intermediary. Secure the dated supplier notice and original announcement before attributing the timing or reason for stopping production directly to the company. [S8]</p>
+    </section>
+    <div class="report-layout">
+      <aside class="report-sidebar">
+        <details class="contents" open>
+          <summary>In this report</summary>
+          <nav aria-label="In this report"><ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Earliest observation &amp; attribution</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Reported events vs. publication dates</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Claims under review</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Attribution and independent confirmation</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Attribution &amp; verification checklist</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Sources and scope</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source register</span></a></li></ol></nav>
+          <a class="back-cover" href="#report-cover">↑ Back to cover</a>
+        </details>
+      </aside>
+      <nav class="print-contents" aria-label="In this report">
+        <h2>In this report</h2>
+        <ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Earliest observation &amp; attribution</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Reported events vs. publication dates</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Claims under review</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Attribution and independent confirmation</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Attribution &amp; verification checklist</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Sources and scope</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source register</span></a></li></ol>
+      </nav>
+      <article class="report-body" id="report-body">
+        <section class="chapter" id="chapter-1">
+<header class="page-masthead"><a href="#report-cover" class="brand-link">OpenAny</a><span class="page-descriptor">Weibo</span></header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 01</span></div>
+<h2 id="earliest-observation-attribution">Earliest observation &#x26; attribution</h2>
+<p>2026-12-03 07:14:42 · 梨视频 <a href="https://weibo.com/6004281123/RubqZrdfd">5371937976485771</a> [S8]</p><p>No issuer statement was confirmed in this window. Attribute secondary accounts to the outlet. Do not use a report timestamp as the release time.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Date</th>
+<th>Rows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account candidates</td>
+<td>—</td>
+<td>5</td>
+<td>[S5]</td>
+</tr>
+<tr>
+<td>Account originals</td>
+<td>2026-12-02</td>
+<td>0</td>
+<td>[S6]</td>
+</tr>
+</tbody>
+</table></div><p>A matching name does not prove ownership. An empty result cannot rule out publication.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Beijing time</th>
+<th>Author</th>
+<th>Original</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-03 07:14:42</td>
+<td>梨视频</td>
+<td><a href="https://weibo.com/6004281123/RubqZrdfd">5371937976485771</a></td>
+<td>[S8]</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-2">
+<header class="page-masthead"><a href="#report-cover" class="brand-link">OpenAny</a><span class="page-descriptor">Weibo</span></header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 02</span></div>
+<h2 id="reported-events-vs-publication-dates">Reported events vs. publication dates</h2>
+<p>Dates below are quoted from the material. Verify each separately from the posting timestamp.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Date as cited</th>
+<th>Reported event</th>
+<th>Independent check</th>
+<th>Post</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026年3月</td>
+<td>Pear Video reports a decision to end private-label development for this category after a review. [S8]</td>
+<td>Check the category review and distinguish ending development from ending sales.</td>
+<td><a href="https://weibo.com/6004281123/RubqZrdfd">5371937976485771</a> · 2026年3月，根据自有品牌商品全生命周期管理及品类开发规划，对冷冻品类中的油炸食品进行评估…</td>
+</tr>
+<tr>
+<td>2026年8月</td>
+<td>The report describes notices to suppliers to phase out production. [S8]</td>
+<td>Confirm notice dates, item coverage and final production runs with suppliers.</td>
+<td><a href="https://weibo.com/6004281123/RubqZrdfd">5371937976485771</a> · 2026年8月，正式通知合作生产企业陆续停止自有品牌冷冻品类油炸系列产品的生产。 2026年…</td>
+</tr>
+<tr>
+<td>2026年11月</td>
+<td>The account describes branded replacements as existing stock ran out. [S8]</td>
+<td>Compare final deliveries of old items with first listings of replacements.</td>
+<td><a href="https://weibo.com/6004281123/RubqZrdfd">5371937976485771</a> · 2026年11月，为满足顾客需求、完善卖场商品结构，在原有自有品牌商品库存陆续销售完毕后，经…</td>
+</tr>
+<tr>
+<td>12月2日</td>
+<td>Pear Video dates the statement to this day. Its original release time remains unverified. [S8]</td>
+<td>Archive the original statement, timestamp and quoted versions.</td>
+<td><a href="https://weibo.com/6004281123/RubqZrdfd">5371937976485771</a> · 12月2日，胖东来发布关于“自有品牌商品调整”的情况说明： 近期，网络上出现大量关于“胖东来…</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-3">
+<header class="page-masthead"><a href="#report-cover" class="brand-link">OpenAny</a><span class="page-descriptor">Weibo</span></header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 03</span></div>
+<h2 id="claims-under-review">Claims under review</h2>
+<div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Unresolved</th>
+<th>Check next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>City Channel describes two chicken products in packaging without the DL mark. [S4]</td>
+<td>A label change alone cannot establish a new recipe, supplier or product code.</td>
+<td>Compare both packages, barcodes and manufacturers.</td>
+</tr>
+<tr>
+<td>Reports attribute the frozen-food decision to a review preceding the new rule. [S4] [S8]</td>
+<td>Publication dates alone cannot establish motive.</td>
+<td>Request dated supplier notices and the original statement.</td>
+</tr>
+</tbody>
+</table></div><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Author</th>
+<th>Excerpt in the original language</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>都市频道</td>
+<td>“【 胖东来深夜回应产品取消自营标志 】 胖东来辟谣取消自营标志与新规有关 近日，多位网友在社交平台发布视频作品，称多款胖东来热销的DL自营产品，近期上新后换了包装，原有的DL标志被取消了。如胖东来此前热销的DL黑椒鸡块、DL鸡米花等…”</td>
+<td><a href="https://weibo.com/1630423295/Ruco470Rs">5371974601671610</a> [S4]</td>
+</tr>
+<tr>
+<td>梨视频</td>
+<td>“【 胖东来自有品牌商品调整情况说明 】 胖东来回应多款产品取消自营 12月2日，胖东来发布关于“自有品牌商品调整”的情况说明： 近期，网络上出现大量关于“胖东来自有品牌取消DL标志、悄悄下架多款产品”的言论，并将个别产品停售与12月1…”</td>
+<td><a href="https://weibo.com/6004281123/RubqZrdfd">5371937976485771</a> [S8]</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-4">
+<header class="page-masthead"><a href="#report-cover" class="brand-link">OpenAny</a><span class="page-descriptor">Weibo</span></header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 04</span></div>
+<h2 id="attribution-and-independent-confirmation">Attribution and independent confirmation</h2>
+<p>One early example per distinct text. Compare bylines and quoted language before treating accounts as independent.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Outlet</th>
+<th>Original wording</th>
+<th>Post</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-03 07:14:42</td>
+<td>梨视频</td>
+<td>“【 胖东来自有品牌商品调整情况说明 】 胖东来回应多款产品取消自营 12月2日，胖东来发布关于“自有品牌商品调整”的情况说明： 近期，网络上出现大量关于“胖东来自有品牌取消DL标志、悄悄下架多款产品”的言论，并将个别产品停售与12月1…”</td>
+<td><a href="https://weibo.com/6004281123/RubqZrdfd">5371937976485771</a> [S8]</td>
+</tr>
+<tr>
+<td>2026-12-03 08:26</td>
+<td>大象新闻</td>
+<td>“胖东来回应自有品牌调整与新规无关 【胖东来发布情况说明：自有品牌冷冻油炸食品调整，和食品新规无关】 胖东来回应取消DL标志 2026年12月2日，胖东来商贸集团有限公司发布《关于“自有品牌商品调整”的情况说明》，针对网络上流传的“胖…”</td>
+<td><a href="https://weibo.com/7308140398/RubUcxCNw">5371956088013966</a> [S2]</td>
+</tr>
+<tr>
+<td>2026-12-03 09:15</td>
+<td>极目新闻</td>
+<td>“胖东来回应自有品牌取消DL标志 【胖东来深夜回应“自有品牌取消DL标志”：系商品的正常退出与引进，与近期施行的新规无关】 自有品牌取消DL标志胖东来发声 胖东来辟谣DL标志取消与新规有关 12月2日深夜，胖东来发布关于“自有品牌商…”</td>
+<td><a href="https://weibo.com/1720962692/RucecqKPJ">5371968486376559</a> [S4]</td>
+</tr>
+<tr>
+<td>2026-12-03 09:40:14</td>
+<td>都市频道</td>
+<td>“【 胖东来深夜回应产品取消自营标志 】 胖东来辟谣取消自营标志与新规有关 近日，多位网友在社交平台发布视频作品，称多款胖东来热销的DL自营产品，近期上新后换了包装，原有的DL标志被取消了。如胖东来此前热销的DL黑椒鸡块、DL鸡米花等…”</td>
+<td><a href="https://weibo.com/1630423295/Ruco470Rs">5371974601671610</a> [S4]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:11</td>
+<td>大河财立方</td>
+<td>“胖东来自有品牌调整说明 【胖东来就自有品牌商品调整发布情况说明】近期，网络上出现大量关于“胖东来自有品牌取消DL标志、悄悄下架多款产品”的言论，并将个别产品停售与12月1日起施行的《食品委托生产监督管理办法》相关联。对此，12月2…”</td>
+<td><a href="https://weibo.com/6365990425/RucAQ3hvV">5371982520782311</a> [S4]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:22</td>
+<td>界面新闻</td>
+<td>“胖东来回应自有品牌商品调整 【胖东来就自有品牌商品调整发布情况说明】 胖东来发布自有品牌商品调整说明 近期，网络上出现大量关于“胖东来自有品牌取消DL标志、悄悄下架多款产品”的言论，并将个别产品停售与12月1日起施行的《食品委托生产…”</td>
+<td><a href="https://weibo.com/5182171545/RucFa3WB5">5371985200940235</a> [S4]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:26:07</td>
+<td>红星资本局</td>
+<td>“【 胖东来回应取消自营标志 】近期，网络上出现大量关于“胖东来自有品牌取消DL标志、悄悄下架多款产品”的言论，并将个别产品停售与12月1日起施行的《食品委托生产监督管理办法》相关联。 胖东来发布自有品牌商品调整情况说明 对此，12…”</td>
+<td><a href="https://weibo.com/7399555658/RucGGxQMT">5371986148067743</a> [S4]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:28:57</td>
+<td>陕西广播电视报</td>
+<td>“【 胖东来发布自有品牌调整情况说明 】 胖东来称自有品牌调整与新规无关 ​​​​12月2日晚，胖东来官方账号发布关于“自有品牌商品调整”的情况说明。说明称2026年3月胖东来确定停止对冷冻品类中油炸食品自有品牌开发，8月已正式通知生…”</td>
+<td><a href="https://weibo.com/7472681405/RucHPF4S4">5371986859790176</a> [S7]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:29</td>
+<td>七略视频</td>
+<td>“【 胖东来回应部分自营商品取消DL标志 ， 胖东来称取消自营标志与新规无关 】12月2日晚，胖东来官方账号发布关于“自有品牌商品调整”的情况说明。说明称2026年3月胖东来确定停止对冷冻品类中油炸食品自有品牌开发，8月已正式通知生产企…”</td>
+<td><a href="https://weibo.com/6514349194/RucHZfg3F">5371986953636651</a> [S4]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:40</td>
+<td>五环短视频</td>
+<td>“【 胖东来回应自有品牌取消DL标志 】据极目新闻，12月2日深夜，胖东来发布情况说明，回应“自有品牌取消DL标志、悄悄下架多款产品”的传言。胖东来明确：相关调整属于自有品牌商品的正常退出及品牌商品的正常引进，与12月1日起施行的《食品…”</td>
+<td><a href="https://weibo.com/6715252094/RucMBe75x">5371989813363843</a> [S1]</td>
+</tr>
+</tbody>
+</table></div><p>Distinct texts shown · 10 / 13</p>
+</section>
+<section class="chapter" id="chapter-5">
+<header class="page-masthead"><a href="#report-cover" class="brand-link">OpenAny</a><span class="page-descriptor">Weibo</span></header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 05</span></div>
+<h2 id="attribution-verification-checklist">Attribution &#x26; verification checklist</h2>
+<p>No issuer statement was confirmed in this window. Attribute secondary accounts to the outlet. Do not use a report timestamp as the release time.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Owner</th>
+<th>Impact &#x26; basis</th>
+<th>Next step</th>
+<th>Review trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before citation · Verification editor</td>
+<td>High · Secondary evidence</td>
+<td>Use Pear Video as a lead. Obtain the dated link from the publisher and archive the original version. [S8]</td>
+<td>If an earlier original appears, reset the earliest verified point and recheck quotations.</td>
+</tr>
+<tr>
+<td>Before press deadline · Communications and legal</td>
+<td>Medium · Secondary evidence</td>
+<td>Obtain the original statement and supplier notice. Until then, describe the scope and the next update condition. [S8] [S1]</td>
+<td>Pause explanations of motive if dates conflict with the reported chronology.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-6">
+<header class="page-masthead"><a href="#report-cover" class="brand-link">OpenAny</a><span class="page-descriptor">Weibo</span></header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 06</span></div>
+<h2 id="sources-and-scope">Sources and scope</h2>
+<p>This report reuses the original investigation. No new observations were collected.</p><p>Beijing time, exclusive end. All counts refer to retrieved records only. 2026-12-03 07:00 – 2026-12-03 12:00</p><p>Records are deduplicated by type and native ID. Matching views about the same target count once. Check comments on the parent post.</p><p>Excluded 1 · Outside window 3 · Undated 0</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Scope</th>
+<th>Rows</th>
+<th>Collected UTC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Window search</td>
+<td>10</td>
+<td>2026-12-17 09:24</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Early coverage</td>
+<td>10</td>
+<td>2026-12-17 09:24</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Supplementary search</td>
+<td>10</td>
+<td>2026-12-17 09:24</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Ranked coverage</td>
+<td>10</td>
+<td>2026-12-17 09:25</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Account candidates</td>
+<td>5</td>
+<td>2026-12-17 09:25</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Candidate account originals</td>
+<td>0</td>
+<td>2026-12-17 09:25</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Shaanxi Radio and TV News</td>
+<td>1</td>
+<td>2026-12-17 09:25</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>Pear Video</td>
+<td>1</td>
+<td>2026-12-17 09:25</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>City Channel reposts</td>
+<td>20</td>
+<td>2026-12-17 09:25</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>Red Star Capital reposts</td>
+<td>8</td>
+<td>2026-12-17 09:25</td>
+</tr>
+</tbody>
+</table></div><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Published</th>
+<th>Author</th>
+<th>Weibo original</th>
+<th>Excerpt</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-03 07:14:42</td>
+<td>梨视频</td>
+<td><a href="https://weibo.com/6004281123/RubqZrdfd">5371937976485771</a></td>
+<td>【 胖东来自有品牌商品调整情况说明 】 胖东来回应多款产品取消自营 12月2日，胖东来发布关于“自有品牌商品调整”的情况说明： 近期，网络上出现大量关于“胖东来自有品牌取…</td>
+<td>[S8]</td>
+</tr>
+<tr>
+<td>2026-12-03 07:21</td>
+<td>一手Video</td>
+<td><a href="https://weibo.com/5943595658/RubtREecp">5371939759587705</a></td>
+<td>【 胖东来自有品牌商品调整情况说明 】 胖东来回应多款产品取消自营 12月2日，胖东来发布关于“自有品牌商品调整”的情况说明：近期，网络上出现大量关于“胖东来自有品牌取消…</td>
+<td>[S2]</td>
+</tr>
+<tr>
+<td>2026-12-03 07:21</td>
+<td>朝九晚五Video</td>
+<td><a href="https://weibo.com/6254784663/RubtRnJkJ">5371939755655809</a></td>
+<td>【 胖东来自有品牌商品调整情况说明 】 胖东来回应多款产品取消自营 12月2日，胖东来发布关于“自有品牌商品调整”的情况说明：近期，网络上出现大量关于“胖东来自有品牌取消…</td>
+<td>[S2]</td>
+</tr>
+<tr>
+<td>2026-12-03 07:21</td>
+<td>时差视频</td>
+<td><a href="https://weibo.com/6002842109/RubtRdQ4g">5371939753298416</a></td>
+<td>【 胖东来自有品牌商品调整情况说明 】 胖东来回应多款产品取消自营 12月2日，胖东来发布关于“自有品牌商品调整”的情况说明：近期，网络上出现大量关于“胖东来自有品牌取消…</td>
+<td>[S2]</td>
+</tr>
+<tr>
+<td>2026-12-03 07:21</td>
+<td>财识App</td>
+<td><a href="https://weibo.com/5985174762/RubtRdPM4">5371939753297288</a></td>
+<td>【 胖东来自有品牌商品调整情况说明 】 胖东来回应多款产品取消自营 12月2日，胖东来发布关于“自有品牌商品调整”的情况说明：近期，网络上出现大量关于“胖东来自有品牌取消…</td>
+<td>[S2]</td>
+</tr>
+<tr>
+<td>2026-12-03 07:21</td>
+<td>老板联播</td>
+<td><a href="https://weibo.com/5994003317/RubtR0DKt">5371939750152797</a></td>
+<td>【 胖东来自有品牌商品调整情况说明 】 胖东来回应多款产品取消自营 12月2日，胖东来发布关于“自有品牌商品调整”的情况说明：近期，网络上出现大量关于“胖东来自有品牌取消…</td>
+<td>[S4]</td>
+</tr>
+<tr>
+<td>2026-12-03 08:26</td>
+<td>大象新闻</td>
+<td><a href="https://weibo.com/7308140398/RubUcxCNw">5371956088013966</a></td>
+<td>胖东来回应自有品牌调整与新规无关 【胖东来发布情况说明：自有品牌冷冻油炸食品调整，和食品新规无关】 胖东来回应取消DL标志 2026年12月2日，胖东来商贸集团有限公司…</td>
+<td>[S2]</td>
+</tr>
+<tr>
+<td>2026-12-03 08:34</td>
+<td>大象文娱</td>
+<td><a href="https://weibo.com/2027773605/RubXxx9QD">5371958157902683</a></td>
+<td>胖东来回应自有品牌调整与新规无关 【胖东来发布情况说明：自有品牌冷冻油炸食品调整，和食品新规无关】 胖东来回应取消DL标志 2026年12月2日，胖东来商贸集团有限公司…</td>
+<td>[S2]</td>
+</tr>
+<tr>
+<td>2026-12-03 08:34</td>
+<td>河南之声</td>
+<td><a href="https://weibo.com/1688864597/RubXvBT4S">5371958139029858</a></td>
+<td>胖东来回应自有品牌调整与新规无关 【胖东来发布情况说明：自有品牌冷冻油炸食品调整，和食品新规无关】 胖东来回应取消DL标志 2026年12月2日，胖东来商贸集团有限公司…</td>
+<td>[S2]</td>
+</tr>
+<tr>
+<td>2026-12-03 08:34</td>
+<td>猛犸新闻</td>
+<td><a href="https://weibo.com/1672519561/RubXsCmxb">5371958109143089</a></td>
+<td>胖东来回应自有品牌调整与新规无关 【胖东来发布情况说明：自有品牌冷冻油炸食品调整，和食品新规无关】 胖东来回应取消DL标志 2026年12月2日，胖东来商贸集团有限公司…</td>
+<td>[S2]</td>
+</tr>
+<tr>
+<td>2026-12-03 08:34</td>
+<td>大象视频</td>
+<td><a href="https://weibo.com/6560653260/RubXrdepR">5371958093153683</a></td>
+<td>胖东来回应自有品牌调整与新规无关 【胖东来发布情况说明：自有品牌冷冻油炸食品调整，和食品新规无关】 胖东来回应取消DL标志 2026年12月2日，胖东来商贸集团有限公司…</td>
+<td>[S2]</td>
+</tr>
+<tr>
+<td>2026-12-03 09:15</td>
+<td>极目新闻</td>
+<td><a href="https://weibo.com/1720962692/RucecqKPJ">5371968486376559</a></td>
+<td>胖东来回应自有品牌取消DL标志 【胖东来深夜回应“自有品牌取消DL标志”：系商品的正常退出与引进，与近期施行的新规无关】 自有品牌取消DL标志胖东来发声 胖东来辟谣D…</td>
+<td>[S4]</td>
+</tr>
+<tr>
+<td>2026-12-03 09:40:14</td>
+<td>都市频道</td>
+<td><a href="https://weibo.com/1630423295/Ruco470Rs">5371974601671610</a></td>
+<td>【 胖东来深夜回应产品取消自营标志 】 胖东来辟谣取消自营标志与新规有关 近日，多位网友在社交平台发布视频作品，称多款胖东来热销的DL自营产品，近期上新后换了包装，原有…</td>
+<td>[S4]</td>
+</tr>
+<tr>
+<td>2026-12-03 09:49</td>
+<td>都市报道</td>
+<td><a href="https://weibo.com/1708877153/RucrJ4q0y">5371976871053290</a></td>
+<td>【 胖东来深夜回应产品取消自营标志 】 胖东来辟谣取消自营标志与新规有关 近日，多位网友在社交平台发布视频作品，称多款胖东来热销的DL自营产品，近期上新后换了包装，原有…</td>
+<td>[S4]</td>
+</tr>
+<tr>
+<td>2026-12-03 09:52:23</td>
+<td>辈辈96903</td>
+<td><a href="https://weibo.com/7085388794/RucsZyIbo">5371977658272994</a></td>
+<td>胖东来深夜回应产品取消自营标志 胖东来辟谣取消自营标志与新规有关</td>
+<td>[S9]</td>
+</tr>
+<tr>
+<td>2026-12-03 09:53:03</td>
+<td>CityYK</td>
+<td><a href="https://weibo.com/1619833372/RuctgkXiz">5371977824994507</a></td>
+<td>胖东来深夜回应产品取消自营标志 胖东来辟谣取消自营标志与新规有关</td>
+<td>[S9]</td>
+</tr>
+<tr>
+<td>2026-12-03 09:53:25</td>
+<td>今晚吃几个菜</td>
+<td><a href="https://weibo.com/7642653727/RuctpvBy2">5371977917532506</a></td>
+<td>胖东来深夜回应产品取消自营标志 胖东来辟谣取消自营标志与新规有关</td>
+<td>[S9]</td>
+</tr>
+<tr>
+<td>2026-12-03 09:53:49</td>
+<td>去吃烧烤吧</td>
+<td><a href="https://weibo.com/6835346332/Ructzxiaa">5371978017934646</a></td>
+<td>胖东来深夜回应产品取消自营标志 胖东来辟谣取消自营标志与新规有关</td>
+<td>[S9]</td>
+</tr>
+<tr>
+<td>2026-12-03 09:54:49</td>
+<td>立志拯救世界的少年</td>
+<td><a href="https://weibo.com/6820265621/RuctYEf5a">5371978269591100</a></td>
+<td>胖东来深夜回应产品取消自营标志 胖东来辟谣取消自营标志与新规有关</td>
+<td>[S9]</td>
+</tr>
+<tr>
+<td>2026-12-03 09:56:38</td>
+<td>原来是好看的花花呀</td>
+<td><a href="https://weibo.com/2417709221/RucuIspNv">5371978726772353</a></td>
+<td>胖东来深夜回应产品取消自营标志 胖东来辟谣取消自营标志与新规有关</td>
+<td>[S9]</td>
+</tr>
+<tr>
+<td>2026-12-03 09:59:40</td>
+<td>蕾蕾多被占用</td>
+<td><a href="https://weibo.com/6064838447/RucvX0yVV">5371979490134287</a></td>
+<td>胖东来深夜回应产品取消自营标志 胖东来辟谣取消自营标志与新规有关</td>
+<td>[S9]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:00:28</td>
+<td>绿茵火焰1983</td>
+<td><a href="https://weibo.com/5856865617/RucwhcJow">5371979693034436</a></td>
+<td>胖东来深夜回应产品取消自营标志 胖东来辟谣取消自营标志与新规有关</td>
+<td>[S9]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:01:45</td>
+<td>麦小小麦小小</td>
+<td><a href="https://weibo.com/2083039137/RucwNmYiG">5371980015475014</a></td>
+<td>胖东来深夜回应产品取消自营标志 胖东来辟谣取消自营标志与新规有关</td>
+<td>[S9]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:02:32</td>
+<td>瑞瑞瑞的洁</td>
+<td><a href="https://weibo.com/7568984173/Rucx7tC6m">5371980217057978</a></td>
+<td>胖东来深夜回应产品取消自营标志 胖东来辟谣取消自营标志与新规有关</td>
+<td>[S9]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:11</td>
+<td>大河财立方</td>
+<td><a href="https://weibo.com/6365990425/RucAQ3hvV">5371982520782311</a></td>
+<td>胖东来自有品牌调整说明 【胖东来就自有品牌商品调整发布情况说明】近期，网络上出现大量关于“胖东来自有品牌取消DL标志、悄悄下架多款产品”的言论，并将个别产品停售与12…</td>
+<td>[S4]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:22</td>
+<td>界面新闻</td>
+<td><a href="https://weibo.com/5182171545/RucFa3WB5">5371985200940235</a></td>
+<td>胖东来回应自有品牌商品调整 【胖东来就自有品牌商品调整发布情况说明】 胖东来发布自有品牌商品调整说明 近期，网络上出现大量关于“胖东来自有品牌取消DL标志、悄悄下架多款…</td>
+<td>[S4]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:26:07</td>
+<td>红星资本局</td>
+<td><a href="https://weibo.com/7399555658/RucGGxQMT">5371986148067743</a></td>
+<td>【 胖东来回应取消自营标志 】近期，网络上出现大量关于“胖东来自有品牌取消DL标志、悄悄下架多款产品”的言论，并将个别产品停售与12月1日起施行的《食品委托生产监督管理…</td>
+<td>[S4]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:28:57</td>
+<td>陕西广播电视报</td>
+<td><a href="https://weibo.com/7472681405/RucHPF4S4">5371986859790176</a></td>
+<td>【 胖东来发布自有品牌调整情况说明 】 胖东来称自有品牌调整与新规无关 ​​​​12月2日晚，胖东来官方账号发布关于“自有品牌商品调整”的情况说明。说明称2026年3月…</td>
+<td>[S7]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:29</td>
+<td>七略视频</td>
+<td><a href="https://weibo.com/6514349194/RucHZfg3F">5371986953636651</a></td>
+<td>【 胖东来回应部分自营商品取消DL标志 ， 胖东来称取消自营标志与新规无关 】12月2日晚，胖东来官方账号发布关于“自有品牌商品调整”的情况说明。说明称2026年3月胖东…</td>
+<td>[S4]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:35</td>
+<td>1品酒</td>
+<td><a href="https://weibo.com/6506787619/RucKlvfYN">5371988417449597</a></td>
+<td>【 胖东来回应取消自营标志 】近期，网络上出现大量关于“胖东来自有品牌取消DL标志、悄悄下架多款产品”的言论，并将个别产品停售与12月1日起施行的《食品委托生产监督管理…</td>
+<td>[S1]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:35</td>
+<td>成都商报时尚商业</td>
+<td><a href="https://weibo.com/1896114354/RucKlt3xv">5371988416925121</a></td>
+<td>【 胖东来回应取消自营标志 】近期，网络上出现大量关于“胖东来自有品牌取消DL标志、悄悄下架多款产品”的言论，并将个别产品停售与12月1日起施行的《食品委托生产监督管理…</td>
+<td>[S1]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:35</td>
+<td>红星资本局视频</td>
+<td><a href="https://weibo.com/7893641547/RucKlnxV6">5371988415611936</a></td>
+<td>【 胖东来回应取消自营标志 】近期，网络上出现大量关于“胖东来自有品牌取消DL标志、悄悄下架多款产品”的言论，并将个别产品停售与12月1日起施行的《食品委托生产监督管理…</td>
+<td>[S1]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:35</td>
+<td>成都商报汽车</td>
+<td><a href="https://weibo.com/1934951471/RucKlfRfY">5371988413779642</a></td>
+<td>【 胖东来回应取消自营标志 】近期，网络上出现大量关于“胖东来自有品牌取消DL标志、悄悄下架多款产品”的言论，并将个别产品停售与12月1日起施行的《食品委托生产监督管理…</td>
+<td>[S1]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:35</td>
+<td>星妹儿帮帮忙</td>
+<td><a href="https://weibo.com/7577335075/RucKlfQRp">5371988413778119</a></td>
+<td>【 胖东来回应取消自营标志 】近期，网络上出现大量关于“胖东来自有品牌取消DL标志、悄悄下架多款产品”的言论，并将个别产品停售与12月1日起施行的《食品委托生产监督管理…</td>
+<td>[S1]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:36:11</td>
+<td>CH特顺发</td>
+<td><a href="https://weibo.com/3580148987/RucKMmtGN">5371988685357345</a></td>
+<td>转发微博</td>
+<td>[S11]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:40</td>
+<td>五环短视频</td>
+<td><a href="https://weibo.com/6715252094/RucMBe75x">5371989813363843</a></td>
+<td>【 胖东来回应自有品牌取消DL标志 】据极目新闻，12月2日深夜，胖东来发布情况说明，回应“自有品牌取消DL标志、悄悄下架多款产品”的传言。胖东来明确：相关调整属于自有品…</td>
+<td>[S1]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:42</td>
+<td>河南广播电视台</td>
+<td><a href="https://weibo.com/6426290707/RucN9uCCz">5371990157298303</a></td>
+<td>胖东来把这件事讲清楚了。12 月 2 日，胖东来商贸集团发布《关于“自有品牌商品调整”的情况说明》，回应网传“取消 DL 标志、下架多款自有产品”，并澄清这次调整与 12…</td>
+<td>[S1]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:50</td>
+<td>第1眼视频</td>
+<td><a href="https://weibo.com/7096189920/RucQLz6vV">5371992398366523</a></td>
+<td>胖东来回应部分产品取消DL标志 【胖东来自有品牌冷冻油炸产品停产！回应称系正常优化商品结构】 胖东来停产自有冷冻油炸产品 近日，不少网友注意到“胖东来自有品牌取消DL标…</td>
+<td>[S1]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:52</td>
+<td>奇点财经</td>
+<td><a href="https://weibo.com/5821241824/RucRghZP5">5371992704289227</a></td>
+<td>【 胖东来回应部分自营商品取消DL标志 ， 胖东来称取消自营标志与新规无关 】12月2日晚，胖东来官方账号发布关于“自有品牌商品调整”的情况说明。说明称2026年3月胖东…</td>
+<td>[S1]</td>
+</tr>
+<tr>
+<td>2026-12-03 10:54</td>
+<td>经济参考报</td>
+<td><a href="https://weibo.com/1855514017/RucSa09Vc">5371993260038142</a></td>
+<td>【胖东来就自有品牌商品调整发布情况说明】近期，网络上出现大量关于“胖东来自有品牌取消DL标志、悄悄下架多款产品”的言论，并将个别产品停售与12月1日起施行的《食品委托生产…</td>
+<td>[S1]</td>
+</tr>
+</tbody>
+</table></div><pre><code class="language-weibo">eyJzdHlsZSI6Im1pbmltYWwiLCJwcmlvcml0aWVzIjpbImhpZ2giLCJtZWRpdW0iXSwiZGVjaXNpb25zIjpbWyJGaXJzdCBhY3Rpb24iLCJCZWZvcmUgY2l0YXRpb24gwrcgVmVyaWZpY2F0aW9uIGVkaXRvciDCtyBVc2UgUGVhciBWaWRlbyBhcyBhIGxlYWQuIE9idGFpbiB0aGUgZGF0ZWQgbGluayBmcm9tIHRoZSBwdWJsaXNoZXIgYW5kIGFyY2hpdmUgdGhlIG9yaWdpbmFsIHZlcnNpb24uIFtTOF0iXSxbIkVzY2FsYXRlIHdoZW4iLCJJZiBhbiBlYXJsaWVyIG9yaWdpbmFsIGFwcGVhcnMsIHJlc2V0IHRoZSBlYXJsaWVzdCB2ZXJpZmllZCBwb2ludCBhbmQgcmVjaGVjayBxdW90YXRpb25zLiJdLFsiRXZpZGVuY2UgbGltaXQiLCJBIGxhYmVsIGNoYW5nZSBhbG9uZSBjYW5ub3QgZXN0YWJsaXNoIGEgbmV3IHJlY2lwZSwgc3VwcGxpZXIgb3IgcHJvZHVjdCBjb2RlLiJdXSwiZmlsdGVycyI6WyJUNCIsIlQ0IiwiVDQiLCJUNCIsIlQ0IiwiVDQiLCJUMyIsIlQzIiwiVDMiLCJUMyIsIlQzIiwiIiwiVDUiLCJUNSIsIlQ2IiwiVDYiLCJUNiIsIlQ2IiwiVDYiLCJUNiIsIlQ2IiwiVDYiLCJUNiIsIlQ2IiwiIiwiIiwiVDIiLCIiLCJUMSIsIlQyIiwiVDIiLCJUMiIsIlQyIiwiVDIiLCIiLCIiLCIiLCIiLCJUMSIsIiJdLCJtZXRyaWNzIjpbWyJQb3N0cyIsNDBdLFsiUmVwb3J0cyIsMjldLFsiTWF0Y2hpbmcgY29weSIsMjFdLFsiU3RhdGVtZW50cyAmIGNvcnJlY3Rpb25zIiwwXV0sImNoYXJ0cyI6W3siaWQiOiJjbGFpbXMiLCJ0aXRsZSI6IlNoYXJlZCB3b3JkaW5nIGFjcm9zcyByZXBvcnRzIiwicm93cyI6W1siTWF0Y2hpbmcgY29weSIsMjFdLFsiVW5tYXRjaGVkIGNvcHkiLDhdXSwia2luZCI6ImJhciJ9LHsiaWQiOiJhdHRyaWJ1dGlvbiIsInRpdGxlIjoiRXZpZGVuY2UgYXZhaWxhYmxlIGZvciBhdHRyaWJ1dGlvbiIsInJvd3MiOltbIlJlcG9ydHMiLDI5XSxbIkRpc3RpbmN0IHRleHRzIiwxM10sWyJTdGF0ZW1lbnRzIG9yIGNvcnJlY3Rpb25zIiwwXV0sImtpbmQiOiJiYXIifV0sInBhdGhzIjpbXSwid2luZG93IjoiMjAyNi0xMi0wMyAwNzowMCDigJMgMjAyNi0xMi0wMyAxMjowMCIsInNlY3Rpb25zIjpbInNvdXJjZSIsImNvbnRleHQiLCJjbGFpbXMiLCJhdHRyaWJ1dGlvbiIsInZlcmlmaWNhdGlvbiIsInJlZ2lzdGVyIl0sImFydCI6bnVsbH0=
+</code></pre>
+</section>
+      </article>
+      <section class="source-register" id="source-register">
+        <header class="page-masthead">
+          <a class="brand-link" href="#report-cover" aria-label="OpenAny · Back to cover">OpenAny</a>
+          <span class="page-descriptor">B2A Gateway</span>
+        </header>
+        <div class="chapter-kicker" aria-hidden="true"><span class="chapter-number"><span class="label-en">Appendix</span><span class="label-zh">附录</span></span></div>
+        <h2>Source register</h2>
+        <ol><li><a href="https://weibo.com/6004281123/RubqZrdfd">5371937976485771</a></li>
+<li><a href="https://weibo.com/1630423295/Ruco470Rs">5371974601671610</a></li>
+<li><a href="https://weibo.com/7308140398/RubUcxCNw">5371956088013966</a></li>
+<li><a href="https://weibo.com/1720962692/RucecqKPJ">5371968486376559</a></li>
+<li><a href="https://weibo.com/6365990425/RucAQ3hvV">5371982520782311</a></li>
+<li><a href="https://weibo.com/5182171545/RucFa3WB5">5371985200940235</a></li>
+<li><a href="https://weibo.com/7399555658/RucGGxQMT">5371986148067743</a></li>
+<li><a href="https://weibo.com/7472681405/RucHPF4S4">5371986859790176</a></li>
+<li><a href="https://weibo.com/6514349194/RucHZfg3F">5371986953636651</a></li>
+<li><a href="https://weibo.com/6715252094/RucMBe75x">5371989813363843</a></li>
+<li><a href="https://weibo.com/5943595658/RubtREecp">5371939759587705</a></li>
+<li><a href="https://weibo.com/6254784663/RubtRnJkJ">5371939755655809</a></li>
+<li><a href="https://weibo.com/6002842109/RubtRdQ4g">5371939753298416</a></li>
+<li><a href="https://weibo.com/5985174762/RubtRdPM4">5371939753297288</a></li>
+<li><a href="https://weibo.com/5994003317/RubtR0DKt">5371939750152797</a></li>
+<li><a href="https://weibo.com/2027773605/RubXxx9QD">5371958157902683</a></li>
+<li><a href="https://weibo.com/1688864597/RubXvBT4S">5371958139029858</a></li>
+<li><a href="https://weibo.com/1672519561/RubXsCmxb">5371958109143089</a></li>
+<li><a href="https://weibo.com/6560653260/RubXrdepR">5371958093153683</a></li>
+<li><a href="https://weibo.com/1708877153/RucrJ4q0y">5371976871053290</a></li>
+<li><a href="https://weibo.com/7085388794/RucsZyIbo">5371977658272994</a></li>
+<li><a href="https://weibo.com/1619833372/RuctgkXiz">5371977824994507</a></li>
+<li><a href="https://weibo.com/7642653727/RuctpvBy2">5371977917532506</a></li>
+<li><a href="https://weibo.com/6835346332/Ructzxiaa">5371978017934646</a></li>
+<li><a href="https://weibo.com/6820265621/RuctYEf5a">5371978269591100</a></li>
+<li><a href="https://weibo.com/2417709221/RucuIspNv">5371978726772353</a></li>
+<li><a href="https://weibo.com/6064838447/RucvX0yVV">5371979490134287</a></li>
+<li><a href="https://weibo.com/5856865617/RucwhcJow">5371979693034436</a></li>
+<li><a href="https://weibo.com/2083039137/RucwNmYiG">5371980015475014</a></li>
+<li><a href="https://weibo.com/7568984173/Rucx7tC6m">5371980217057978</a></li>
+<li><a href="https://weibo.com/6506787619/RucKlvfYN">5371988417449597</a></li>
+<li><a href="https://weibo.com/1896114354/RucKlt3xv">5371988416925121</a></li>
+<li><a href="https://weibo.com/7893641547/RucKlnxV6">5371988415611936</a></li>
+<li><a href="https://weibo.com/1934951471/RucKlfRfY">5371988413779642</a></li>
+<li><a href="https://weibo.com/7577335075/RucKlfQRp">5371988413778119</a></li>
+<li><a href="https://weibo.com/3580148987/RucKMmtGN">5371988685357345</a></li>
+<li><a href="https://weibo.com/6426290707/RucN9uCCz">5371990157298303</a></li>
+<li><a href="https://weibo.com/7096189920/RucQLz6vV">5371992398366523</a></li>
+<li><a href="https://weibo.com/5821241824/RucRghZP5">5371992704289227</a></li>
+<li><a href="https://weibo.com/1855514017/RucSa09Vc">5371993260038142</a></li></ol>
+      </section>
+    </div>
+    <section class="closing-page" id="closing-page" aria-labelledby="closing-title" lang="en">
+      <div class="closing-content">
+        <h2 id="closing-title">About OpenAny</h2>
+        <p>Give your agent access to models, data APIs, and tools to get real work done.</p>
+        <p class="closing-value">More capabilities. One key. Pay per use. No subscriptions.</p>
+        <p>One API key. One shared balance. Connect via MCP or REST.</p>
+        <ul class="closing-capabilities" aria-label="OpenAny capabilities">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z M9 13a4.5 4.5 0 0 0 3-4 M12 13h4m-4 5h6a2 2 0 0 1 2 2v1M12 8h8m-4 0V5a2 2 0 0 1 2-2"/></svg>Models</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1m8 0h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>Data APIs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Tools</li>
+        </ul>
+        <nav class="closing-links" aria-label="Explore OpenAny">
+          <a href="https://openany.si/">openany.si <span aria-hidden="true">↗</span></a>
+          <a href="https://openany.si/market/">Explore Market <span aria-hidden="true">→</span></a>
+          <a href="https://openany.si/docs/">Read Docs <span aria-hidden="true">→</span></a>
+        </nav>
+        <div class="closing-handoff">
+          <div>
+            <span class="closing-handoff-label">Give this to your agent</span>
+            <code id="openany-agent-instruction">Read https://openany.si/SKILL.md and connect OpenAny.</code>
+          </div>
+          <button class="print-button closing-copy" type="button" aria-label="Copy OpenAny agent instruction">Copy</button>
+        </div>
+        <p class="closing-contact">Questions? <a href="mailto:team@openany.si">team@openany.si</a> <span class="closing-copy-status" role="status"></span></p>
+      </div>
+    </section>
+  </main>
+  <footer class="report-footer"><span>Pangdonglai private-label changes · Source verification</span><a href="#report-cover">Back to cover ↑</a></footer>
+  <script>
+    const contents = document.querySelector('.contents');
+    const nav = contents.querySelector('nav');
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    let activeLink;
+    const syncCurrentChapter = () => {
+      const current = links.findLast((link) => document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top <= 160);
+      if (current === activeLink) return;
+      activeLink?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current', 'location');
+      activeLink = current;
+    };
+    const mobile = matchMedia('(max-width: 899px)');
+    const syncContents = () => { contents.open = !mobile.matches; };
+    syncContents();
+    mobile.addEventListener('change', syncContents);
+    contents.addEventListener('click', (event) => {
+      if (mobile.matches && event.target.closest('a[href^="#"]')) contents.open = false;
+    });
+    window.addEventListener('scroll', syncCurrentChapter, { passive: true });
+    syncCurrentChapter();
+    document.querySelector('#print-report').addEventListener('click', () => window.print());
+    document.querySelector('.closing-copy').addEventListener('click', async () => {
+      const command = document.getElementById('openany-agent-instruction');
+      const status = document.querySelector('.closing-copy-status');
+      try {
+        await navigator.clipboard.writeText(command.textContent);
+        status.textContent = 'Copied.';
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(command);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Copy the selected text.';
+      }
+    });
+  </script>
+  <template id="weibo-mark">
+    <svg viewBox="0 0 128 108" role="img" aria-label="Weibo" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#e62b26" d="M5 71C2 52 35 18 51 18c11 0 9 10 7 16-1 3 0 4 3 3 20-9 32-4 29 8-1 4-4 6 0 7 11 3 17 9 17 18 0 17-25 33-54 33C25 103 7 90 5 71Z"/>
+      <ellipse cx="51" cy="73" rx="35" ry="22" fill="#fff" transform="rotate(-9 51 73)"/>
+      <ellipse cx="49" cy="73" rx="17" ry="14.5" transform="rotate(-28 49 73)" fill="#17181b"/>
+      <ellipse cx="43" cy="76" rx="6" ry="5.2" fill="white" transform="rotate(-28 43 76)"/>
+      <circle cx="53" cy="68" r="2.4" fill="#fff"/>
+      <path d="M87 8a30 30 0 0 1 32 39M87 22a16 16 0 0 1 18 20" stroke="#f49516" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </svg>
+  </template>
+  <script id="weibo-visuals">
+  ;(()=>{
+   const node=document.querySelector('code.language-weibo')
+   if(!node)return
+   const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(node.textContent.replace(/\\/g,'').trim()),c=>c.charCodeAt(0))))
+   node.closest('pre').remove()
+   const root=document.documentElement
+   root.dataset.style='minimal'
+   root.classList.add('wb')
+   const zh=root.lang.startsWith('zh')
+   const t=(a,b)=>zh?a:b
+   function make(parent,tag,cls,value){
+    const el=document.createElement(tag)
+    if(cls)el.className=cls
+    if(value!=null)el.textContent=value
+    parent.append(el)
+    return el
+   }
+   const cover=document.querySelector('.cover-content')
+   cover.prepend(make(cover,'div','w-label','WEIBO   /   '+t('事件研究','EVENT RESEARCH')))
+   const title=cover.querySelector('h1')
+   const words=title.textContent.split(' · ')
+   if(words.length>1){
+    const edition=words.pop()
+    title.textContent=words.join(' · ')
+    const line=make(title,'span','w-edition',edition)
+   }
+   cover.querySelector('h1').after(make(cover,'div','w-period',d.window+'  UTC+8'))
+   const image=make(cover,'div','w-visual')
+   const logo=()=>image.replaceChildren(document.querySelector('#weibo-mark').content.cloneNode(true))
+   if(/^data:image\/(?:png|jpeg|webp);base64,/.test(d.art)){
+    const img=make(image,'img')
+    img.alt=document.title
+    img.onerror=logo
+    img.src=d.art
+   }else logo()
+   const stats=make(cover.parentNode,'div','w-stats')
+   cover.after(stats)
+   d.metrics.forEach(([key,n])=>{
+    const item=make(stats,'div')
+    make(item,'strong',null,n)
+    make(item,'span',null,key)
+   })
+   if(d.decisions?.length){
+    const plan=make(document.querySelector('.executive-summary'),'div','w-decisions')
+    for(const [label,text] of d.decisions){
+     const cell=make(plan,'div')
+     make(cell,'small',null,label)
+     make(cell,'span',null,text)
+    }
+   }
+   const sections=[...document.querySelectorAll('#report-body .chapter')]
+   const section=id=>sections[d.sections.indexOf(id)]
+   const last=new Map()
+   let n=0
+   for(const chart of d.charts){
+    const parent=section(chart.id)
+    if(!parent)continue
+    const figure=make(parent,'figure','w-figure w-'+chart.kind)
+    ;(last.get(parent)||parent.querySelector('h2')).after(figure)
+    last.set(parent,figure)
+    const cap=make(figure,'figcaption')
+    make(cap,'span','w-cap','FIG. '+String(++n).padStart(2,'0'))
+    make(cap,'span',null,chart.title)
+    const max=Math.max(1,...chart.rows.map(r=>r[1]))
+    if(chart.kind==='time'){
+     const hist=make(figure,'div','w-hist')
+     chart.rows.forEach(([date,value],i)=>{
+      const col=make(hist,'div','w-bin')
+      col.title=date+' · '+(value??t('未观察到','Not observed'))
+      if(chart.rows.length<=10||value===max)make(col,'b',null,value??'—')
+      make(col,'i',value===max?'peak':'').style.height=(value||0)*74/max+'%'
+      if(i%Math.ceil(chart.rows.length/5)===0)make(col,'span',null,date.slice(-5))
+     })
+    }else if(chart.kind==='pair'){
+     for(const [label,value,remaining] of chart.rows){
+      const row=make(figure,'div','w-row')
+      make(row,'span',null,label)
+      const bar=make(make(row,'div','w-track'),'div','w-fill')
+      bar.style.width=100*value/max+'%'
+      make(bar,'div','w-sub').style.width=(value?100*remaining/value:0)+'%'
+      make(row,'strong',null,value+' / '+remaining)
+     }
+     const legend={
+      narrative:t('深色为开头命中并归并同文后的数量','Dark bar shows distinct texts among opening matches'),
+      resilience:t('深色为去掉最大讨论串后仍保留的观点','Dark bar shows views remaining after removing the largest thread'),
+      phases:t('深色为本时段首次观察到的文本','Dark bar shows texts first seen in this interval')
+     }
+     make(figure,'div','w-legend',legend[chart.id])
+    }else for(const [label,value] of chart.rows){
+     const row=make(figure,'div','w-row')
+     make(row,'span',null,label)
+     make(make(row,'div','w-track'),'div','w-fill').style.width=100*value/max+'%'
+     make(row,'strong',null,value)
+    }
+   }
+   document.querySelectorAll('a[href="#source-register"]').forEach(a=>a.closest('li')?.remove())
+   if(d.paths?.length){
+    const spread=section('spread')
+    const group=make(spread,'div','w-edges')
+    make(group,'small',null,t('转发账号示例 → 原帖作者 · 箭头上方为已核实的转发条数','Example accounts → original author · counts show linked reposts'))
+    d.paths.forEach(p=>{
+     const row=make(group,'div','w-edge')
+     make(row,'span',null,p.handles.join(' · ')||'—')
+     const line=make(row,'i',null,p.count)
+     make(line,'br')
+     make(line,'span',null,'⟶')
+     make(row,'b',null,p.parent)
+    })
+   }
+   const priorities=(section('risk')||section('verification'))?.querySelector('table')
+   if(priorities&&d.priorities){
+    priorities.classList.add('w-priorities')
+    priorities.querySelectorAll('tbody tr').forEach((r,i)=>r.dataset.impact=d.priorities[i])
+   }
+   const register=section('register')
+   const tables=register.querySelectorAll('table')
+   const refs=new Set()
+   for(const tr of tables[0]?.querySelectorAll('tbody tr')??[]){
+    const key=tr.cells[0].textContent.trim()
+    if(/^S\d+$/.test(key)){tr.id='src-'+key;refs.add(key)}
+   }
+   for(const el of document.querySelectorAll('.executive-summary p,.w-decisions span,.chapter p,.chapter td')){
+    for(const child of [...el.childNodes]){
+     if(child.nodeType!==3||!child.data.match(/\[S\d+\]/))continue
+     const frag=document.createDocumentFragment()
+     for(const piece of child.data.split(/(\[S\d+\])/)){
+      const id=piece.slice(1,-1)
+      if(refs.has(id)&&piece==='['+id+']')make(frag,'a','w-ref',piece).href='#src-'+id
+      else frag.append(piece)
+     }
+     child.replaceWith(frag)
+    }
+   }
+   for(const tbl of document.querySelectorAll('.chapter table')){
+    const headers=[...tbl.querySelectorAll('th')].map(c=>c.textContent)
+    for(const td of tbl.querySelectorAll('td')){
+     td.dataset.label=headers[td.cellIndex]||''
+     const span=document.createElement('span')
+     span.append(...td.childNodes)
+     td.append(span)
+    }
+   }
+   if(tables.length>1){
+    const table=tables[tables.length-1]
+    const input=make(register,'input','w-search')
+    input.type='search';input.placeholder=t('搜索原文节选、账号、时间、同文组或微博 ID','Search excerpts, accounts, dates, copy groups or post IDs')
+    input.setAttribute('aria-label',input.placeholder)
+    table.before(input)
+    const count=make(register,'div','w-index-count')
+    count.setAttribute('role','status')
+    input.after(count)
+    const records=[...table.querySelectorAll('tbody tr')]
+    for(const [i,tr] of records.entries())if(d.filters?.[i])make(tr.cells[1].querySelector('span'),'small','w-legend-id',' · '+d.filters[i])
+    input.oninput=()=>{
+     const query=input.value.trim().toLowerCase()
+     for(const tr of records)tr.hidden=!tr.textContent.toLowerCase().includes(query)
+     count.textContent=records.filter(tr=>!tr.hidden).length+' / '+records.length
+    }
+    input.oninput()
+   }
+   for(const block of document.querySelectorAll('.chapter blockquote')){
+    const btn=make(block.parentNode,'button','w-button',t('复制待审草稿','Copy draft'))
+    block.after(btn)
+    btn.onclick=async()=>{
+     try{await navigator.clipboard.writeText(block.innerText);btn.textContent=t('已复制','Copied')}
+     catch{window.getSelection().selectAllChildren(block);btn.textContent=t('已选中，请复制','Selected for copying')}
+    }
+   }
+   for(const a of document.querySelectorAll('a[href^="https://weibo.com/"]')){
+    a.target='_blank';a.rel='noopener noreferrer'
+   }
+  })()
+  </script>
+</body>
+</html>
