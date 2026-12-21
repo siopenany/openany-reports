@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">China Social Listening</title>
+  <path d="M82 22.21A45 45 0 1 0 82 103.79" fill="none" stroke="#101319" stroke-width="14" stroke-linecap="round"/>
+  <path d="M23 94 16.5 113.5Q15.6 116.6 18.5 115.2L42 104Z" fill="#101319"/>
+  <g fill="#0047FF">
+    <rect x="41" y="54" width="11" height="18" rx="5.5"/>
+    <rect x="56.5" y="46.5" width="11" height="33" rx="5.5"/>
+    <rect x="72" y="37" width="11" height="52" rx="5.5"/>
+    <rect x="87.5" y="46.5" width="11" height="33" rx="5.5"/>
+    <rect x="103" y="54" width="11" height="18" rx="5.5"/>
+  </g>
+</svg>
