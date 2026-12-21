@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>afrozehofficial · Customer insights &amp; sales opportunities</title>
+  <style>
+    :root {
+      --blue: #0047ff;
+      --ink: #12161d;
+      --body: #414b5a;
+      --muted: #5d6777;
+      --line: #e2e6ed;
+      --soft: #f6f8fa;
+      --inset: 64px;
+      --mono: ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    html:lang(zh) .label-en, html:not(:lang(zh)) .label-zh { display: none; }
+    body { margin: 0; background: #f2f4f7; color: var(--body); font: 16px/26px system-ui, sans-serif; }
+    :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    a { color: var(--blue); text-underline-offset: 4px; overflow-wrap: anywhere; }
+    h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+    h1 { margin: 0; font-size: 44px; line-height: 54px; }
+    h2 { margin: 0 0 20px; font-size: 26px; line-height: 36px; }
+    h3 { margin: 24px 0 8px; font-size: 18px; line-height: 28px; }
+    h4, h5, h6 { margin: 20px 0 8px; font-size: 16px; line-height: 24px; }
+    p, ol, ul { margin: 0 0 16px; }
+    ol, ul { padding-inline-start: 24px; }
+    li + li { margin-top: 4px; }
+    :is(.report-header, main, .report-footer) {
+      width: min(100%, 1040px);
+      margin-inline: auto;
+      background: white;
+      border-inline: 1px solid var(--line);
+    }
+    :is(.report-header, .cover, .executive-summary, .report-layout, .closing-page, .report-footer) {
+      padding-inline: var(--inset);
+    }
+    .report-header, .report-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 64px;
+      padding-block: 12px;
+    }
+    .report-header { border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+    .brand-link { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
+    .brand-link img { display: block; flex-shrink: 0; }
+    .brand-accent { color: var(--blue); }
+    .page-descriptor { margin-inline-start: auto; color: var(--muted); font: 12px/20px var(--mono); }
+    .print-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: white;
+      color: var(--body);
+      font: 500 14px/20px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .print-button:hover { background: var(--soft); }
+    .cover, .closing-page { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .cover { min-height: min(680px, calc(100svh - 64px)); padding-block: 64px 24px; }
+    .cover-content { margin-block: auto; }
+    .cover-meta { margin: 28px 0 0; color: var(--muted); font-size: 14px; line-height: 22px; }
+    .cover-meta time { display: block; color: var(--ink); font-family: var(--mono); }
+    .cover-bottom {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      width: 100%; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+      font-size: 14px; line-height: 22px;
+    }
+    .executive-summary { padding-block: 32px; background: var(--soft); border-block: 1px solid var(--line); }
+    .executive-summary > :last-child { margin-bottom: 0; }
+    .report-layout { position: relative; padding-top: 32px; }
+    .report-sidebar { margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .print-contents { display: none; }
+    .contents summary { padding: 12px 8px; color: var(--body); font: 500 12px/20px system-ui, sans-serif; cursor: pointer; }
+    :is(.contents, .print-contents) ol { list-style: none; margin: 0 0 8px; padding: 0; }
+    :is(.contents, .print-contents) li + li { margin-top: 0; }
+    .contents nav a, .print-contents a {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: 10px;
+      padding: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 18px;
+      text-decoration: none;
+    }
+    .contents nav a:is(:hover, :focus-visible, [aria-current="location"]) { background: #edf2ff; color: var(--blue); }
+    .nav-number { font: 10px/18px var(--mono); }
+    .back-cover { display: inline-block; margin: 16px 8px 8px; color: var(--muted); font-size: 12px; line-height: 18px; text-decoration: none; }
+    .back-cover:hover { text-decoration: underline; }
+    .chapter { padding-bottom: 32px; }
+    .chapter + .chapter { padding-top: 24px; border-top: 1px solid var(--line); }
+    .page-masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 44px;
+      margin-bottom: 24px;
+      padding-block: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-masthead .brand-link { color: var(--muted); font-size: 14px; line-height: 20px; }
+    .page-masthead .page-descriptor { font-size: 10px; }
+    .chapter-kicker { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; color: var(--muted); font-size: 12px; line-height: 20px; }
+    .chapter-number { flex-shrink: 0; color: var(--blue); font: 10px/20px var(--mono); }
+    .report-body, .source-register { min-width: 0; overflow-wrap: anywhere; }
+    .source-register { padding-block: 28px 40px; border-top: 1px solid var(--line); }
+    .source-register li { padding-block: 8px; border-bottom: 1px solid var(--line); }
+    blockquote { margin: 24px 0; padding-inline-start: 16px; border-inline-start: 2px solid #c5cfdf; color: var(--muted); }
+    pre, code { font: 14px/22px var(--mono); background: var(--soft); }
+    code { padding: 2px 4px; }
+    pre { padding: 16px; overflow: auto; }
+    pre code { padding: 0; }
+    .table-frame { margin: 24px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; }
+    th, td { min-width: 88px; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    :is(th, td):not([align]) { text-align: start; }
+    :is(th, td)[align="right"] { text-align: right; font-variant-numeric: tabular-nums; }
+    :is(th, td)[align="center"] { text-align: center; }
+    th { color: var(--ink); background: var(--soft); }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .closing-page { min-height: min(520px, 80svh); padding-block: 40px; border-top: 1px solid var(--line); }
+    .closing-content { width: 100%; }
+    .closing-content h2 { margin-bottom: 16px; }
+    .closing-value { margin-bottom: 8px; color: var(--ink); font-weight: 600; }
+    .closing-capabilities, .closing-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+    .closing-capabilities { margin: 24px 0 28px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+    .closing-capabilities li { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+    .closing-capabilities svg { width: 16px; height: 16px; }
+    .closing-links { padding-top: 16px; margin-bottom: 12px; border-top: 1px solid var(--line); font-size: 12px; }
+    .closing-links a:first-child { font-size: 14px; }
+    .closing-handoff {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+      padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft);
+    }
+    .closing-handoff > div { min-width: 0; overflow-wrap: anywhere; }
+    .closing-handoff-label { display: block; color: var(--muted); font: 12px/20px var(--mono); text-transform: uppercase; }
+    .closing-handoff code { padding: 0; background: none; font-size: 12px; }
+    .closing-copy { color: var(--blue); }
+    .closing-contact { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .report-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 22px; }
+    @media screen and (min-width: 900px) {
+      :is(.report-header, main, .report-footer) {
+        width: min(1040px, calc(100% - 212px));
+        margin-left: max(196px, calc((100% - 1040px) / 2));
+      }
+      .report-sidebar { position: absolute; inset: 32px auto 0 -180px; width: 160px; margin: 0; border: 0; }
+      .contents { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: thin; }
+      .contents summary { list-style: none; }
+      .contents summary::-webkit-details-marker { display: none; }
+    }
+    @media screen and (max-width: 1100px) { :root { --inset: 40px; } }
+    @media screen and (max-width: 760px) {
+      :root { --inset: 24px; }
+      h1 { font-size: 34px; line-height: 44px; }
+      h2 { font-size: 24px; line-height: 32px; }
+      .cover { min-height: min(560px, calc(100svh - 64px)); padding-top: 40px; }
+      .report-layout { padding-top: 12px; }
+    }
+    @media screen and (max-width: 360px) { .report-header .page-descriptor { display: none; } }
+    @page {
+      size: A4;
+      margin: 16mm;
+      @bottom-right { content: counter(page) " / " counter(pages); font: 9pt monospace; color: #5d6777; }
+      @top-left { content: "OpenAny"; font: 500 8pt/12pt system-ui, sans-serif; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+      @top-center { content: ""; border-bottom: 1px solid #e2e6ed; }
+      @top-right { content: "B2A Gateway"; font: 8pt/12pt ui-monospace, monospace; color: #5d6777; border-bottom: 1px solid #e2e6ed; }
+    }
+    @media print {
+      :root { --inset: 0; }
+      body { background: white; font-size: 12pt; line-height: 18pt; }
+      main { width: 100%; border: 0; }
+      .report-header, .report-footer, .report-sidebar, .cover-bottom, .closing-copy, .closing-copy-status, .page-masthead { display: none; }
+      .cover { min-height: 244mm; padding: 0; break-after: page; }
+      .cover h1 { font-size: 36px; line-height: 1.35; text-wrap: balance; }
+      .executive-summary { background: white; padding-block: 0 20px; border: 0; }
+      .chapter + .chapter, .source-register { break-before: page; border: 0; }
+      .chapter { font-size: 11pt; line-height: 16pt; }
+      .table-frame { margin-block: 16px; }
+      th, td { padding: 7px 9px; }
+      .report-layout { padding-top: 0; }
+      .print-contents { display: block; padding-top: 20px; break-after: page; }
+      .chapter, .source-register { padding-block: 8px; }
+      .chapter-kicker, h2, h3, h4 { break-after: avoid; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+      .table-frame { overflow: visible; }
+      th, td { min-width: 0; }
+      pre, pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+      .source-register li { padding-block: 4px; }
+      .source-register h3 { margin-top: 12px; }
+      .source-register td, .source-register th { padding-block: 5px; }
+      .closing-page h2 { font-size: 18px; margin: 0; }
+      .closing-page { min-height: 240mm; border: 0; break-before: page; break-inside: avoid; }
+    }
+  </style>
+<style>
+pre:has(>code.language-ig){display:none}
+.ig .ig-tag{font:600 11px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#6545aa}
+.ig .ig-fact{margin:18px 0;padding:16px 0;border-block:1px solid var(--line);break-inside:avoid}
+.ig .ig-fact p{margin:6px 0}
+.ig .ig-fact strong{color:var(--ink);font-weight:600}
+.ig .ig-refs{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:10px 0 0;font:12px/1.7 var(--mono)}
+.ig .ig-refs a{text-decoration:none;border-bottom:1px solid #c2b3e2}
+.ig .ig-matrix{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));align-items:stretch;gap:2px;margin:22px 0 12px;font-size:13px;line-height:1.4;break-inside:avoid}
+.ig .ig-matrix>*{padding:11px 6px;text-align:center;overflow-wrap:anywhere;display:grid;align-items:center}
+.ig .ig-matrix>*:nth-child(4n+1){text-align:left;padding-left:0}
+.ig .ig-matrix b{font:500 15px var(--mono);color:#402677}
+.ig .ig-matrix span{font-size:12px;color:#56516b}
+.ig .ig-phase{display:grid;grid-template-columns:6em minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);break-inside:avoid}
+.ig .ig-phase strong{font-size:16px;color:var(--ink)}
+.ig .ig-phase p{margin:3px 0}
+.ig .ig-phase .ig-tag{padding-top:5px}
+.ig .ig-dose{margin:0 0 12px;color:var(--ink);font-size:16px}
+.ig .ig-translation{padding-left:12px;border-left:1px solid #ccbde9;color:#514d65}
+.ig .ig-score{margin:18px 0;display:flex;gap:20px;flex-wrap:wrap}
+.ig .ig-score div{flex:1;min-width:100px}
+.ig .ig-score b{display:block;font-size:21px;letter-spacing:-.02em;color:#6240ae;font-weight:500}
+.ig .ig-score span{font-size:12px}
+.ig [dir=auto]{unicode-bidi:plaintext}
+.ig .ig-script{margin-top:12px;padding:12px 16px;background:#f8f8fb;break-inside:avoid}
+.ig .ig-script p{font-size:14px;margin:6px 0}
+.ig .ig-script b{color:#633da3;font:500 12px var(--mono);display:inline-block;min-width:70px}
+@media(max-width:480px){.ig .ig-phase{grid-template-columns:1fr;gap:6px}.ig .ig-matrix>*{padding:8px 2px}.ig .ig-matrix span{font-size:11px}}
+@media print{.ig .ig-matrix b{print-color-adjust:exact}.ig .ig-row{break-inside:auto}.ig .ig-fact,.ig .ig-script{break-inside:avoid}}
+html.ig{--blue:#6140b8;--soft:#f8f8fb;--ink:#171829;--line:#e6e6ef;--body:#45475d}
+.ig body{background:#f4f5f8;font:15px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+.ig .brand-accent{color:#0047ff}
+.ig .cover-content{display:grid;width:100%;grid-template-columns:1.38fr 1fr;align-items:center;gap:16px}
+.ig h1{font-size:clamp(34px,4vw,52px);letter-spacing:-.035em;line-height:1.14;font-weight:650}
+.ig h1 small{display:block;font-size:.62em;line-height:1.35;letter-spacing:-.018em;margin-top:14px}
+.ig .cover-meta{font:13px/1.6 var(--mono);letter-spacing:.01em;margin-top:26px}
+.ig .cover-meta time{display:inline}
+.ig .eyebrow{font:600 11px/1.5 var(--mono);letter-spacing:.13em;color:#7146bd;margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.ig .eyebrow:before{content:'';width:26px;height:2px;background:linear-gradient(90deg,#7848bf,#ec4878,#e9a948)}
+.ig-art{position:relative;display:grid;place-items:center;aspect-ratio:1}
+.ig-art svg{position:absolute;width:100%;height:100%}
+.ig-art img{position:relative;width:29%;height:auto;object-fit:contain}
+.ig-art img.product{width:72%;max-height:290px}
+.ig .executive-summary{padding-block:36px;background:#fafafd}
+.ig h2{font-weight:620;letter-spacing:-.025em;font-size:25px;line-height:1.4;margin-bottom:12px}
+.ig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:23px}
+.ig-stat{border-top:1px solid #d4d4e1;padding:12px 0 0;font-size:13px}
+.ig-stat b{display:block;font-size:33px;font-weight:550;line-height:1.4;color:var(--ink);letter-spacing:-.04em}
+.ig-stat:first-child b{color:#6941bb}
+.ig .chapter{padding-bottom:40px}
+.ig .chapter+.chapter{padding-top:34px}
+.ig .chapter-kicker{color:#6941bb;font:11px var(--mono);letter-spacing:.1em}
+.ig-chart{margin:24px 0;padding:15px 0;border-block:1px solid var(--line)}
+.ig-bar{display:grid;grid-template-columns:minmax(90px,28%) 1fr 40px;align-items:center;gap:10px;font-size:13px;line-height:1.45;min-height:34px;break-inside:avoid}
+.ig-bar svg{display:block;width:100%;height:8px}
+.ig-bar b{text-align:right;color:var(--ink);font-family:var(--mono);font-weight:500}
+.ig-row{display:grid;grid-template-columns:minmax(86px,18%) minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line);break-inside:avoid;overflow-wrap:anywhere}
+.ig-row:last-child{border:none}
+.ig-row:target{background:#faf6ff;outline:2px solid #a08bd2}
+.ig-row[hidden]{display:none}
+.ig-row p{margin:5px 0;font-size:14px;white-space:pre-wrap}
+.ig-row strong{font-weight:600;color:var(--ink)}
+.ig .meta{font:12px/1.7 var(--mono);color:#676a80}
+.ig .meta a{display:inline-block;margin-right:8px}
+.ig .quote{color:#25263a;font-size:16px;line-height:1.6}
+.ig .draft{border-left:2px solid #9976dd;padding:7px 15px;margin:12px 0;background:#faf9fd;line-height:1.7;user-select:all}
+.ig-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:17px 0}
+.ig-controls input,.ig-controls select,.ig-row button{font:inherit;font-size:13px;color:var(--ink);background:white;padding:8px 12px;border:1px solid #d6d7e2;border-radius:5px;max-width:100%}
+.ig-controls input{flex:1;min-width:114px}
+.ig-controls select,.ig-row button{cursor:pointer}
+.ig-row button{color:var(--blue)}
+.ig-row button:hover{background:#f4f0fc}
+.ig .note{color:#62657b;font-size:13px}
+.ig .ig-row a{text-decoration-color:#c4b0eb}
+.ig .ig-row a:hover{text-decoration-color:currentColor}
+@media(max-width:680px){
+.ig .cover-content{grid-template-columns:1fr}
+.ig-art{width:55%;max-width:230px;justify-self:center}
+.ig .cover{min-height:auto;padding-block:52px 24px}
+.ig-grid{grid-template-columns:1fr 1fr;gap:15px}
+.ig .ig-row{grid-template-columns:minmax(0,1fr);gap:5px}
+.ig .meta span{margin-right:9px}
+.ig .meta br{display:none}
+.ig h2{font-size:22px}
+.ig .page-descriptor{display:none}
+.ig .report-header{gap:5px}
+.ig .print-button{padding:5px 7px}
+}
+@media print{
+.ig .ig-row[hidden]{display:grid}
+.ig-row button,.ig-controls{display:none}
+.ig .chapter{padding-bottom:10px}
+.ig .ig-row{padding-block:10px}
+.ig-art,.ig-chart{print-color-adjust:exact;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+  <header class="report-header">
+    <a class="brand-link" href="#report-cover" aria-label="OpenAny · Back to cover">
+      <img src="data:image/png;base64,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" width="20" height="20" alt="">
+      <span>Open<span class="brand-accent">Any</span></span>
+    </a>
+    <span class="page-descriptor">B2A Gateway</span>
+    <button class="print-button" id="print-report" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+        <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+        <rect x="6" y="14" width="12" height="8" rx="1" />
+      </svg>
+      <span class="label-en">Print / PDF</span><span class="label-zh">打印 / PDF</span>
+    </button>
+  </header>
+  <main id="report-cover">
+    <section class="cover" aria-labelledby="afrozehofficial-customer-insights-sales-opportunities">
+      <div class="cover-content">
+        <h1 id="afrozehofficial-customer-insights-sales-opportunities">afrozehofficial · Customer insights &amp; sales opportunities</h1>
+        <p class="cover-meta">Generated (UTC) <time datetime="2026-12-17">2026-12-17</time></p>
+      </div>
+      <div class="cover-bottom">
+        <a href="#executive-summary">Executive summary ↓</a>
+        <a href="https://openany.si" target="_blank" rel="noopener noreferrer">openany.si</a>
+      </div>
+    </section>
+    <section class="executive-summary" id="executive-summary">
+      <h2>Executive summary</h2>
+      <p>The most frequent topic was pricing. It came up in 5 of 7 inquiries (71.4%). Show prices by variant before testing discounts. The listed options for FWO1272 differ by PKR 9,500. The merchant repeated the same response without fully answering questions about pricing. Check the original conversations before following up. The same service case appeared on multiple Reels. Verify shipment status privately before discussing a replacement.</p>
+    </section>
+    <div class="report-layout">
+      <aside class="report-sidebar">
+        <details class="contents" open>
+          <summary>In this report</summary>
+          <nav aria-label="In this report"><ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Recommended action plan</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Sales opportunities</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Response quality assessment</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Replies for approval</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Customer needs &amp; purchase intent</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Purchase barriers</span></a></li>
+<li><a href="#chapter-7"><span class="nav-number" aria-hidden="true">07</span><span class="nav-title">Customer experience risks</span></a></li>
+<li><a href="#chapter-8"><span class="nav-number" aria-hidden="true">08</span><span class="nav-title">Reel performance comparison</span></a></li>
+<li><a href="#chapter-9"><span class="nav-number" aria-hidden="true">09</span><span class="nav-title">Content strategy &amp; experiments</span></a></li>
+<li><a href="#chapter-10"><span class="nav-number" aria-hidden="true">10</span><span class="nav-title">Audience &amp; engagement quality</span></a></li>
+<li><a href="#chapter-11"><span class="nav-number" aria-hidden="true">11</span><span class="nav-title">Inquiry freshness</span></a></li>
+<li><a href="#chapter-12"><span class="nav-number" aria-hidden="true">12</span><span class="nav-title">Sample coverage</span></a></li>
+<li><a href="#chapter-13"><span class="nav-number" aria-hidden="true">13</span><span class="nav-title">Supporting evidence</span></a></li>
+<li><a href="#chapter-14"><span class="nav-number" aria-hidden="true">14</span><span class="nav-title">Sources and scope</span></a></li></ol></nav>
+          <a class="back-cover" href="#report-cover">↑ Back to cover</a>
+        </details>
+      </aside>
+      <nav class="print-contents" aria-label="In this report">
+        <h2>In this report</h2>
+        <ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Recommended action plan</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Sales opportunities</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Response quality assessment</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Replies for approval</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Customer needs &amp; purchase intent</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Purchase barriers</span></a></li>
+<li><a href="#chapter-7"><span class="nav-number" aria-hidden="true">07</span><span class="nav-title">Customer experience risks</span></a></li>
+<li><a href="#chapter-8"><span class="nav-number" aria-hidden="true">08</span><span class="nav-title">Reel performance comparison</span></a></li>
+<li><a href="#chapter-9"><span class="nav-number" aria-hidden="true">09</span><span class="nav-title">Content strategy &amp; experiments</span></a></li>
+<li><a href="#chapter-10"><span class="nav-number" aria-hidden="true">10</span><span class="nav-title">Audience &amp; engagement quality</span></a></li>
+<li><a href="#chapter-11"><span class="nav-number" aria-hidden="true">11</span><span class="nav-title">Inquiry freshness</span></a></li>
+<li><a href="#chapter-12"><span class="nav-number" aria-hidden="true">12</span><span class="nav-title">Sample coverage</span></a></li>
+<li><a href="#chapter-13"><span class="nav-number" aria-hidden="true">13</span><span class="nav-title">Supporting evidence</span></a></li>
+<li><a href="#chapter-14"><span class="nav-number" aria-hidden="true">14</span><span class="nav-title">Sources and scope</span></a></li></ol>
+      </nav>
+      <article class="report-body" id="report-body">
+        <section class="chapter" id="chapter-1">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 01</span></div>
+<h2 id="recommended-action-plan">Recommended action plan</h2>
+<p>Check service records first. Separate customer recovery from new sales outreach.</p>
+</section>
+<section class="chapter" id="chapter-2">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 02</span></div>
+<h2 id="sales-opportunities">Sales opportunities</h2>
+<p>Of 7 inquiries, 2 need first review. Check 3 conversations before responding. Defer or consolidate the remaining 2.</p>
+</section>
+<section class="chapter" id="chapter-3">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 03</span></div>
+<h2 id="response-quality-assessment">Response quality assessment</h2>
+<p>Complete answers covered 0 / 2 reviewed public replies to inquiries. 2 left questions open. 2 replies reused wording. Check the thread before supplementing the answer.</p>
+</section>
+<section class="chapter" id="chapter-4">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 04</span></div>
+<h2 id="replies-for-approval">Replies for approval</h2>
+<p>Review 6 drafts. Hold off on 2 inquiries with a visible merchant reply.</p>
+</section>
+<section class="chapter" id="chapter-5">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 05</span></div>
+<h2 id="customer-needs-purchase-intent">Customer needs &#x26; purchase intent</h2>
+<p>The leading topic spans 2 sampled Reels. Check whether the requested information appears in the video, caption and destination page.</p>
+</section>
+<section class="chapter" id="chapter-6">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 06</span></div>
+<h2 id="purchase-barriers">Purchase barriers</h2>
+<p>Investigate 1 reported obstacle separately from 1 support case. Check the customer’s account of the problem before changing the purchase process.</p>
+</section>
+<section class="chapter" id="chapter-7">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 07</span></div>
+<h2 id="customer-experience-risks">Customer experience risks</h2>
+<p>Review each issue once. 1 repeated mentions have been consolidated. Each case can touch several themes.</p>
+</section>
+<section class="chapter" id="chapter-8">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 08</span></div>
+<h2 id="reel-performance-comparison">Reel performance comparison</h2>
+<p>S1 had 5 inquiries in 7 comments. S2 had 2 inquiries in 3 comments. Coverage or observed dates differ. Match windows and sampling depth before comparing results.</p>
+</section>
+<section class="chapter" id="chapter-9">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 09</span></div>
+<h2 id="content-strategy-experiments">Content strategy &#x26; experiments</h2>
+<p>Build the next Reel around pricing. 5 identifiable accounts raised this topic across 2 Reels. Change one element and keep the comparison window fixed.</p>
+</section>
+<section class="chapter" id="chapter-10">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 10</span></div>
+<h2 id="audience-engagement-quality">Audience &#x26; engagement quality</h2>
+<p>The sample contains 10 distinct comments from 9 identifiable accounts. 7 buying inquiries came from 7 identifiable accounts.</p>
+</section>
+<section class="chapter" id="chapter-11">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 11</span></div>
+<h2 id="inquiry-freshness">Inquiry freshness</h2>
+<p>Recent inquiries cover days 0–30. Check earlier conversations before outreach. After 90 days, retain only for research.</p>
+</section>
+<section class="chapter" id="chapter-12">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 12</span></div>
+<h2 id="sample-coverage">Sample coverage</h2>
+<p>10 captured rows across 2 Reels yielded 10 distinct comments. Overlapping rankings may include the same comment.</p>
+</section>
+<section class="chapter" id="chapter-13">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 13</span></div>
+<h2 id="supporting-evidence">Supporting evidence</h2>
+<p>Find the masked wording, account alias and source Reel here. Dates use UTC. Public evidence cannot establish private delivery or sales.</p>
+</section>
+<section class="chapter" id="chapter-14">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 14</span></div>
+<h2 id="sources-and-scope">Sources and scope</h2>
+<p>Public comments or supplied records. Counts reflect the captured sample only.</p><pre><code class="language-ig">eyJjYXRhbG9nIjpbeyJzb3VyY2UiOiJTMSIsInNrdSI6IkZXTzEyNzIiLCJ2ZXJzaW9ucyI6eyJ1bnN0aXRjaGVkIjoiUEtSIDIwLDkwMCIsInN0aXRjaGVkIjoiUEtSIDMwLDQwMCJ9LCJzcHJlYWQiOiJQS1IgOSw1MDAifSx7InNvdXJjZSI6IlMyIiwic2t1IjoiRlcwMTI4MCIsInZlcnNpb25zIjp7InVuc3RpdGNoZWQiOiJQS1IgMTksOTAwIiwic3RpdGNoZWQiOiJQS1IgMjgsNDAwIn0sInNwcmVhZCI6IlBLUiA4LDUwMCJ9XSwiaW5zaWdodHMiOnsiZGVtYW5kIjpbeyJrZXkiOiJwcmljZSIsInRpdGxlIjoicHJpY2luZyIsImNvdW50Ijo1LCJhY2NvdW50cyI6NSwic291cmNlcyI6WyJTMSIsIlMyIl0sInJlZnMiOlsiQzEiLCJDMiIsIkM0IiwiQzciXSwiZ2FwcyI6WyJDMiIsIkM0Il0sInJlYWR5IjoxfSx7ImtleSI6Im9yZGVyIiwidGl0bGUiOiJvcmRlcmluZyIsImNvdW50IjoxLCJhY2NvdW50cyI6MSwic291cmNlcyI6WyJTMSJdLCJyZWZzIjpbIkM2Il0sImdhcHMiOltdLCJyZWFkeSI6MH0seyJrZXkiOiJzaXplIiwidGl0bGUiOiJzaXppbmciLCJjb3VudCI6MSwiYWNjb3VudHMiOjEsInNvdXJjZXMiOlsiUzIiXSwicmVmcyI6WyJDOSJdLCJnYXBzIjpbXSwicmVhZHkiOjF9XSwibWF0cml4Ijp7ImRldGFpbCI6eyJyZWFkeSI6MiwidmVyaWZ5IjoyLCJibG9ja2VkIjoyfSwiZGlyZWN0Ijp7InJlYWR5IjowLCJ2ZXJpZnkiOjEsImJsb2NrZWQiOjB9fSwiY29tcGFyYWJsZSI6ZmFsc2UsImFsbE9sZCI6ZmFsc2UsInNlcnZpY2VUaGVtZXMiOlt7ImtleSI6ImRlbGl2ZXJ5IiwidGl0bGUiOiJkZWxpdmVyeSBmb2xsb3ctdXAiLCJjaGVjayI6IlZlcmlmeSBzaGlwbWVudCBzdGF0dXMgcHJpdmF0ZWx5IGJlZm9yZSBkaXNjdXNzaW5nIGEgcmVwbGFjZW1lbnQuIiwiY291bnQiOjEsInJlZnMiOlsiQzMiLCJDOCJdfV0sImZyaWN0aW9uIjoxLCJlbGlnaWJsZSI6NSwiYXVkaXQiOnsiYXNzZXNzZWQiOjIsImNvbXBsZXRlIjowLCJnYXBzIjoyLCJncm91cHMiOltbIkMyIiwiQzQiXV0sInJlcGVhdGVkIjoyfSwicmVmcyI6eyJxdWV1ZSI6WyJDMSIsIkM2IiwiQzciLCJDOSJdLCJpc3N1ZXMiOlsiQzMiLCJDOCJdLCJiYXJyaWVycyI6WyJDNSJdLCJyZXBsaWVzIjpbIkMyIiwiQzQiXSwiaW50ZW50IjpbIkMxIiwiQzIiLCJDNCIsIkM3Il0sInF1YWxpdHkiOltdfX0sImJyYW5kIjoiYWZyb3plaG9mZmljaWFsIiwic2VsZWN0ZWQiOlsiZGVjaXNpb25zIiwicXVldWUiLCJyZXBsaWVzIiwiY29weSIsImludGVudCIsImJhcnJpZXJzIiwiaXNzdWVzIiwiY29tcGFyZSIsImlkZWFzIiwicXVhbGl0eSIsInRpbWluZyIsInNhbXBsaW5nIiwiZXZpZGVuY2UiXSwicm93cyI6W3sicmVmIjoiQzEiLCJzb3VyY2UiOiJTMSIsImF1dGhvciI6IkEwMDEiLCJkYXRlIjoiMjAyNi0xMi0xNyIsInRleHQiOiJQcmljZSIsImNhdGVnb3J5IjoiaW5xdWlyeSIsIm5lZWRzIjoicHJpY2UiLCJyZXBseSI6IiIsInN0YXR1cyI6Im5vX3B1YmxpY19yZXBseSIsIndoZW4iOiJyZWNlbnQiLCJiYXJyaWVyIjoiIiwiYWN0aW9uIjoicmV2aWV3X2ZpcnN0IiwiY2hlY2siOiJWZXJpZnkgYm90aCBwcmljZXMgYW5kIHRoZSBsYXVuY2ggdGltZS4iLCJwcmlvcml0eSI6Im5vcm1hbCIsImRyYWZ0IjoiR3VscG9zaCAoRldPMTI3MikgaXMgbGlzdGVkIGF0IFBLUiAyMCw5MDAgdW5zdGl0Y2hlZCBhbmQgUEtSIDMwLDQwMCBzdGl0Y2hlZC4gVGhlIGFubm91bmNlZCBsYXVuY2ggaXMgMTggRGVjZW1iZXIgYXQgNCBwbSBQYWtpc3RhbiB0aW1lLCBvbmxpbmUgYW5kIGluIHN0b3Jlcy4iLCJnYXRlIjoibWVyY2hhbnRfYXBwcm92YWwiLCJzaWduYWwiOiJkZXRhaWwifSx7InJlZiI6IkMyIiwic291cmNlIjoiUzEiLCJhdXRob3IiOiJBMDAyIiwiZGF0ZSI6IjIwMjYtMTItMTYiLCJ0ZXh0IjoiUHJpY2U/IiwiY2F0ZWdvcnkiOiJpbnF1aXJ5IiwibmVlZHMiOiJwcmljZSIsInJlcGx5IjoiW2FjY291bnRdIEEgbmV3IHN0eWxlIHN0b3J5IGF3YWl0cyEgT3VyIGxhdGVzdCBjb2xsZWN0aW9uIGxhdW5jaGVzIG9uIDE4IERlY2VtYmVyIGF0IDQgUE0uIFN0YXkgdHVuZWQgZm9yIHNvbWV0aGluZyBiZWF1dGlmdWwhIiwic3RhdHVzIjoibWVyY2hhbnRfcmVwbGllZCIsInF1YWxpdHkiOiJ0ZW1wbGF0ZSIsInJlYXNvbiI6IlRoZSBsYXVuY2ggZGF0ZSBkb2VzIG5vdCBhbnN3ZXIgdGhlIHByaWNlIHF1ZXN0aW9uLiIsIndoZW4iOiJyZWNlbnQiLCJiYXJyaWVyIjoiIiwiYWN0aW9uIjoiaG9sZCIsImNoZWNrIjoiQ2hlY2sgdGhlIGNvbnZlcnNhdGlvbiBiZWZvcmUgc3VwcGx5aW5nIGJvdGggcHJpY2VzLiIsInByaW9yaXR5Ijoibm9ybWFsIiwic2lnbmFsIjoiZGV0YWlsIn0seyJyZWYiOiJDMyIsInNvdXJjZSI6IlMxIiwiYXV0aG9yIjoiQTAwMyIsImRhdGUiOiIyMDI2LTEyLTE2IiwidGV4dCI6IlBsZWFzZSwgW2FjY291bnRdLCBpdHMgYmVlbiAzIG1vbnRocywgSSBzdGlsbCBoYXZlIG5vdCByZWNlaXZlZCBteSBvcmRlci4gVGhlcmUgaXMgbm8gdXBkYXRlIG5vciBzdXBwb3J0IGZyb20geW91ciB0ZWFtLiIsImNhdGVnb3J5IjoiY29tcGxhaW50IiwibmVlZHMiOiIiLCJyZXBseSI6IiIsInN0YXR1cyI6Im5vX3B1YmxpY19yZXBseSIsImJhcnJpZXIiOiIiLCJhY3Rpb24iOiJjaGVja190aHJlYWQiLCJjaGVjayI6IkNoZWNrIHRoZSBvdGhlciBwb3N0IGFuZCBwcml2YXRlIGhpc3RvcnkgZmlyc3QuIiwicHJpb3JpdHkiOiJoaWdoIiwiaXNzdWUiOiJDMDAxIiwidGVhbSI6InN1cHBvcnQiLCJkcmFmdCI6IknigJltIHNvcnJ5IHlvdeKAmXZlIHdhaXRlZCB0aHJlZSBtb250aHMgZm9yIHlvdXIgb3JkZXIgd2l0aG91dCBhbiB1cGRhdGUuIElmIHlvdeKAmXZlIGFscmVhZHkgc2VudCB5b3VyIG9yZGVyIHJlZmVyZW5jZSBwcml2YXRlbHksIHRoZXJl4oCZcyBubyBuZWVkIHRvIHJlc2VuZCBpdC4gT3RoZXJ3aXNlLCBwbGVhc2UgRE0ganVzdCB0aGUgcmVmZXJlbmNlIHNvIG91ciBzdXBwb3J0IHRlYW0gY2FuIGNoZWNrIHRoZSBzaGlwbWVudC4iLCJnYXRlIjoiY2hlY2tfdGhyZWFkIn0seyJyZWYiOiJDNCIsInNvdXJjZSI6IlMxIiwiYXV0aG9yIjoiQTAwNCIsImRhdGUiOiIyMDI2LTEyLTE1IiwidGV4dCI6IlByaWNlIiwiY2F0ZWdvcnkiOiJpbnF1aXJ5IiwibmVlZHMiOiJwcmljZSIsInJlcGx5IjoiW2FjY291bnRdIEEgbmV3IHN0eWxlIHN0b3J5IGF3YWl0cyEgT3VyIGxhdGVzdCBjb2xsZWN0aW9uIGxhdW5jaGVzIG9uIDE4IERlY2VtYmVyIGF0IDQgUE0uIFN0YXkgdHVuZWQgZm9yIHNvbWV0aGluZyBiZWF1dGlmdWwhIiwic3RhdHVzIjoibWVyY2hhbnRfcmVwbGllZCIsInF1YWxpdHkiOiJ0ZW1wbGF0ZSIsInJlYXNvbiI6IlRoZSBsYXVuY2ggZGF0ZSBkb2VzIG5vdCBhbnN3ZXIgdGhlIHByaWNlIHF1ZXN0aW9uLiIsIndoZW4iOiJyZWNlbnQiLCJiYXJyaWVyIjoiIiwiYWN0aW9uIjoiaG9sZCIsImNoZWNrIjoiQ2hlY2sgd2hldGhlciB0aGUgYnV5ZXIgYWxyZWFkeSByZWNlaXZlZCBhIHF1b3RlLiIsInByaW9yaXR5Ijoibm9ybWFsIiwic2lnbmFsIjoiZGV0YWlsIn0seyJyZWYiOiJDNSIsInNvdXJjZSI6IlMxIiwiYXV0aG9yIjoiQTAwNSIsImRhdGUiOiIyMDI2LTEyLTE0IiwidGV4dCI6IkkgY2FuJ3QgZmluZCBvbiBXZWJzb2ZlIiwiY2F0ZWdvcnkiOiJwdXJjaGFzZV9iYXJyaWVyIiwibmVlZHMiOiIiLCJyZXBseSI6IiIsInN0YXR1cyI6InJlcGx5X3Vua25vd24iLCJ3aGVuIjoicmVjZW50IiwiYmFycmllciI6InByb2R1Y3RfcGF0aCJ9LHsicmVmIjoiQzYiLCJzb3VyY2UiOiJTMSIsImF1dGhvciI6IkEwMDYiLCJkYXRlIjoiMjAyNi0xMi0xMyIsInRleHQiOiJNdWp5eSB5ZSBjaGVheSIsImNhdGVnb3J5IjoiaW5xdWlyeSIsIm5lZWRzIjoib3JkZXIiLCJyZXBseSI6IiIsInN0YXR1cyI6InJlcGx5X3Vua25vd24iLCJ3aGVuIjoicmVjZW50IiwiYmFycmllciI6IiIsImFjdGlvbiI6ImNoZWNrX3RocmVhZCIsImNoZWNrIjoiQ2hlY2sgdGhlIGV4aXN0aW5nIHRocmVhZCBhbmQgbGF1bmNoIGRldGFpbHMuIiwicHJpb3JpdHkiOiJoaWdoIiwiZHJhZnQiOiJHdWxwb3NoIChGV08xMjcyKSBraSBvbmxpbmUgYXVyIHN0b3JlcyBtZWluIGxhdW5jaCAxOCBEZWNlbWJlciBrbyBQYWtpc3RhbiB0aW1lIGtlIG11dGFiaXEgc2hhYW0gNCBiYWplIGhhaS4gVW5zdGl0Y2hlZCBraSBxZWVtYXQgUEtSIDIwLDkwMCBhdXIgc3RpdGNoZWQga2kgUEtSIDMwLDQwMCBoYWkuIiwiZ2F0ZSI6ImNoZWNrX3RocmVhZCIsInRyYW5zbGF0aW9uIjp7InRleHQiOiJJIHdhbnQgdGhpcyBpdGVtLiIsImRyYWZ0IjoiR3VscG9zaCAoRldPMTI3MikgbGF1bmNoZXMgb25saW5lIGFuZCBpbiBzdG9yZXMgb24gMTggRGVjZW1iZXIgYXQgNCBwbSBQYWtpc3RhbiB0aW1lLiBUaGUgdW5zdGl0Y2hlZCB2ZXJzaW9uIGlzIFBLUiAyMCw5MDAgYW5kIHRoZSBzdGl0Y2hlZCB2ZXJzaW9uIGlzIFBLUiAzMCw0MDAuIn0sInNpZ25hbCI6ImRpcmVjdCJ9LHsicmVmIjoiQzciLCJzb3VyY2UiOiJTMSIsImF1dGhvciI6IkEwMDciLCJkYXRlIjoiMjAyNi0xMi0xMyIsInRleHQiOiJIb3cgbXVjaCIsImNhdGVnb3J5IjoiaW5xdWlyeSIsIm5lZWRzIjoicHJpY2UiLCJyZXBseSI6IiIsInN0YXR1cyI6InJlcGx5X3Vua25vd24iLCJ3aGVuIjoicmVjZW50IiwiYmFycmllciI6IiIsImFjdGlvbiI6ImNoZWNrX3RocmVhZCIsImNoZWNrIjoiQ2hlY2sgdGhlIHRocmVhZCBiZWZvcmUgcXVvdGluZyBib3RoIHZhcmlhbnRzLiIsInByaW9yaXR5Ijoibm9ybWFsIiwiZHJhZnQiOiJHdWxwb3NoIChGV08xMjcyKSBjb21lcyBpbiB0d28gdmVyc2lvbnMuIFRoZSBSZWVsIGxpc3RzIFBLUiAyMCw5MDAgZm9yIHRoZSB1bnN0aXRjaGVkIHNldCBhbmQgUEtSIDMwLDQwMCBmb3IgdGhlIHJlYWR5LXRvLXdlYXIgc2V0LiIsImdhdGUiOiJjaGVja190aHJlYWQiLCJzaWduYWwiOiJkZXRhaWwifSx7InJlZiI6IkM4Iiwic291cmNlIjoiUzIiLCJhdXRob3IiOiJBMDAzIiwiZGF0ZSI6IjIwMjYtMTItMTYiLCJ0ZXh0IjoiSXRzIGJlZW4gMyBtb250aHMgYW5kIEkgc3RpbGwgaGF2ZW4ndCByZWNlaXZlZCBteSBvcmRlci4iLCJjYXRlZ29yeSI6ImNvbXBsYWludCIsIm5lZWRzIjoiIiwicmVwbHkiOiIiLCJzdGF0dXMiOiJyZXBseV91bmtub3duIiwiYmFycmllciI6IiIsImFjdGlvbiI6Im1lcmdlIiwiY2hlY2siOiJSZXZpZXcgYm90aCBwb3N0cyB0b2dldGhlci4iLCJwcmlvcml0eSI6ImhpZ2giLCJpc3N1ZSI6IkMwMDEiLCJ0ZWFtIjoic3VwcG9ydCJ9LHsicmVmIjoiQzkiLCJzb3VyY2UiOiJTMiIsImF1dGhvciI6IkEwMDgiLCJkYXRlIjoiMjAyNi0xMi0xNSIsInRleHQiOiJ1cCB0byB3aGF0IHNpemUgdW5zdGl0Y2hlZCBtYXRlcmlhbCBmaXQ/IiwiY2F0ZWdvcnkiOiJpbnF1aXJ5IiwibmVlZHMiOiJzaXplIiwicmVwbHkiOiIiLCJzdGF0dXMiOiJwZWVyX3JlcGx5X29ubHkiLCJ3aGVuIjoicmVjZW50IiwiYmFycmllciI6IiIsImFjdGlvbiI6InJldmlld19maXJzdCIsImNoZWNrIjoiQ29uZmlybSBwYW5lbCBkaW1lbnNpb25zIHdpdGggdGhlIHByb2R1Y3QgdGVhbS4iLCJwcmlvcml0eSI6Im5vcm1hbCIsImRyYWZ0IjoiRm9yIHRoZSB1bnN0aXRjaGVkIE1laHRhYWJpIChGVzAxMjgwKSwgd2UgbmVlZCB0byBjaGVjayB0aGUgZmFicmljIHdpZHRoIGFuZCBlbWJyb2lkZXJlZCBwYW5lbHMgYmVmb3JlIGNvbmZpcm1pbmcgdGhlIGxhcmdlc3Qgc2l6ZS4gV2hpY2ggc2l6ZSB3b3VsZCB5b3UgbGlrZSB1cyB0byBjaGVjaz8iLCJnYXRlIjoibWVyY2hhbnRfYXBwcm92YWwiLCJzaWduYWwiOiJkZXRhaWwifSx7InJlZiI6IkMxMCIsInNvdXJjZSI6IlMyIiwiYXV0aG9yIjoiQTAwOSIsImRhdGUiOiIyMDI2LTEyLTE1IiwidGV4dCI6IlByaWNlIiwiY2F0ZWdvcnkiOiJpbnF1aXJ5IiwibmVlZHMiOiJwcmljZSIsInJlcGx5IjoiIiwic3RhdHVzIjoicmVwbHlfdW5rbm93biIsIndoZW4iOiJyZWNlbnQiLCJiYXJyaWVyIjoiIiwiYWN0aW9uIjoiY2hlY2tfdGhyZWFkIiwiY2hlY2siOiJWZXJpZnkgaXRzIHR3byBwcmljZXMgYW5kIGNoZWNrIHRoZSBleGlzdGluZyB0aHJlYWQuIiwicHJpb3JpdHkiOiJub3JtYWwiLCJkcmFmdCI6Ik1laHRhYWJpIChGVzAxMjgwKSwgdGhlIGl2b3J5IGRlc2lnbiBpbiB0aGlzIFJlZWwsIGlzIGxpc3RlZCBhdCBQS1IgMTksOTAwIHVuc3RpdGNoZWQgb3IgUEtSIDI4LDQwMCBzdGl0Y2hlZC4iLCJnYXRlIjoiY2hlY2tfdGhyZWFkIiwic2lnbmFsIjoiZGV0YWlsIn1dLCJxdWV1ZSI6WyJDMSIsIkM5IiwiQzYiLCJDMTAiLCJDNyIsIkMyIiwiQzQiXSwicmVlbHMiOlt7InNvdXJjZV9pZCI6IlMxIiwiY29kZSI6IkRnMlhhSGhCTGxUIiwidXJsIjoiaHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS9yZWVsL0RnMlhhSGhCTGxULyIsInVuaXF1ZSI6NywiaW5xdWlyaWVzIjo1LCJwYWdlcyI6MSwiaXNzdWVzIjoiIiwibWVyY2hhbnQiOiJhZnJvemVob2ZmaWNpYWwiLCJsaXN0ZWRfY29tbWVudHMiOjEyLCJwcm9tcHRfY2hhbm5lbCI6InVuc3BlY2lmaWVkIiwic3BhbiI6WyIyMDI2LTEyLTEzIiwiMjAyNi0xMi0xNyJdLCJtaXNzaW5nIjowLCJyZWFkeSI6MSwiYWNjb3VudHMiOjUsImNhc2VzIjoxLCJ0b3BpY3MiOltbInByaWNlIiw0XSxbIm9yZGVyIiwxXV19LHsic291cmNlX2lkIjoiUzIiLCJjb2RlIjoiRGc5NEZXMGhmNV8iLCJ1cmwiOiJodHRwczovL3d3dy5pbnN0YWdyYW0uY29tL3JlZWwvRGc5NEZXMGhmNV8vIiwidW5pcXVlIjozLCJpbnF1aXJpZXMiOjIsInBhZ2VzIjoxLCJpc3N1ZXMiOiIiLCJtZXJjaGFudCI6ImFmcm96ZWhvZmZpY2lhbCIsImxpc3RlZF9jb21tZW50cyI6NywicHJvbXB0X2NoYW5uZWwiOiJ1bnNwZWNpZmllZCIsInNwYW4iOlsiMjAyNi0xMi0xNSIsIjIwMjYtMTItMTYiXSwibWlzc2luZyI6MCwicmVhZHkiOjEsImFjY291bnRzIjoyLCJjYXNlcyI6MSwidG9waWNzIjpbWyJwcmljZSIsMV0sWyJzaXplIiwxXV19XSwibWV0cmljcyI6W3sic291cmNlX2lkIjoiUzEiLCJzb3J0IjoicmVjZW50IiwicGFnZXMiOjEsInJhdyI6NywidW5pcXVlIjo3LCJpbnF1aXJpZXMiOjV9LHsic291cmNlX2lkIjoiUzIiLCJzb3J0IjoicmVjZW50IiwicGFnZXMiOjEsInJhdyI6MywidW5pcXVlIjozLCJpbnF1aXJpZXMiOjJ9XSwicyI6eyJyYXciOjEwLCJ1bmlxdWUiOjEwLCJkdXBsaWNhdGVzIjowLCJhY2NvdW50cyI6OSwiaW5xdWlyaWVzIjo3LCJpbnF1aXJ5X3JlY2VuY3kiOnsicmVjZW50Ijo3LCJoaXN0b3JpY2FsIjowLCJ1bmtub3duIjowLCJleHBpcmVkIjowfSwiYWN0aW9uYWJsZV9pbnF1aXJpZXMiOjUsImV4cGlyZWRfcG90ZW50aWFsIjowLCJib29raW5nX2lucXVpcmllcyI6MCwic2VydmljZSI6MCwiY29tcGxhaW50cyI6Miwic3VwcG9ydF9hY2NvdW50cyI6MSwic3VwcG9ydF9yb3dzIjoyLCJpbmRlcGVuZGVudF9pc3N1ZXMiOjEsImNyb3NzX3JlZWxfaXNzdWVzIjoxLCJtZXJnZWRfc3VwcG9ydF9yb3dzIjoxLCJpc3N1ZV9ob2xkcyI6MCwiaXNzdWVzX2J5X3RlYW0iOnsic3VwcG9ydCI6MX0sImJhcnJpZXJzIjoxLCJiYXJyaWVyX3R5cGVzIjp7InByb2R1Y3RfcGF0aCI6MX0sImRtX2NoZWNrcyI6MCwiZG1fYnlfY2F0ZWdvcnkiOnt9LCJwb3RlbnRpYWxfbGVhZHMiOjAsInBvdGVudGlhbF9hY2NvdW50cyI6MCwicG90ZW50aWFsX2dyb3VwcyI6e30sInBvdGVudGlhbF9hY3Rpb25zIjp7fSwiaW5xdWlyeV9hY2NvdW50cyI6NywidW5pZGVudGlmaWVkX2lucXVpcmllcyI6MCwiY2F0ZWdvcmllcyI6eyJpbnF1aXJ5Ijo3LCJjb21wbGFpbnQiOjIsInB1cmNoYXNlX2JhcnJpZXIiOjF9LCJsZWFkX3N0YXR1cyI6eyJub19wdWJsaWNfcmVwbHkiOjEsInBlZXJfcmVwbHlfb25seSI6MSwicmVwbHlfdW5rbm93biI6MywibWVyY2hhbnRfcmVwbGllZCI6Mn0sImxlYWRfcmVwbHlfcXVhbGl0eSI6eyJjb21wbGV0ZSI6MCwicGFydGlhbCI6MCwidGVtcGxhdGUiOjIsImRtX3JlZGlyZWN0IjowfSwidW5hc3Nlc3NlZF9sZWFkX3JlcGxpZXMiOjAsImFjdGlvbnMiOnsicmV2aWV3X2ZpcnN0IjoyLCJjaGVja190aHJlYWQiOjMsImhvbGQiOjJ9LCJoZWxkIjoyLCJkcmFmdGVkIjo2LCJhbm9ueW1pemVkIjp0cnVlLCJjb2xsZWN0aW9uX2luY29tcGxldGUiOmZhbHNlfSwiaGlzdG9yeSI6ZmFsc2UsIndvcmtmbG93IjoiZnVsbF93b3JrZmxvdyJ9
+</code></pre>
+</section>
+      </article>
+      
+    </div>
+    <section class="closing-page" id="closing-page" aria-labelledby="closing-title" lang="en">
+      <div class="closing-content">
+        <h2 id="closing-title">About OpenAny</h2>
+        <p>Give your agent access to models, data APIs, and tools to get real work done.</p>
+        <p class="closing-value">More capabilities. One key. Pay per use. No subscriptions.</p>
+        <p>One API key. One shared balance. Connect via MCP or REST.</p>
+        <ul class="closing-capabilities" aria-label="OpenAny capabilities">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z M9 13a4.5 4.5 0 0 0 3-4 M12 13h4m-4 5h6a2 2 0 0 1 2 2v1M12 8h8m-4 0V5a2 2 0 0 1 2-2" /></svg>Models</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1m8 0h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg>Data APIs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>Tools</li>
+        </ul>
+        <nav class="closing-links" aria-label="Explore OpenAny">
+          <a href="https://openany.si/">openany.si <span aria-hidden="true">↗</span></a>
+          <a href="https://openany.si/market/">Explore Market <span aria-hidden="true">→</span></a>
+          <a href="https://openany.si/docs/">Read Docs <span aria-hidden="true">→</span></a>
+        </nav>
+        <div class="closing-handoff">
+          <div>
+            <span class="closing-handoff-label">Give this to your agent</span>
+            <code id="openany-agent-instruction">Read https://openany.si/SKILL.md and connect OpenAny.</code>
+          </div>
+          <button class="print-button closing-copy" type="button" aria-label="Copy OpenAny agent instruction">Copy</button>
+        </div>
+        <p class="closing-contact">Questions? <a href="mailto:team@openany.si">team@openany.si</a> <span class="closing-copy-status" role="status"></span></p>
+      </div>
+    </section>
+  </main>
+  <footer class="report-footer"><span>afrozehofficial · Customer insights &amp; sales opportunities</span><a href="#report-cover">Back to cover ↑</a></footer>
+  <script>
+    const contents = document.querySelector('.contents');
+    const nav = contents.querySelector('nav');
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    let activeLink;
+    const syncCurrentChapter = () => {
+      const current = links.findLast((link) => document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top <= 160);
+      if (current === activeLink) return;
+      activeLink?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current', 'location');
+      activeLink = current;
+    };
+    const mobile = matchMedia('(max-width: 899px)');
+    const syncContents = () => { contents.open = !mobile.matches; };
+    syncContents();
+    mobile.addEventListener('change', syncContents);
+    contents.addEventListener('click', (event) => {
+      if (mobile.matches && event.target.closest('a[href^="#"]')) contents.open = false;
+    });
+    window.addEventListener('scroll', syncCurrentChapter, { passive: true });
+    syncCurrentChapter();
+    document.querySelector('#print-report').addEventListener('click', () => window.print());
+    document.querySelector('.closing-copy').addEventListener('click', async () => {
+      const command = document.getElementById('openany-agent-instruction');
+      const status = document.querySelector('.closing-copy-status');
+      try {
+        await navigator.clipboard.writeText(command.textContent);
+        status.textContent = 'Copied.';
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(command);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Copy the selected text.';
+      }
+    });
+  </script>
+<script>
+;(() => {
+  const code = document.querySelector('code.language-ig')
+  if (!code) return
+  const data = JSON.parse(
+    new TextDecoder().decode(
+      Uint8Array.from(atob(code.textContent.replaceAll(String.fromCharCode(92), '').trim()), (c) =>
+        c.charCodeAt(0),
+      ),
+    ),
+  )
+  code.closest('pre').remove()
+  const { rows, reels, s, selected, metrics, workflow } = data
+  const zh = document.documentElement.lang.startsWith('zh'),
+    t = (a, b) => (zh ? b : a)
+  const add = (p, tag, v, cl) => {
+    const el = document.createElement(tag)
+    if (cl) el.className = cl
+    if (v != null) el.textContent = v
+    p.append(el)
+    return el
+  }
+  const svg = (p, tag, attrs) => {
+    const x = document.createElementNS('http://www.w3.org/2000/svg', tag)
+    for (const k in attrs) x.setAttribute(k, attrs[k])
+    p.append(x)
+    return x
+  }
+  const link = (p, url, text) => {
+    const a = add(p, 'a', text)
+    a.href = url
+    if (!url.startsWith('#')) {
+      a.target = '_blank'
+      a.rel = 'noopener noreferrer'
+    }
+    return a
+  }
+  document.documentElement.classList.add('ig')
+  const cover = document.querySelector('.cover-content'),
+    title = cover.querySelector('h1'),
+    label = title.textContent.split(' · ').slice(1).join(' · ')
+  const copy = add(cover, 'div')
+  add(copy, 'div', 'INSTAGRAM   /   REELS', 'eyebrow')
+  copy.append(title)
+  title.textContent = data.brand
+  add(title, 'small', label)
+  copy.append(cover.querySelector('.cover-meta'))
+  add(
+    copy,
+    'div',
+    t('Reels with comments', '有评论的视频') +
+      '  ' +
+      reels.filter((r) => r.unique).length +
+      '   /   ' +
+      t('Distinct comments', '去重评论') +
+      '  ' +
+      s.unique,
+    'meta',
+  )
+  if (data.history)
+    add(copy, 'p', t('Reused evidence · no new collection', '历史证据复用 · 无本轮新采'), 'note')
+  const art = add(cover, 'div', '', 'ig-art'),
+    g = svg(art, 'svg', { viewBox: '0 0 320 320', 'aria-hidden': true })
+  for (let ring = 0; ring < 11; ring++) {
+    const n = 62 + ring * 4
+    for (let j = 0; j < n; j++) {
+      const a = (j * Math.PI * 2) / n + ring * 0.025,
+        rad = 75 + ring * 6 + Math.sin(4 * a + ring * 0.21) * 7
+      svg(g, 'circle', {
+        cx: 160 + Math.cos(a) * rad,
+        cy: 160 + Math.sin(a) * rad,
+        r: 1.05,
+        fill: a < 1.2 ? '#fe9471' : a < 3 ? '#f3538b' : '#865bd9',
+        opacity: 0.57 - ring * 0.041,
+      })
+    }
+  }
+  const logo =
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAACQ1BMVEVHcEz1gBv7nw14GfvHE8LoDKp3GPzEFcO9FsHtCavRDcf9N1/2giH7YiX7gxX8bhPznyn+ugf////9/////P///f/9AWD/+f/+BHD///r+Arz9AWf9A7H9Anv9AYb+IX3//vn4//3cANnQAdv9AZP+GYR3Gfv+NUj9JnT+xAH+KmrFAt//8/7uAcb+L2H+SzOGF/39Uy/9Wyv9E2H+AZ/iAM39L1X+Q0C4BOP9lwiTGf39twL+bCr9ngb+xwHqANTrA7j+axL3Aaf9O1j9AcT+pgP+vgD+IVf+PEf9F5H+ugH8dyf8hAf9kgb9RCj9fQv+cQ39sgH0ALX+igypBOP+rQH/7f6hGP79OzT+dw5vFfv9WQj3Grn+LEv+Thb+Yh//ygH7Hqb9gRilDvD7ZC+WBeb+EaetGPz+wQDhGun/2f6DCfDsG937C8P/zAH//+/7IJDTGvKVD/f9ZAL4m+T0AZr/4/v8TEH9EbP++vZ4EPv9D5LzG8v/2O32Cs76ImvoEdL7FHHqBqb/5uD6kB74e+H5hSXGGvj7wJX3fL/2HljxWD3+zPn/++jdTs7qEpHuB3/qFcTscEDtR0q6Gfj4sOzqL2z6jb7oKKT4jQT/+dLvXcX9vfj0kZruS5L51IbtNlL8wMr+1b7pPYf6qL71xlPwcG/sZJ3rW2f/8sfOJsTqGGP5pZjmJojteZrcE9j/9On/6K3zt1y5P9fxnh/siOrkRWjZOsful3HtPrqsI9v0uzPNat/wp1Xwg2PyqiZHcEzOzm51AAAAwXRSTlMAO6qUZJbJOx7J9b8glGfP5d3///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AXBLnWgAAHE9JREFUeJyVm4lfU8fXxtOqXez2viHXGEC4UVBrIy4oLsUfCFqk4FK0USuWUq0LrT9Qk0AEpAS1rLLJJqBsVVxA3HCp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'
+  const img = add(art, 'img')
+  const fallback = () => {
+    img.className = ''
+    img.alt = 'Instagram'
+    img.src = logo
+  }
+  if (data.image && /^data:image\/(png|jpeg|webp);base64,/.test(data.image)) {
+    img.className = 'product'
+    img.alt = data.brand
+    img.addEventListener('error', fallback, { once: true })
+    img.src = data.image
+  } else fallback()
+  const labels = {
+    inquiry: ['Buying inquiries', '明确询单'],
+    keyword_response: ['Campaign keywords', '口令互动'],
+    other: ['Other', '其他'],
+    reaction: ['Reactions', '简单互动'],
+    service: ['Service', '售后'],
+    complaint: ['Complaints', '投诉'],
+    purchase_barrier: ['Buying friction', '购买障碍'],
+    objection: ['Objections', '异议'],
+    possible_price: ['Possible price request', '疑似询价'],
+    link_request: ['Link requests', '索取链接'],
+    merchant: ['Merchant', '商家留言'],
+    interest: ['Interest', '兴趣表达'],
+    product_interest: ['Product interest', '商品兴趣'],
+    collaboration: ['Partnerships', '商务合作'],
+    review: ['Verify identity', '身份待核'],
+    spam: ['Promotion', '推广'],
+    return_request: ['Return of a product', '希望复售'],
+    product_identity: ['Product identity', '同款识别'],
+    review_first: ['Review first', '优先查看'],
+    hold: ['Hold outreach', '暂缓联系'],
+    check_thread: ['Check thread', '核查对话'],
+    verify_date: ['Verify date', '核实日期'],
+    verify_history: ['Check history', '核查历史'],
+    market_only: ['Research only', '仅供研究'],
+    merge: ['Combine', '合并跟进'],
+    support: ['Customer care', '客服处理'],
+    no_public_reply: ['No public reply seen', '未见公开答复'],
+    peer_reply_only: ['Peer reply only', '仅其他用户回复'],
+    reply_unknown: ['Unverified', '待核查'],
+    merchant_replied: ['Merchant replied', '商家已回复'],
+    dm_indicated: ['DM mentioned', '提及私信'],
+    complete: ['Answered', '已回答'],
+    partial: ['Partly answered', '部分回答'],
+    template: ['Generic response', '模板回复'],
+    dm_redirect: ['Moved to DM', '引导私信'],
+    recent: ['Recent', '近期'],
+    historical: ['Older', '历史'],
+    expired: ['Expired', '过期'],
+    unknown: ['Undated', '日期不明'],
+    price: ['Price', '价格'],
+    order: ['Ordering', '下单方式'],
+    booking: ['Booking', '预约'],
+    availability: ['Availability', '库存与档期'],
+    shipping: ['Shipping', '配送'],
+    size: ['Sizing', '尺码'],
+    color: ['Color', '颜色'],
+    compatibility: ['Compatibility', '兼容性'],
+    product_path: ['Product discovery', '商品入口'],
+    checkout: ['Checkout', '结账'],
+    stock_gap: ['Stock gaps', '缺货'],
+    delivery_trust: ['Delivery concerns', '配送顾虑'],
+    popular: ['Popular', '热门'],
+    provided: ['Provided', '提供样本'],
+  }
+  Object.assign(labels, {
+    return_request: ['Requests to bring an item back', '希望复售'],
+    direct: ['Order or booking', '下单或预约'],
+    multiple: ['Multiple needs', '多项需求'],
+    detail: ['Product detail', '单项咨询'],
+    public_comment: ['Comment prompt', '引导评论'],
+    private_message: ['DM prompt', '引导私信'],
+    external: ['External contact', '站外联系'],
+    both: ['Comments and DMs', '评论和私信'],
+    unspecified: ['No clear prompt', '无明确引导'],
+    technical: ['Technical support', '技术支持'],
+    billing: ['Billing', '账务'],
+    logistics: ['Fulfillment', '物流'],
+    community: ['Community', '社区'],
+    partnerships: ['Partnerships', '合作'],
+    standard: ['Standard', '标准版'],
+    premium: ['Premium', '高级版'],
+    regular: ['Regular', '常规版'],
+    deluxe: ['Deluxe', '豪华版'],
+    stitched: ['Stitched', '成衣版'],
+    unstitched: ['Unstitched', '未缝制版'],
+  })
+  const name = (k) => (Object.hasOwn(labels, k) ? labels[k][+zh] : k)
+  const { demand: needs, audit, matrix, refs: proof, allOld } = data.insights
+  const day = (iso) =>
+    iso
+      ? new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          timeZone: 'UTC',
+        }).format(new Date(iso + 'T00:00:00Z'))
+      : '—'
+  const stamp = copy.querySelector('time')
+  if (stamp && /^\d{4}-\d{2}-\d{2}$/.test(stamp.textContent.trim()))
+    stamp.textContent = day(stamp.textContent.trim())
+  const fraction = (n, d) => (d ? n + ' / ' + d + '  ·  ' + ((100 * n) / d).toFixed(1) + '%' : '—')
+  const cite = (el, ids) => {
+    const unique = [...new Set(ids.filter((id) => byRef.has(id)))]
+    if (!unique.length) return
+    const row = add(el, 'div', '', 'ig-refs')
+    add(row, 'span', t('Evidence', '证据'), 'meta')
+    for (const id of unique) link(row, '#e-' + id, id)
+  }
+  const note = (el, tag, headline, detail, ids = []) => {
+    const box = add(el, 'div', '', 'ig-fact')
+    add(box, 'div', tag, 'ig-tag')
+    add(box, 'strong', headline)
+    if (detail) add(box, 'p', detail)
+    cite(box, ids)
+  }
+  function score(el, pairs) {
+    const grid = add(el, 'div', '', 'ig-score')
+    for (const [n, label] of pairs) {
+      const cell = add(grid, 'div')
+      add(cell, 'b', n)
+      add(cell, 'span', label)
+    }
+  }
+
+  const summary = document.querySelector('.executive-summary'),
+    grid = add(summary, 'div', '', 'ig-grid')
+  const kpis = {
+    ready: [s.actions.review_first || 0, name('review_first')],
+    pending: [s.actions.check_thread || 0, name('check_thread')],
+    held: [s.held, name('hold')],
+    drafts: [s.drafted, t('Drafts', '回复草稿')],
+    unique: [s.unique, t('Comments', '去重评论')],
+    authors: [s.accounts, t('Accounts', '独立账号')],
+    leads: [s.inquiries, name('inquiry')],
+    issues: [s.independent_issues, t('Service cases', '独立服务问题')],
+    friction: [data.insights.friction, name('purchase_barrier')],
+    reels: [reels.filter((r) => r.unique).length, t('Sampled Reels', '有评论的视频')],
+    duplicates: [s.duplicates, t('Duplicates', '重复评论')],
+    demand: [s.inquiry_accounts, t('Inquiring accounts', '询单账号')],
+    terms: [s.categories.keyword_response || 0, name('keyword_response')],
+  }
+  const keys =
+    workflow === 'full_workflow' && !s.actionable_inquiries
+      ? 'unique leads issues terms'
+      : {
+          lead_detection: 'ready pending held demand',
+          comment_analysis: 'unique authors duplicates terms',
+          reply_drafts: 'drafts pending held issues',
+          purchase_objections: 'friction issues leads authors',
+          reels_comparison: 'reels unique leads demand',
+          content_ideas: 'demand leads friction reels',
+          full_workflow: 'ready pending held issues',
+        }[workflow]
+  for (const k of keys.split(' ')) {
+    const [n, l] = kpis[k],
+      cell = add(grid, 'div', '', 'ig-stat')
+    add(cell, 'b', n)
+    add(cell, 'span', l)
+  }
+  const source = (p, r) =>
+    r?.code
+      ? link(p, 'https://www.instagram.com/reel/' + r.code + '/', r.source_id + ' ↗')
+      : add(p, 'span', r?.source_id || '')
+  const sections = [...document.querySelectorAll('#report-body .chapter')]
+  const byRef = new Map(rows.map((r) => [r.ref, r])),
+    leads = data.queue.map((id) => byRef.get(id))
+  const highlights = {
+    reply_drafts: proof.replies,
+    comment_analysis: proof.quality,
+    purchase_objections: proof.barriers,
+    content_ideas: proof.intent,
+    lead_detection: proof.queue,
+  }
+  cite(
+    summary,
+    highlights[workflow]?.length
+      ? highlights[workflow]
+      : [
+          ...proof.intent.slice(0, 2),
+          ...proof.replies.slice(0, 2),
+          ...proof.issues.slice(0, 2),
+          ...proof.barriers.slice(0, 1),
+          ...proof.quality.slice(0, 1),
+        ],
+  )
+  const empty = (p) =>
+    add(p, 'p', t('No matching evidence in the captured sample.', '已采样记录中没有对应证据。'), 'note')
+  function bars(p, counts, max) {
+    const items = Object.entries(counts).filter(([, n]) => n != null)
+    if (!items.some(([, n]) => n > 0)) return empty(p)
+    const chart = add(p, 'div', '', 'ig-chart')
+    for (const [k, n] of items) {
+      const b = add(chart, 'div', '', 'ig-bar')
+      add(b, 'span', name(k))
+      const icon = svg(b, 'svg', {
+        viewBox: '0 0 100 8',
+        preserveAspectRatio: 'none',
+        'aria-hidden': true,
+      })
+      svg(icon, 'rect', { width: 100, height: 8, fill: '#efedf6' })
+      svg(icon, 'rect', {
+        width: (100 * n) / Math.max(max, 1),
+        height: 8,
+        fill: ['review_first', 'inquiry'].includes(k) ? '#b84177' : '#7460bb',
+      })
+      add(b, 'b', n)
+    }
+  }
+  function line(p, r) {
+    const card = add(p, 'div', '', 'ig-row'),
+      meta = add(card, 'div', '', 'meta'),
+      body = add(card, 'div')
+    if (r) {
+      source(
+        meta,
+        reels.find((v) => v.source_id === r.source),
+      )
+      if (p.dataset.view === 'evidence') {
+        card.id = 'e-' + r.ref
+        add(meta, 'span', r.ref)
+      } else link(meta, '#e-' + r.ref, r.ref)
+      add(meta, 'br')
+      add(meta, 'span', r.author || '—')
+      add(meta, 'br')
+      add(meta, 'span', day(r.date))
+    }
+    return { card, meta, body }
+  }
+  const translation = (el, r, field) => {
+    if (r.translation?.[field])
+      add(el, 'p', t('Translation · ', '译文 · ') + r.translation[field], 'ig-translation').dir = 'auto'
+  }
+  const showQuote = (el, r) => {
+    add(el, 'p', r.text || t('No text', '无文本'), 'quote').dir = 'auto'
+    translation(el, r, 'text')
+  }
+  function list(p, items, draw, filter) {
+    if (!items.length) return empty(p)
+    let search, select, out
+    if (filter) {
+      const c = add(p, 'div', '', 'ig-controls')
+      select = add(c, 'select')
+      select.setAttribute('aria-label', t('Filter', '筛选'))
+      for (const v of ['', ...new Set(items.map(filter))])
+        add(select, 'option', v ? name(v) : t('All', '全部')).value = v
+      search = add(c, 'input')
+      search.placeholder = t('Search comments or account', '搜索评论或匿名账号')
+      search.setAttribute('aria-label', search.placeholder)
+      out = add(c, 'output', '', 'meta')
+    }
+    const entries = items.map((r) => {
+      const { body, card } = line(p, r)
+      draw(body, r)
+      return card
+    })
+    if (filter) {
+      function update() {
+        let n = 0
+        entries.forEach((el, i) => {
+          el.hidden = !!(
+            (select.value && filter(items[i]) !== select.value) ||
+            !el.textContent.toLowerCase().includes(search.value.toLowerCase())
+          )
+          if (!el.hidden) n++
+        })
+        out.textContent = n + ' / ' + items.length
+      }
+      search.oninput = select.onchange = update
+      update()
+      if (p.dataset.view === 'evidence')
+        document.addEventListener('click', (e) => {
+          if (e.target.closest('a[href^="#e-C"]')) {
+            search.value = select.value = ''
+            update()
+          }
+        })
+    }
+  }
+  const guides = {
+    price: [
+      ['What does each option cost?', '不同版本分别多少钱？'],
+      [
+        'Show the confirmed price, currency and what each option includes.',
+        '标出已核实的币种、售价与各版本包含的内容。',
+      ],
+      ['Which version would you choose?', '你会选哪个版本？'],
+    ],
+    size: [
+      ['Will it fit? Check these measurements first.', '能不能穿？先看这几个尺寸。'],
+      [
+        'Show where to measure and list the verified dimensions for this variant.',
+        '演示量取位置，列出对应款式已核实的尺寸。',
+      ],
+      ['Which measurement would help you decide?', '你还需要哪个尺寸才能决定？'],
+    ],
+    shipping: [
+      ['Can we ship to your area?', '你的地区可以配送吗？'],
+      [
+        'Show where to check destinations, fees and delivery estimates.',
+        '演示如何查询配送范围、费用和预计时效。',
+      ],
+      ['Check your destination before checkout.', '下单前先查目的地。'],
+    ],
+    booking: [
+      ['How do I reserve a date?', '怎样预订档期？'],
+      ['Show the calendar, time zone and confirmation step.', '展示日历、时区与确认步骤。'],
+      ['Check the calendar for your preferred date.', '先查询心仪日期的可用档期。'],
+    ],
+    availability: [
+      ['Is this option still available?', '这个选项现在还有吗？'],
+      [
+        'Demonstrate a live availability check and where to find alternatives.',
+        '演示查询可用状态及替代方案的入口。',
+      ],
+      ['Check availability before committing.', '确认可用状态后再决定。'],
+    ],
+    order: [
+      ['How do I order the item in this Reel?', '视频同款怎么买？'],
+      [
+        'Follow the product code from the Reel to the correct option and checkout.',
+        '从视频款号进入对应商品，演示选款和结账。',
+      ],
+      ['Match the item code before ordering.', '下单前请核对款号。'],
+    ],
+    color: [
+      ['Which color looks right in daylight?', '自然光下哪个颜色更合适？'],
+      [
+        'Film each verified shade under identical light with its label.',
+        '在同样光线下展示各款颜色并标明色号。',
+      ],
+      ['Which shade should we show close up?', '还想近看哪个色号？'],
+    ],
+    compatibility: [
+      ['Will this work with my model?', '我的型号可以使用吗？'],
+      [
+        'Show where to find the model name and how to check compatibility.',
+        '演示在哪里查看型号以及如何查询兼容列表。',
+      ],
+      ['Match your model with the supported list.', '先对照支持列表核实型号。'],
+    ],
+    serviceGuide: [
+      ['Where can I get an update?', '怎样查询处理进展？'],
+      [
+        'Show the verified support route and how to continue an existing case.',
+        '演示官方客服入口及如何继续已有工单。',
+      ],
+      ['Keep order details in the private support thread.', '请在私密客服会话中提供订单信息。'],
+    ],
+    explore: [
+      ['What would you like us to demonstrate next?', '下一次你希望看到什么演示？'],
+      [
+        'Show two specific options and ask viewers to compare one difference.',
+        '展示两个选项，请观众比较一处差异。',
+      ],
+      ['Tell us what would help you decide.', '告诉我们哪项信息有助于你做决定。'],
+    ],
+  }
+  const guide = (key, i) => guides[key][i][+zh]
+  const top = needs[0]
+  function faq(key) {
+    const examples = episode(key).filter((item) => item.spread && !item.discounted?.length)
+    if (key === 'price' && examples.length)
+      return examples
+        .slice(0, 3)
+        .map(
+          (c) =>
+            c.sku +
+            ' · ' +
+            Object.entries(c.versions)
+              .map(([k, v]) => name(k) + ' ' + v)
+              .join(' / '),
+        )
+        .join(' · ')
+    const phrases = {
+      price: t(
+        'Which option are you interested in? We can check its current price and what it includes.',
+        '你想了解哪个版本？我们可以核对当前价格和包含的内容。',
+      ),
+      order: t(
+        'Which item caught your eye? We can check its code and the correct ordering page.',
+        '你看中的是哪件商品？我们可以帮你核实款号和下单入口。',
+      ),
+      size: t(
+        'Which size do you usually wear? We can verify the measurements for this option.',
+        '你平时穿什么尺码？我们可以核对这款的具体尺寸。',
+      ),
+      shipping: t(
+        'Which country or region should we check for delivery options?',
+        '需要查询哪个国家或地区的配送方式？',
+      ),
+      availability: t('Which option should we check for availability?', '你想查询哪个选项的可用状态？'),
+      booking: t('Which date and time zone should we check?', '请问需要查询哪一天、哪个时区的档期？'),
+      compatibility: t(
+        'Which model are you checking? Please leave out the serial number.',
+        '你想核实哪个型号？请勿公开序列号。',
+      ),
+      color: t('Which shade would you like to see in daylight?', '想看哪个色号的自然光效果？'),
+      serviceGuide: t(
+        'Please continue in your existing support conversation and keep order details private.',
+        '请在已有客服会话中继续沟通，避免公开订单详情。',
+      ),
+      explore: t('Which detail should we show next?', '下一条视频你希望了解哪个细节？'),
+    }
+    return phrases[key]
+  }
+  const topic =
+    top?.key ||
+    (s.independent_issues
+      ? 'serviceGuide'
+      : {
+          product_path: 'order',
+          checkout: 'order',
+          delivery_trust: 'shipping',
+          stock_gap: 'availability',
+        }[byRef.get(proof.barriers[0])?.barrier] || 'explore')
+  const episode = (key) =>
+    data.catalog.filter((c) => needs.find((g) => g.key === key)?.sources.includes(c.source))
+  const channels = {
+    product_path: t(
+      'Test the exact product code from the Reel through to the item page.',
+      '从视频里的具体款号开始，复现进入商品页的步骤。',
+    ),
+    checkout: t(
+      'Reproduce the reported step on a test cart without submitting payment.',
+      '用测试购物车复现出错步骤，不提交付款。',
+    ),
+    stock_gap: t(
+      'Confirm the specific option before proposing alternatives.',
+      '先核实具体款式的库存再推荐替代款。',
+    ),
+    delivery_trust: t(
+      'Confirm the carrier policy and the escalation route for missing parcels.',
+      '核实承运规则与丢件申诉路径。',
+    ),
+  }
+  for (const [i, k] of selected.entries()) {
+    const p = sections[i]
+    p.dataset.view = k
+    const badge = p.querySelector('.chapter-number')
+    if (badge && zh) badge.textContent = '第 ' + String(i + 1).padStart(2, '0') + ' 节'
+    if (k === 'decisions') {
+      const phase = (time, owner, text, measure, ids) => {
+        const block = add(p, 'div', '', 'ig-phase')
+        add(block, 'div', time, 'ig-tag')
+        const detail = add(block, 'div')
+        add(detail, 'strong', owner)
+        add(detail, 'p', text)
+        add(detail, 'p', t('Check · ', '验收 · ') + measure, 'note')
+        cite(detail, ids)
+      }
+      const first = leads.find((r) => r.action === 'review_first')
+      if (s.independent_issues)
+        phase(
+          t('24 hours', '24 小时'),
+          t('Customer care', '客户支持'),
+          data.insights.serviceThemes[0]?.check ||
+            (s.cross_reel_issues
+              ? t(
+                  'Reconcile repeated reports across Reels in a single service conversation.',
+                  '先合并核查跨视频出现的相同反馈，在一个会话里继续处理。',
+                )
+              : t(
+                  'Check current case status and assign a support owner.',
+                  '核实工单状态，为每个独立问题分派负责人。',
+                )),
+          t('One status record per distinct issue.', '每个独立问题都有一条状态记录。'),
+          proof.issues,
+        )
+      if (first)
+        phase(
+          t('24 hours', '24 小时'),
+          t('Sales review', '销售跟进'),
+          first.check,
+          t(
+            'Confirm the requested details before approving a draft.',
+            '审核草稿前逐项确认顾客所问的信息。',
+          ),
+          leads
+            .filter((r) => r.action === 'review_first')
+            .slice(0, 3)
+            .map((r) => r.ref),
+        )
+      if (
+        !allOld &&
+        (audit.gaps ||
+          s.actions.check_thread ||
+          s.actions.verify_history ||
+          (audit.assessed && s.lead_reply_quality.dm_redirect))
+      )
+        phase(
+          t('24 hours', '24 小时'),
+          t('Inbox review', '会话核查'),
+          audit.gaps
+            ? t(
+                'Check whether the missing details were sent privately. Correct the existing conversation only if still needed.',
+                '核查私信是否已补充遗漏信息，确有需要时仅在原对话补充。',
+              )
+            : t(
+                'Verify dates, reply authors and private handoffs before further outreach.',
+                '先核实日期、回复人和私信交接情况。',
+              ),
+          t('Record the outcome of each reviewed conversation.', '为已查对话记录处理结果。'),
+          [
+            ...proof.replies,
+            ...leads
+              .filter((r) => ['check_thread', 'verify_history'].includes(r.action))
+              .map((r) => r.ref),
+          ].slice(0, 4),
+        )
+      if (proof.barriers.length)
+        phase(
+          t('48 hours', '48 小时'),
+          t('Store operations', '店铺运营'),
+          channels[byRef.get(proof.barriers[0]).barrier] ||
+            t('Verify the stated concern with the product team.', '向商品团队核实用户明确提出的顾虑。'),
+          t('Record whether the issue can be reproduced.', '记录是否能复现。'),
+          proof.barriers,
+        )
+      phase(
+        t('7 days', '7 天'),
+        t('Content experiment', '内容实验'),
+        guide(topic, 1),
+        t('Publish one variation with one clear next step.', '发布一个只调整一项信息的版本。'),
+        top?.refs || proof.quality,
+      )
+      phase(
+        t('30 days', '30 天'),
+        t('Performance review', '复盘'),
+        t(
+          'Match observation windows and rankings. Track distinct inquiring accounts alongside repeated questions.',
+          '对齐观察窗口和排序，同时比较询单账号与重复提问。',
+        ),
+        t(
+          'Baseline · ' +
+            s.inquiry_accounts +
+            ' identifiable inquiring accounts across ' +
+            s.unique +
+            ' comments.',
+          '基线为 ' + s.unique + ' 条评论中的 ' + s.inquiry_accounts + ' 个可识别询单账号。',
+        ),
+        proof.intent,
+      )
+    }
+    if (k === 'queue') {
+      if (s.inquiries) {
+        add(p, 'h3', t('Buying signal × follow-up priority', '需求类型与跟进优先级'))
+        const grid = add(p, 'div', '', 'ig-matrix')
+        for (const title of [
+          t('Inquiry type', '询单类型'),
+          name('review_first'),
+          name('check_thread'),
+          t('Deferred or merged', '暂缓或合并'),
+        ])
+          add(grid, 'span', title)
+        const max = Math.max(1, ...Object.values(matrix).flatMap(Object.values))
+        for (const [type, cells] of Object.entries(matrix)) {
+          add(grid, 'span', name(type))
+          for (const n of Object.values(cells))
+            add(grid, 'b', n || '—').style.backgroundColor =
+              'rgba(116,80,192,' + (0.03 + (0.15 * n) / max) + ')'
+        }
+        add(
+          p,
+          'p',
+          t(
+            'One cell per inquiry. Order and booking requests take precedence over other needs. A review priority does not predict a sale.',
+            '每条询单只统计一次，下单及预约优先归类。优先级只用于安排核查顺序。',
+          ),
+          'note',
+        )
+        add(p, 'h3', t('Next step by inquiry', '逐条跟进建议'))
+      }
+      list(
+        p,
+        leads,
+        (el, r) => {
+          add(el, 'strong', name(r.action) + ' · ' + name(r.status))
+          showQuote(el, r)
+          add(
+            el,
+            'p',
+            name(r.signal) + '  /  ' + r.needs.split('|').map(name).join(' · ') + '  /  ' + name(r.when),
+            'note',
+          )
+          if (r.action === 'hold')
+            add(
+              el,
+              'p',
+              t('Check existing answers. Do not duplicate outreach.', '核对已有答复，暂缓重复联系。'),
+              'note',
+            )
+          else if (r.check) add(el, 'p', r.check, 'note')
+          if (r.related) {
+            add(
+              el,
+              'span',
+              t('Same account · coordinate before sending ', '同一账号，先核对其他留言 '),
+              'note',
+            )
+            for (const id of r.related) link(el, '#e-' + id, id + ' ')
+          }
+        },
+        (r) => r.action,
+      )
+    }
+    if (k === 'quality') {
+      bars(p, s.categories, s.unique)
+      if (s.categories.keyword_response)
+        note(
+          p,
+          t('Campaign effect', '活动影响'),
+          fraction(s.categories.keyword_response, s.unique) + t(' keyword responses', ' 为活动口令'),
+          t(
+            'Keep campaign replies separate from explicit buying requests. Check the caption before interpreting a single word.',
+            '活动口令单列，先核对文案引导再判断单词留言的含义。',
+          ),
+          rows
+            .filter((r) => r.category === 'keyword_response')
+            .slice(0, 3)
+            .map((r) => r.ref),
+        )
+      if (s.independent_issues && !selected.includes('issues'))
+        note(
+          p,
+          t('Service demand', '服务需求'),
+          t(
+            s.support_rows + ' comments map to ' + s.independent_issues + ' service cases.',
+            s.support_rows + ' 条服务反馈归并为 ' + s.independent_issues + ' 个问题。',
+          ),
+          t('Reconcile repeated reports before assigning cases.', '分派工单前先核对重复反馈。'),
+          proof.issues,
+        )
+      if (!s.inquiries && !s.independent_issues && !selected.includes('ideas'))
+        note(p, t('Next test', '下次测试'), guide(topic, 0), guide(topic, 1), proof.quality)
+
+      const uncertain = rows.filter((r) =>
+        [
+          'possible_price',
+          'product_identity',
+          'product_interest',
+          'link_request',
+          'return_request',
+        ].includes(r.category),
+      )
+      if (uncertain.length) {
+        add(p, 'h3', t('Interest to verify · excluded from leads', '待核实兴趣 · 不计入询单'))
+        list(
+          p,
+          uncertain,
+          (el, r) => {
+            add(el, 'strong', name(r.category))
+            showQuote(el, r)
+          },
+          (r) => r.category,
+        )
+      }
+    }
+    if (k === 'timing') bars(p, s.inquiry_recency, s.inquiries)
+    if (k === 'replies') {
+      if (audit.assessed) {
+        score(p, [
+          [
+            fraction(audit.assessed, s.inquiries),
+            t('Public replies assessed / inquiries', '已核查公开答复 / 询单'),
+          ],
+          [fraction(audit.complete, audit.assessed), t('Complete / assessed', '完整回答 / 已核查')],
+          [
+            fraction(audit.repeated, audit.assessed),
+            t('Repeated wording / assessed', '重复措辞 / 已核查'),
+          ],
+        ])
+        bars(p, s.lead_reply_quality, audit.assessed)
+        add(
+          p,
+          'p',
+          t(
+            'One assessment per inquiry. Repeated wording is measured within a merchant after masking. It does not establish automation.',
+            '按询单逐条评估。重复措辞按同一商家脱敏后的相同答复计算，不能据此判断使用了自动回复。',
+          ),
+          'note',
+        )
+        for (const ids of audit.groups)
+          note(
+            p,
+            t('Repeated response', '重复答复'),
+            t(ids.length + ' inquiries received the same wording.', ids.length + ' 条询单收到相同措辞。'),
+            ids.some((id) => ['partial', 'template'].includes(byRef.get(id).quality))
+              ? t(
+                  'Check the missing facts before reusing this response.',
+                  '复用这段话术前先补齐遗漏的信息。',
+                )
+              : t(
+                  'Check the terms for each item before reusing the wording.',
+                  '复用措辞前逐项核实商品条件。',
+                ),
+            ids,
+          )
+      }
+      if (s.inquiries) {
+        add(p, 'h3', t('Public reply coverage', '公开会话覆盖情况'))
+        bars(p, s.lead_status, s.inquiries)
+      }
+      if (s.lead_reply_quality.dm_redirect)
+        add(
+          p,
+          'p',
+          t(
+            'A public DM reference cannot confirm delivery or resolution.',
+            '提及私信不能证明已送达或已解决。',
+          ),
+          'note',
+        )
+      list(
+        p,
+        rows.filter((r) => r.reply),
+        (el, r) => {
+          add(
+            el,
+            'strong',
+            r.quality ? name(r.quality) : t('Answer quality not assessed', '答复质量未评估'),
+          )
+          showQuote(el, r)
+          add(el, 'p', t('Merchant · ', '商家 · ') + r.reply, 'draft').dir = 'auto'
+          translation(el, r, 'reply')
+          if (r.reason) add(el, 'p', r.reason, 'note')
+          if (r.quality && r.category === 'inquiry')
+            add(
+              el,
+              'p',
+              r.when === 'expired'
+                ? t('For research only.', '仅用于研究。')
+                : r.quality === 'complete'
+                  ? t(
+                      'Keep this thread closed to duplicate outreach. Recheck prices before reusing the answer.',
+                      '避免重复联系，复用这条答复前先核实现价。',
+                    )
+                  : r.quality === 'dm_redirect'
+                    ? t(
+                        'Confirm the private handoff in the existing conversation.',
+                        '在原会话核查私信交接情况。',
+                      )
+                    : t(
+                        'Verify the missing details before correcting the answer · ',
+                        '先核查缺失信息，再决定是否补充 · ',
+                      ) + r.needs.split('|').map(name).join(' / '),
+              'note',
+            )
+        },
+        (r) => r.status,
+      )
+    }
+    if (
+      k === ['intent', 'copy', 'queue', 'barriers', 'ideas'].find((key) => selected.includes(key)) &&
+      data.catalog.length
+    ) {
+      add(p, 'h3', t('Listed variants · confirm before quoting', '文案所列款式 · 报价前复核'))
+      for (const item of data.catalog) {
+        const { meta, body } = line(p)
+        source(
+          meta,
+          reels.find((r) => r.source_id === item.source),
+        )
+        add(body, 'strong', [item.sku, item.name].filter(Boolean).join(' · '))
+        if (item.price) add(body, 'p', name('price') + ' · ' + item.price)
+        if (item.discounted?.length)
+          add(
+            body,
+            'p',
+            t('A discount was listed. Check the applicable period.', '文案涉及折扣，请核实有效期。'),
+            'note',
+          )
+        for (const [version, price] of Object.entries(item.versions || {}))
+          add(body, 'p', name(version) + ' · ' + price)
+        if (item.spread) add(body, 'p', t('Price difference · ', '两档价差 · ') + item.spread, 'ig-tag')
+        if (item.url && /^https:\/\/[^\s?#]+$/.test(item.url))
+          link(body, item.url, t('Product page', '商品页'))
+      }
+    }
+    if (k === 'copy') {
+      if (needs.some((x) => x.accounts > 1) && !allOld) {
+        add(p, 'h3', t('Reusable answers for approval', '可复用答疑草案'))
+        for (const g of needs.slice(0, 3).filter((x) => x.accounts > 1))
+          note(p, name(g.key), guide(g.key, 0), faq(g.key), g.refs)
+        add(p, 'h3', t('Individual drafts', '逐条回复草稿'))
+      }
+      list(
+        p,
+        rows.filter((r) => r.draft),
+        (el, r) => {
+          add(
+            el,
+            'strong',
+            r.gate === 'check_thread'
+              ? t('Check the conversation first', '先核对原对话')
+              : t('Pending approval', '待人工审核'),
+          )
+          showQuote(el, r)
+          if (r.check) add(el, 'p', r.check, 'note')
+          if (r.related)
+            add(
+              el,
+              'p',
+              t('Same account. Check related threads before sending. ', '同一账号，先核查其他对话。') +
+                r.related.join(' · '),
+              'note',
+            )
+          const q = add(el, 'p', r.draft, 'draft')
+          q.dir = 'auto'
+          translation(el, r, 'draft')
+          const b = add(el, 'button', t('Copy draft', '复制草稿'))
+          b.onclick = async () => {
+            try {
+              await navigator.clipboard.writeText(r.draft)
+              b.textContent = t('Copied', '已复制')
+            } catch {
+              const range = document.createRange()
+              range.selectNodeContents(q)
+              const selection = window.getSelection()
+              selection.removeAllRanges()
+              selection.addRange(range)
+              b.textContent = t('Selected · copy manually', '已选中，请手动复制')
+            }
+          }
+        },
+        (r) => r.category,
+      )
+    }
+    if (k === 'barriers') {
+      const path = rows.filter((r) => !r.issue && (r.barrier || r.category === 'objection'))
+      if (path.length) {
+        const tags = {}
+        for (const r of path) tags[r.barrier || 'objection'] = (tags[r.barrier || 'objection'] || 0) + 1
+        bars(p, tags, path.length)
+        list(
+          p,
+          path,
+          (el, r) => {
+            add(el, 'strong', name(r.barrier || r.category))
+            showQuote(el, r)
+            add(
+              el,
+              'p',
+              channels[r.barrier] ||
+                t(
+                  'Check what the customer compared before changing the offer.',
+                  '调整商品方案前，先了解用户比较的对象。',
+                ),
+              'note',
+            )
+          },
+          (r) => r.barrier || r.category,
+        )
+      } else if (!s.inquiries && !s.independent_issues)
+        add(
+          p,
+          'p',
+          t(
+            'Ask which detail people need before ordering. Code the answers separately from reactions.',
+            '下一次询问用户下单前最需要哪项信息，回答与简单互动分开统计。',
+          ),
+        )
+      if (top)
+        note(p, t('Information request', '信息需求'), guide(top.key, 0), guide(top.key, 1), top.refs)
+    }
+    if (k === 'issues') {
+      const cases = new Map()
+      for (const r of rows.filter((x) => x.issue)) {
+        if (!cases.has(r.issue)) cases.set(r.issue, [])
+        cases.get(r.issue).push(r)
+      }
+      if (cases.size) {
+        const groups = [...cases.values()].sort(
+          (a, b) =>
+            Number(b.some((x) => x.priority === 'high')) - Number(a.some((x) => x.priority === 'high')) ||
+            b.length - a.length,
+        )
+        score(p, [
+          [s.independent_issues, t('Distinct cases', '独立问题')],
+          [
+            groups.filter((g) => g.some((x) => x.priority === 'high')).length,
+            t('Flagged for priority review', '优先核查'),
+          ],
+          [s.cross_reel_issues, t('Across several Reels', '跨视频重复')],
+        ])
+        for (const theme of data.insights.serviceThemes)
+          note(
+            p,
+            t('Reported theme', '反馈主题'),
+            theme.title + ' · ' + theme.count,
+            theme.check,
+            theme.refs,
+          )
+        for (const group of groups) {
+          const r = group.find((x) => x.action !== 'merge') || group[0]
+          const { body } = line(p, r)
+          add(
+            body,
+            'strong',
+            t('Case ', '问题 ') +
+              r.issue.slice(1) +
+              ' · ' +
+              name(r.team || 'support') +
+              ' · ' +
+              name(r.action),
+          )
+          showQuote(body, r)
+          if (r.check) add(body, 'p', r.check, 'note')
+          if (group.length > 1) {
+            add(
+              body,
+              'p',
+              t(
+                'Reconcile ' + group.length + ' mentions before replying once in the existing thread.',
+                '共 ' + group.length + ' 条反馈，请合并核对后仅在原会话回应。',
+              ),
+              'note',
+            )
+            cite(
+              body,
+              group.map((x) => x.ref),
+            )
+          }
+        }
+      } else empty(p)
+    }
+    if (k === 'intent') {
+      if (needs.length) {
+        add(
+          p,
+          'p',
+          t(
+            'Topics can overlap. Shares use explicit inquiries as the denominator.',
+            '一条询单可涉及多个主题，占比以明确询单为分母。',
+          ),
+          'note',
+        )
+        bars(p, Object.fromEntries(needs.map((g) => [g.key, g.count])), s.inquiries)
+        for (const g of needs) {
+          const { body } = line(p, byRef.get(g.refs[0]))
+          add(body, 'strong', name(g.key) + ' · ' + fraction(g.count, s.inquiries))
+          add(body, 'p', guide(g.key, 0))
+          add(
+            body,
+            'p',
+            t('Distinct accounts · ', '独立账号 · ') +
+              g.accounts +
+              '   /   ' +
+              t('Priority reviews · ', '优先核查 · ') +
+              g.ready,
+            'note',
+          )
+          if (g.gaps.length)
+            add(
+              body,
+              'p',
+              t(
+                'Check whether these public answers covered the question.',
+                '核查已有公开答复是否回答了问题。',
+              ),
+              'note',
+            )
+          cite(body, g.gaps.length ? g.gaps : g.refs.slice(1))
+        }
+      } else empty(p)
+    }
+    if (k === 'ideas') {
+      const picks = needs.length
+        ? needs.slice(0, 3)
+        : [
+            {
+              key: topic,
+              refs: proof.issues.length
+                ? proof.issues
+                : proof.barriers.length
+                  ? proof.barriers
+                  : proof.quality,
+            },
+          ]
+      for (const [ix, g] of picks.entries()) {
+        const { body, meta } = line(p)
+        add(meta, 'div', t('Concept ', '选题 ') + String(ix + 1).padStart(2, '0'), 'ig-tag')
+        add(
+          meta,
+          'span',
+          g.accounts >= 2 ? t('Recurring question', '多个账号提及') : t('Hypothesis', '待验证'),
+        )
+        add(body, 'strong', guide(g.key, 0))
+        const products = episode(g.key)
+        const prices = products.filter((r) => r.spread)
+        const steps = add(body, 'div', '', 'ig-script')
+        const shot = (time, text) => {
+          const row = add(steps, 'p')
+          add(row, 'b', time)
+          row.append(text)
+        }
+        shot(
+          '00–03 s',
+          products.length
+            ? t('Open on the item · ', '首帧展示款号 · ') + products[0].sku
+            : t('Open with the question above.', '首帧打出上述问题。'),
+        )
+        shot('03–12 s', guide(g.key, 1))
+        shot('12–18 s', guide(g.key, 2))
+        if (g.key === 'price' && prices.length)
+          add(
+            body,
+            'p',
+            t('Before filming, verify the caption prices for ', '拍摄前核实以下款号的两档文案价格 · ') +
+              prices
+                .slice(0, 3)
+                .map((r) => r.sku)
+                .join(' / '),
+            'note',
+          )
+        if (!selected.includes('copy') || !g.accounts || g.accounts < 2 || allOld)
+          add(
+            body,
+            'p',
+            t('Pinned answer for review · ', '置顶答疑草案 · ') + (allOld ? guide(g.key, 1) : faq(g.key)),
+            'draft',
+          )
+        add(
+          body,
+          'p',
+          g.count
+            ? t(
+                'Baseline · ' +
+                  g.count +
+                  ' of ' +
+                  s.unique +
+                  ' sampled comments asked about ' +
+                  g.title +
+                  '. Compare this share and distinct inquiring accounts after the test.',
+                '基线为 ' +
+                  s.unique +
+                  ' 条评论中有 ' +
+                  g.count +
+                  ' 条询问“' +
+                  g.title +
+                  '”。实验后同时比较该比例与询单账号数。',
+              )
+            : s.independent_issues
+              ? t(
+                  'Compare repeated issues per account in the next matched sample.',
+                  '下一批同口径样本对比同一账号重复反馈的问题数。',
+                )
+              : t(
+                  'Measure distinct accounts that ask specific questions in the next sample.',
+                  '下一批样本统计提出具体问题的独立账号数。',
+                ),
+          'note',
+        )
+        cite(body, g.refs)
+      }
+    }
+    if (k === 'compare') {
+      for (const r of reels) {
+        const { body, meta } = line(p)
+        source(meta, r)
+        if (!r.unique) {
+          add(body, 'span', r.unique === 0 ? t('Empty sample', '样本为空') : t('Not sampled', '未采集'))
+          continue
+        }
+        add(body, 'strong', fraction(r.inquiries, r.unique) + ' · ' + t('Inquiry share', '询单占比'))
+        add(
+          body,
+          'p',
+          name(r.prompt_channel) +
+            '  /  ' +
+            (r.span.length
+              ? [...new Set(r.span)].map(day).join(' – ')
+              : t('Dates unavailable', '日期未知')),
+          'note',
+        )
+        if (r.missing) add(body, 'p', t('Missing dates · ', '日期缺失 · ') + r.missing, 'note')
+        score(body, [
+          [r.accounts, t('Inquiring accounts', '询单账号')],
+          [r.ready, name('review_first')],
+          [r.cases, t('Service cases', '服务问题')],
+        ])
+        if (r.topics.length)
+          add(body, 'p', r.topics.map(([key, n]) => name(key) + ' ' + n).join('   ·   '))
+        else add(body, 'p', t('No explicit inquiry in this sample.', '这批样本中未见明确询单。'), 'note')
+        cite(
+          body,
+          leads
+            .filter((x) => x.source === r.source_id)
+            .slice(0, 3)
+            .map((x) => x.ref),
+        )
+      }
+    }
+    if (k === 'sampling') {
+      for (const m of metrics) {
+        const { body, meta } = line(p)
+        source(
+          meta,
+          reels.find((r) => r.source_id === m.source_id),
+        )
+        add(
+          body,
+          'strong',
+          name(m.sort) + ' · ' + m.pages + t(m.pages === 1 ? ' batch' : ' batches', ' 批'),
+        )
+        add(
+          body,
+          'p',
+          t('Rows', '原始') +
+            ' ' +
+            m.raw +
+            '  /  ' +
+            t('Unique', '去重') +
+            ' ' +
+            m.unique +
+            '  /  ' +
+            name('inquiry') +
+            ' ' +
+            m.inquiries,
+        )
+      }
+    }
+    if (k === 'evidence')
+      list(
+        p,
+        rows,
+        (el, r) => {
+          add(el, 'strong', [name(r.category), name(r.status)].join(' · '))
+          showQuote(el, r)
+          if (r.reply) {
+            add(el, 'p', r.reply, 'note').dir = 'auto'
+            translation(el, r, 'reply')
+          }
+        },
+        (r) => r.category,
+      )
+  }
+  for (const r of reels) {
+    const { meta, body } = line(
+      document.querySelector('#source-register') || sections[selected.length] || sections.at(-1),
+    )
+    source(meta, r)
+    add(body, 'strong', r.code || t('Provided comments', '提供的评论'))
+    add(
+      body,
+      'p',
+      r.unique == null
+        ? t('Unavailable', '未能采集')
+        : r.unique +
+            t(' distinct comments', ' 条独立评论') +
+            '  ·  ' +
+            r.pages +
+            t(r.pages === 1 ? ' batch' : ' batches', ' 批'),
+    )
+    if (r.issues.includes('count_mismatch'))
+      add(
+        body,
+        'p',
+        t(
+          'Platform totals differ. Figures use captured rows.',
+          '平台返回总量不一致。统计以实采记录为准。',
+        ),
+        'note',
+      )
+    if (r.issues.includes('owner_unknown'))
+      add(body, 'p', t('Account owner unverified.', '账号主体未核实。'), 'note')
+  }
+})()
+</script>
+</body>
+</html>
