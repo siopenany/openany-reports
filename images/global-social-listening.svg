@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Global Social Listening</title>
+  <path d="M90 27A45 45 0 1 0 104.46 80.5H84" fill="none" stroke="#101319" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23 94 16.5 113.5Q15.6 116.6 18.5 115.2L42 104Z" fill="#101319"/>
+  <g fill="#0047FF">
+    <rect x="32.75" y="46.5" width="10.5" height="15" rx="5.25"/>
+    <rect x="47.25" y="40.5" width="10.5" height="27" rx="5.25"/>
+    <rect x="61.75" y="32.5" width="10.5" height="43" rx="5.25"/>
+    <rect x="76.25" y="40.5" width="10.5" height="27" rx="5.25"/>
+    <rect x="90.75" y="46.5" width="10.5" height="15" rx="5.25"/>
+  </g>
+</svg>
