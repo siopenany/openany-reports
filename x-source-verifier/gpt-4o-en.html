@@ -1,0 +1,1282 @@
+<!doctype html>
+<html lang="en" translate="no" data-report="x-verifier-v5" data-downloads="disabled">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>@sama · X · Source &amp; quote review | OpenAny</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#10141e;--muted:#525f73;--dim:#5c697e;--rule:#dfe5ee;--hair:#e9edf4;--blue:#0649ff;--aqua:#1daea6;--bg:#f6f8fb;--pos:#008779;--neg:#cd5137;--mix:#be8214;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--g:58px;--top:66px}
+html{scroll-padding-top:calc(var(--top) + 15px);background:#f1f4f8;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;color:var(--ink);line-height:1.75;font-variant-numeric:tabular-nums;letter-spacing:0}
+[hidden]{display:none!important}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,input,select{font:inherit;color:inherit}
+button,a,select{touch-action:manipulation}
+button,select,summary{cursor:pointer}
+button{background:none;border:0;padding:0;display:inline-flex;justify-content:center;align-items:center;gap:7px}
+button:hover{color:var(--blue)}
+button:disabled{cursor:default;opacity:.35}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+::selection{background:#d9e6ff}
+h1,h2,h3,p,ol,ul,blockquote,figure,dl,dd{margin:0}
+b,strong,h3{font-weight:600}
+h2,h1{font-weight:650}
+p{color:#354256;text-wrap:pretty}
+p+p{margin-top:12px}
+small,figcaption,.footnote{font-size:13px;line-height:1.68;color:var(--dim)}
+figcaption,.footnote{margin-top:15px}
+.mono,code{font:12px/1.7 var(--mono)}
+svg{flex:none;vertical-align:middle}
+.skip{position:fixed;left:16px;top:-90px;background:white;padding:8px;z-index:30}
+.skip:focus{top:12px}
+.paper{max-width:1160px;margin:0 auto;background:white;box-shadow:0 0 0 1px #e2e7f0}
+.mast,footer,.brand,.actions,.actions a,.coverfoot,.coverfoot a,footer div,footer div a,.back,.view,.dhead,.dialogfoot{display:flex;align-items:center}
+.mast{height:var(--top);border-bottom:1px solid var(--rule);background:white;position:sticky;top:0;z-index:20;padding:0 var(--g)}
+.brand{color:#0e1119;gap:9px;font-size:21px;font-weight:650;line-height:1}
+.brand b{color:var(--blue);font-weight:inherit}
+.brand:hover{text-decoration:none}
+.division{color:var(--dim);margin-left:16px;padding-left:15px;border-left:1px solid #d6dce6;font:13px/18px var(--mono)}
+.actions{margin-left:auto;gap:26px;font-size:13px;font-weight:500}
+.actions a,.actions button,.back{gap:7px;color:#36455b;min-height:36px}
+.actions a:hover,.actions button:hover,.back:hover{color:var(--blue);text-decoration:none}
+.actions svg{width:16px}
+.actions .printBtn{border:1px solid #d5ddea;border-radius:5px;padding:0 12px}
+#progress{position:absolute;bottom:-1px;left:0;background:var(--blue);height:2px;width:100%;transform:scaleX(0);transform-origin:left}
+.cover{padding:0 var(--g);border-bottom:1px solid var(--rule)}
+.splash{position:relative;display:flex;align-items:center;min-height:495px;padding:57px 0 49px;isolation:isolate}
+.hero{position:relative;width:62%}
+.rubric,.cat,.tocHead{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:600}
+.rubric{font:600 13px/20px var(--mono);text-transform:uppercase;color:var(--blue)}
+.rubric span{width:32px;height:2px;background:var(--blue)}
+h1{font-size:34px;line-height:1.32;margin:20px 0 0}
+h1 span{display:block;font-size:52px;font-weight:690;line-height:1.2;margin-bottom:8px}
+.sub{font-size:17px;color:#505f74;line-height:1.75;margin:20px 0 25px}
+.meta{display:grid;gap:9px;font-size:14px;line-height:1.65}
+.meta>div,.meta dt{display:flex;gap:18px;align-items:baseline}
+.meta dt{min-width:90px;font-size:13px;color:var(--muted);gap:9px;align-items:center;white-space:nowrap}
+.meta svg{width:16px;color:#657791}
+.meta dd{font-weight:500}
+.meta dd span{display:inline-block;font-size:13px;color:var(--dim);padding-left:10px;font-weight:400}
+.art{position:absolute;z-index:-1;right:calc(-1 * var(--g));width:50%;height:100%;overflow:hidden;display:grid;place-items:center}
+.art img{position:relative;display:block;width:410px;height:auto;object-fit:contain;background:transparent;border:0;border-radius:0;padding:0}
+.art:has(.brand-typeset,.brand-art,.product-art) .wave{opacity:.48;mask-image:radial-gradient(ellipse 48% 64%,#0001 12%,#0004 42%,#000 84%)}
+.art:has(.cutout) .wave{opacity:.66;mask-image:radial-gradient(ellipse 42% 70%,#0006,#000 85%)}
+@media(max-width:740px){.art img.cutout.wide{width:60%;max-height:160px}.art img.product-art{width:156px;max-height:156px}.art img.brand-art{width:96px;max-height:110px}}
+.wave{position:absolute;left:0;right:0;height:75%;display:flex;align-items:center;justify-content:space-between}
+.wave i{height:2px;width:1px;border-left:3px dotted #3874ff}
+.reticle{position:absolute;width:14px;height:14px;border:solid #acbde1;border-width:1px 0 0 1px}
+.a,.b{top:14%}.c,.d{bottom:14%}.a,.c{left:14%}.b,.d{right:14%}
+.b{transform:rotate(90deg)}.c{transform:rotate(270deg)}.d{transform:rotate(180deg)}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);padding:27px 0 25px;border-block:1px solid var(--rule)}
+.figures>div{display:flex;flex-direction:column;justify-content:center;padding-left:36px;border-left:1px solid var(--rule)}
+.figures>div:first-child{padding-left:0;border:0}
+.figures span{font-size:14px;font-weight:550;line-height:1.45}
+.figures b{color:var(--blue);font-size:38px;line-height:1.15;margin:6px 0 5px}
+.figures b small{font-size:13px;font-weight:500;line-height:1.5;color:var(--dim)}
+.figures p,.coverfoot{color:var(--dim);font-size:13px}
+.coverfoot{justify-content:space-between;padding-block:18px 24px;gap:18px}
+.coverfoot a{font-weight:550;gap:6px;white-space:nowrap}
+.coverfoot svg{width:15px}
+/* Main text */
+.layout{display:grid;grid-template-columns:182px minmax(0,1fr);gap:44px;padding:0 var(--g)}
+.rail{padding-top:53px}
+.pin{position:sticky;top:calc(var(--top) + 26px);max-height:calc(100svh - var(--top) - 44px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+.tocHead{color:var(--ink);margin:0 0 11px 12px}
+.nav-link,.back{display:flex;gap:12px;align-items:center;font-size:13px;padding:7px 11px;color:#495970;line-height:1.5;border-left:2px solid transparent}
+.nav-link span{font:12px var(--mono);min-width:18px;color:var(--dim)}
+.nav-link:is(:hover,[aria-current]){background:#f0f5ff;color:var(--blue);text-decoration:none}
+.nav-link[aria-current]{border-color:var(--blue);font-weight:600}
+.nav-link[aria-current] span{color:var(--blue)}
+.back{margin-top:12px;border-top:1px solid var(--hair);padding-top:13px}
+.back svg{width:15px}
+.layout>article{min-width:0}
+.sheet>section{padding:49px 0;border-bottom:1px solid var(--rule);scroll-margin-top:-14px}
+.cat{color:var(--blue);font-size:14px;gap:10px;margin-bottom:12px;line-height:1.5}
+.cat span{font:600 13px var(--mono);border-right:1px solid #bac9ef;padding-right:10px}
+.cat i{font:12px var(--mono);text-transform:uppercase;color:#606f84}
+h2{font-size:25px;line-height:1.48;text-wrap:pretty}
+h3{font-size:17px;line-height:1.55}
+.section-intro{margin-bottom:24px}
+.section-intro p,.lead{font-size:16px;line-height:1.85;margin-top:12px}
+.section-intro+.lead{margin-top:-11px}
+.ref{font:500 12px/1.5 var(--mono);color:#1a54cd;display:inline-block;padding:2px;white-space:nowrap}
+.ref:hover{background:#edf3ff}
+h3+p,.watch p+p{margin-top:6px}
+.note{padding:15px 19px;background:#f3f7ff;font-size:14px;line-height:1.8;color:#374c70;border-left:3px solid var(--blue)}
+.note b{color:#1b3973;margin-right:5px}
+figure:not(.voice){margin:23px 0}
+section>figure:last-child{margin-bottom:0}
+.figtitle,.checkfoot,.dayDetail,.subtools,.rowfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.figtitle{margin-bottom:15px}
+.figtitle b{font-size:15px}
+.funnel>div{display:grid;grid-template-columns:80px 1fr 46px 210px;gap:17px;align-items:center;min-height:41px;font-size:14px}
+.funnel strong,.topic strong,.threads b{font-size:15px;color:#162749;text-align:right}
+.track{background:#edf2fa;height:15px}
+.track i{display:block;height:100%;background:var(--blue)}
+footer{padding:26px var(--g);justify-content:space-between;border-top:1px solid var(--rule)}
+footer .brand{font-size:18px}
+footer div+div{gap:24px;font-size:13px}
+footer div+div a{gap:5px}
+html:has(dialog[open]){overflow:hidden}
+dialog{padding:0;border-radius:8px;width:min(620px,94%);max-height:85vh;max-height:85dvh;border:1px solid var(--rule);color:var(--ink);background:#fff;box-shadow:0 15px 90px #14244326;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(11 24 49 /.37)}
+.dhead,.dialogfoot{padding:14px 24px;background:#fff;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:1}
+.dhead{border-bottom:1px solid var(--rule);font-size:17px}
+.dhead button{border:0;margin-right:-8px}
+#nav{width:min(384px,94%)}
+#nav nav{padding:10px 12px 18px}
+#nav .nav-link{font-size:15px;min-height:39px}
+.brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:23px 0 24px;border-top:1px solid var(--rule);margin-top:24px}
+.brief>div{display:flex;flex-direction:column;padding:0 21px}
+.brief>div:first-child{padding-left:0}
+.brief>div:last-child{padding-right:0}
+.brief>div+div{border-left:1px solid var(--rule)}
+.metric{color:var(--blue);font-size:39px;line-height:1.1;font-weight:650;margin-bottom:14px}
+.metric small{font-size:20px;font-weight:500;color:#61728b}
+.brief h3{font-size:16px}
+.brief p{font-size:14px;line-height:1.8;margin-bottom:14px}
+.brief a{margin-top:auto}
+.meta{width:100%;display:grid;grid-template-columns:max-content max-content 1fr;column-gap:18px;row-gap:9px;align-items:center}
+.meta>div,.meta dd{display:contents}
+.meta dt{min-width:0;gap:9px}
+.meta dd strong{font-weight:550;white-space:nowrap}
+.meta dd span{padding:0;display:block}
+.meta svg{height:16px}
+html:lang(en) body{line-height:1.56}
+html:lang(en) h1,html:lang(en) h2,html:lang(en) h3{text-wrap:pretty;line-height:1.26}
+html:lang(en) h1{font-size:26px}
+html:lang(en) .sub{max-width:490px;line-height:1.55}
+html:lang(en) .figures>div{justify-content:flex-start}
+html:lang(en) .meta dt{min-width:80px}
+.cover-bottom,.closing-links,.closing-capabilities,.closing-handoff,.evtop,.file,.filtersInline,.periodTabs{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#reading,.sheet,.table-frame{min-width:0;max-width:100%}
+.sheet>section{overflow-wrap:anywhere}
+.table-frame,.data-scroll{overflow:auto;margin:20px 0}
+.table-frame table,table.grid{width:100%;border-collapse:collapse;line-height:1.7;font-size:14px}
+.table-frame :is(td,th),.grid :is(td,th){padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+.table-frame th,.grid th{background:#f4f7fc;white-space:nowrap}
+.table-frame td:first-child{min-width:7em;color:var(--ink);font-weight:550}
+.table-frame tr:hover,.grid tr:hover{background:#f7faff}
+#reading p+figure,.sheet figure+p,.table-frame+h3,.sheet p+h3,.sheet table+p,.brief+div,.sheet .note,.sheet p+div,.sheet h3+div{margin-top:20px}
+.ev{padding:20px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+.evtop,.file,.closing-handoff{justify-content:space-between;font-size:13px;color:var(--muted)}
+.ev p{margin:12px 0}.ev:target{background:#f5f8ff}
+.filtersInline{padding:15px;gap:10px;background:var(--bg);font-size:13px;border:1px solid var(--rule)}
+.filtersInline :is(select,input[type=search]){min-width:100px;max-width:100%;height:40px;flex:1;border-radius:5px;border:1px solid #c4d0e1;padding:0 10px;background:white}
+.filtersInline select{padding-right:20px}
+.closing-content h2{margin-bottom:15px}.closing-capabilities,.closing-links{padding:18px 0;list-style:none}
+.closing-capabilities li{display:flex;align-items:center;gap:8px}.closing-content svg{width:18px}
+.closing-handoff{padding:17px;background:var(--bg);margin:18px 0}.closing-handoff code{display:block;overflow-wrap:anywhere}
+.closing-value{font-weight:650}.closing-handoff-label{font:12px var(--mono);text-transform:uppercase}
+.meta>div:last-child strong{white-space:normal;max-width:310px}.meta{grid-template-columns:max-content minmax(0,max-content) minmax(0,1fr)}
+/* Evidence-linked figures */
+.researchFig{border-top:1px solid var(--rule);padding-top:18px;font-size:14px}
+.researchFig .figtitle{margin-bottom:12px}
+.researchFig figcaption,.researchFig small,.keyRow small{color:var(--muted);font-size:13px}
+.researchFig figcaption{padding-top:12px;line-height:1.65}
+html:lang(en) .zh,html:lang(zh) .en,.page-masthead,.figures:empty{display:none}
+html:lang(en) .zh,html:lang(zh) .en{display:none!important}
+.paper,.layout>*{min-width:0}
+.hero{overflow-wrap:anywhere}
+.art svg.brand-art{position:relative;width:min(35%,180px);max-height:52%}
+.meta dd span a{font-weight:550}
+.coverfoot{flex-wrap:wrap}
+.coverfoot>span{max-width:66%}
+.sub{max-width:510px}
+nav ol{list-style:none;padding:0}
+.nav-link span.nav-title{font:inherit;color:inherit;min-width:0}
+.nav-link b,.cat b{font-weight:inherit}
+.cat .nav-number{padding-right:10px}
+.rail a{overflow-wrap:anywhere}
+#reading .chapter h2,#source-register h2{font-size:26px}
+#reading .chapter h2{margin-bottom:20px}
+#reading .chapter>p{line-height:1.84}
+#reading .chapter>p strong{display:block;color:var(--ink);font-size:15px}
+#reading .chapter p a,.matrix a,#source-register a{font:500 12px/1.65 var(--mono);display:inline-block;margin-right:6px;max-width:100%;vertical-align:baseline}
+.chapter a[href*="/status/"]:after,#source-register a[href*="/status/"]:after{content:' ↗';font:12px sans-serif}
+#chapter-1 p+p{margin-top:16px}
+#chapter-1 .brief{margin-top:24px}
+#chapter-2 p:nth-of-type(2),#chapter-7 p:first-of-type{font-size:18px;line-height:1.65;color:#172948;padding:8px 0 8px 20px;border-left:3px solid var(--blue)}
+#chapter-2 p:nth-of-type(2) a{display:table;margin-top:10px}
+:is(#chapter-3,#chapter-6,#chapter-7,#chapter-8) p+p{padding:15px 0 0;margin-top:18px;border-top:1px solid var(--hair)}
+#chapter-5 p+p{border-left:1px solid #acc4ff;margin:0 0 0 5px;padding:0 0 25px 22px;position:relative}
+#chapter-5 p:nth-of-type(2){margin-top:26px}
+#chapter-5 p:last-of-type{padding-bottom:0;border-color:transparent}
+#chapter-5 p+p:before{position:absolute;content:"";width:9px;height:9px;left:-5px;top:8px;background:var(--blue);border-radius:50%;outline:4px solid white}
+#reading #chapter-5 p strong{font:600 13px/1.9 var(--mono);color:#163d83;margin-bottom:5px}
+#chapter-7 button{padding:6px 14px;border:1px solid #d5ddea;border-radius:5px;font-size:14px}
+#chapter-7 button{margin-top:20px;color:var(--blue)}
+.table-frame th{white-space:normal}
+.table-frame table{table-layout:fixed}
+.matrix th:first-child{width:21%}.matrix th:nth-child(2){width:26%}
+.matrix td a{display:table;margin-top:4px}
+#chapter-6 td:nth-child(2){color:#193b78;font-weight:600}
+.sheet>section>h3{margin-top:26px}
+.sheet .filtersInline{margin-top:18px}
+#chapter-8 .matrix td:first-child{font:12px/1.75 var(--mono)}
+#chapter-8 .matrix td:nth-child(2){font-size:13px}
+#chapter-8 .matrix tr:target{background:#eff5ff}
+#source-register ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0}
+#source-register summary{cursor:pointer;font-size:15px;font-weight:600;margin:15px 0}
+#source-register:empty{display:none}
+#files .files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin:20px 0 24px}
+.disabledFile:disabled{display:flex;justify-content:space-between;gap:8px;min-width:0;padding:16px 8px;text-align:left;color:#627087;background:#f9fbfd;border-top:1px solid var(--rule);opacity:1;cursor:not-allowed}
+.disabledFile:disabled:after{content:'—'}
+.disabledFile code{display:block;margin-top:2px;color:#617186;overflow-wrap:anywhere}
+.file-links{display:flex;flex-wrap:wrap;gap:6px 15px}
+.closing-handoff>div{min-width:0}
+.researchFig .funnel>div{grid-template-columns:minmax(150px,29%) minmax(0,1fr) 52px 90px;min-height:42px}
+.researchFig .funnel small{text-align:right}
+.researchFig .funnel .track i{background:#497aff}
+.researchFig .funnel>div:last-child .track i{background:var(--blue)}
+.researchFig .figtitle{margin-bottom:13px}
+.figtitle b{font-weight:600}
+.figtitle small{margin-left:auto}
+.breakdown{display:grid;grid-template-columns:170px minmax(0,1fr);gap:40px;align-items:center;margin-block:22px}
+.donut{border-radius:50%;width:160px;aspect-ratio:1;display:grid;place-items:center}
+.donut>div{background:white;border-radius:50%;width:74%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut b{font-size:31px;line-height:1.25}
+.keys>div{display:grid;grid-template-columns:10px 1fr 32px 60px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair)}
+.keys i{width:10px;height:10px;border-radius:2px}
+.keys b,.keys small{text-align:right}
+.split{display:flex;gap:2px;height:18px;margin-top:18px}
+.split-labels{display:flex;gap:28px;flex-wrap:wrap;margin-top:12px}
+.split-labels span{display:inline-flex;align-items:center;gap:7px}
+.split-labels i{width:9px;height:9px;border-radius:2px}
+footer .brand{gap:0}
+html:lang(en) .brief p{line-height:1.6}
+html:lang(en) .meta>div{gap:0}
+html:lang(en) .sub{font-size:17px}
+.sheet #evidence{margin:48px 0 12px;border-top:1px solid var(--rule);padding-top:44px;scroll-margin-top:-14px}
+.sheet #evidence+h3{font-size:24px;margin:0}
+.sheet #source-register:has(details){padding-block:10px}
+.sheet #source-register ol{padding-bottom:25px}
+.rail .nav-link[href="#chapter-8"]{border-top:1px solid var(--hair);margin-top:12px;padding-top:13px}
+
+@media screen and (max-width:1080px){
+  :root{--g:36px}
+  .layout{grid-template-columns:155px minmax(0,1fr);gap:26px}
+  .figures>div{padding-left:22px}
+  .art img{width:88%}
+  h1 span{font-size:46px}
+}
+@media screen and (max-width:960px){
+  .layout{display:block}
+  .rail{display:none}
+  .figures p{font-size:12px}
+  .figures>div{padding-left:15px}
+  .splash{min-height:445px}
+  h1{font-size:29px}
+  h1 span{font-size:39px}
+  .sub{font-size:16px}
+  .meta>div{gap:12px}
+  .meta dd span{padding-left:5px;font-size:12px}
+}
+@media screen and (max-width:720px){
+  :root{--g:22px;--top:56px}
+  .brand{font-size:18px;gap:7px}
+  .brand img{width:23px;height:23px}
+  .division,.actions span{display:none}
+  .actions{gap:2px;margin-right:-8px}
+  .actions a,.actions button,.actions .printBtn{justify-content:center;width:40px;height:40px;border:0;padding:0}
+  .actions svg{width:18px;height:18px}
+  .splash{display:flex;flex-direction:column;padding-block:31px 25px;align-items:stretch}
+  .hero{display:contents}
+  .rubric{font-size:11px;line-height:1.5;gap:8px}
+  .rubric span{width:20px}
+  h1{font-size:24px;margin-top:15px}
+  h1 span{font-size:34px;margin-bottom:5px}
+  .sub{font-size:15px;line-height:1.66;margin:15px 0 4px}
+  .art{order:2;position:relative;right:0;width:auto;margin:0 calc(-1 * var(--g));height:206px}
+  .art img{width:205px}
+  .meta{order:3;gap:9px;margin-top:9px;font-size:13px}
+  .meta>div{gap:10px}
+  .meta dt{min-width:82px;font-size:12px;gap:6px}
+  .meta dd span{font-size:12px;padding-left:3px}
+  .figures{grid-template-columns:1fr 1fr;gap:18px 0;padding-block:20px}
+  .figures b{font-size:28px;margin:4px 0 3px}
+  .figures span,.figures b small{font-size:13px}
+  .figures>div:nth-child(odd){padding-left:0;border:0}
+  .coverfoot{font-size:12px;gap:10px}
+  .coverfoot span{max-width:245px}
+  .sheet>section{padding:35px 0}
+  .section-intro{margin-bottom:19px}
+  .cat{font-size:13px;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .cat i{font-size:11px}
+  h2{font-size:21px}
+  h3{font-size:16px}
+  .section-intro p,.lead{font-size:15px}
+}
+@media(max-width:960px){
+ .rail{display:none}
+ .layout{display:block}
+ .sheet>section{padding:36px 0}
+ .brief>div{padding:0 13px}
+ .hero{width:56%}
+ .meta{grid-template-columns:max-content minmax(0,1fr)}
+ .meta dd{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+ .meta dd strong{white-space:normal}
+}
+@media(max-width:720px){
+ .sheet>section{padding:30px 0}
+ .art svg.brand-art{width:96px;max-height:110px}
+ .coverfoot>span{max-width:100%}
+ .figures>div{min-width:0}
+ .figures{align-items:start;gap:18px 12px}
+ .figures p{font-size:12px}
+ .figures>div:nth-child(even){padding-left:13px}
+ .meta{grid-template-columns:max-content minmax(0,1fr);column-gap:12px}
+ .meta dt{min-width:0}
+ .brief{display:block;padding:0;margin-bottom:16px}
+ .brief>div,.brief>div+div{display:grid;grid-template-columns:75px 1fr;gap:4px 10px;border-left:0;border-bottom:1px solid var(--rule);padding:14px 0}
+ .metric{grid-row:1/3;font-size:28px;margin:0}
+ .brief p{margin:0}
+ .breakdown{grid-template-columns:1fr;justify-items:center;gap:12px}
+ .donut{width:132px}.keys{width:100%}
+ .keys>div{grid-template-columns:10px 1fr 32px 54px}
+ .researchFig .funnel>div{grid-template-columns:37% minmax(0,1fr) 27px 49px;gap:7px;font-size:12px;padding-block:5px}
+ .researchFig .funnel strong,.researchFig .funnel small{font-size:12px}
+ .track{height:10px}
+ #reading .chapter h2,.closing-page h2,#files h2,#source-register h2{font-size:22px}
+ .table-frame{overflow-wrap:anywhere}
+ .matrix thead{display:none}
+ .matrix tr{display:block;padding-block:10px;border-bottom:1px solid var(--rule)}
+ .matrix td{display:block;padding:3px 0;border:0}
+ .matrix td:before{content:attr(data-label);color:var(--dim);display:block;font:12px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}
+ .filtersInline input[type=search]{flex-basis:100%}
+ #source-register ol,#files .files{grid-template-columns:1fr}
+ html:lang(en) .sub{font-size:15px}
+ .brand svg{width:23px}
+ .actions span{display:none}
+}
+@media print{
+ @page{size:A4;margin:16mm}
+ :root{--g:0px}
+ *{print-color-adjust:exact}
+ html,body{background:white;font-size:10pt}
+ .paper{box-shadow:none}
+ .mast{position:static}
+ .actions,.rail,.filtersInline,#progress,.closing-copy,#chapter-7 button,#source-register,.cover-bottom,dialog{display:none!important}
+ .layout{display:block}
+ .cover{break-after:page}
+ .sheet>section{padding:24px 0}
+ #files,.closing-page{break-inside:avoid}
+ .disabledFile:disabled{padding:10px 8px}
+ .section-intro,.chapter-kicker,h2,h3,.cat{break-after:avoid}
+ figure,.brief,.closing-content,tr,p{break-inside:avoid}
+ .sheet .table-frame{overflow:visible}
+ .sheet .table-frame table{font-size:10pt}
+ html #chapter-8 tr[hidden]{display:table-row!important}
+}
+
+</style>
+</head><body>
+<a class="skip" href="#chapter-1">Executive summary</a>
+<div id="top" class="paper">
+<header class="mast">
+  <a class="brand" href="#top" aria-label="OpenAny"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#101010" /><path stroke="white" stroke-width="1.7" d="M6 13h14M13 6v14M8 8l10 10M8 18L18 8" /></svg><span>Open<b>Any</b></span></a>
+  <span class="division">B2A Gateway</span>
+  <div class="actions">
+    <button class="contentsBtn" id="openNav" aria-haspopup="dialog" aria-label="Contents" title="Contents"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list" aria-hidden="true"><path d="M3 12h.01" /><path d="M3 18h.01" /><path d="M3 6h.01" /><path d="M8 12h13" /><path d="M8 18h13" /><path d="M8 6h13" /></svg><span><span class="en">Contents</span><span class="zh">目录</span></span></button>
+    <a class="jump" href="#chapter-8" aria-label="Sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h6l2 2h8v14H4Z M8 11h8 M8 15h6" /></svg><span class="en">Sources</span><span class="zh">来源</span></a>
+    <a class="file-jump" href="#files" aria-label="Downloads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span class="en">Downloads</span><span class="zh">数据下载</span></a>
+    <button class="printBtn" data-print="" aria-label="Print / PDF" title="Print / PDF"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-printer" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></svg><span><span class="en">Print / PDF</span><span class="zh">打印 / PDF</span></span></button>
+  </div>
+  <div id="progress"></div>
+</header>
+<main id="report-cover">
+<section class="cover" id="cover">
+<div class="splash">
+<div class="hero">
+<div class="rubric"><span></span>X Source Verification Report</div>
+<h1 id="sama-x-source-quote-review">@sama · X · Source &amp; quote review</h1>
+<div class="sub"><p>Historical replay · Quote the original with the follow-up. On April 29 the author reported a completed rollback for free users. Completion for paying users was still pending.</p></div>
+<dl class="meta">
+<div id="window" hidden><dt><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days" aria-hidden="true"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg><span class="en">Review window</span><span class="zh">核查日期范围</span></dt><dd><strong></strong><span>UTC</span></dd></div>
+<div><dt><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock3 lucide-clock-3" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16.5 12" /></svg>Generated (UTC)</dt><dd><strong>2026-12-23</strong><span></span></dd></div>
+<div id="original" hidden><dt><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radio" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" /><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" /><circle cx="12" cy="12" r="2" /><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" /><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" /></svg><span class="en">Source</span><span class="zh">原文来源</span></dt><dd><strong></strong><span></span></dd></div>
+</dl></div>
+<div class="art" aria-hidden="true" data-artwork="logo">
+      <span class="reticle a"></span><span class="reticle b"></span><span class="reticle c"></span><span class="reticle d"></span>
+      <div class="wave">
+      <i style="height:3.0%;opacity:0.2"></i><i style="height:3.1%;opacity:0.23"></i><i style="height:3.2%;opacity:0.27"></i><i style="height:3.3%;opacity:0.3"></i><i style="height:3.3%;opacity:0.33"></i><i style="height:3.9%;opacity:0.36"></i><i style="height:4.6%;opacity:0.4"></i><i style="height:5.6%;opacity:0.42"></i><i style="height:10.9%;opacity:0.45"></i><i style="height:14.9%;opacity:0.48"></i><i style="height:21.7%;opacity:0.51"></i><i style="height:30.6%;opacity:0.54"></i><i style="height:25.0%;opacity:0.56"></i><i style="height:30.6%;opacity:0.59"></i><i style="height:27.7%;opacity:0.61"></i><i style="height:14.9%;opacity:0.64"></i><i style="height:28.3%;opacity:0.66"></i><i style="height:26.7%;opacity:0.68"></i><i style="height:27.8%;opacity:0.7"></i><i style="height:33.2%;opacity:0.72"></i><i style="height:23.4%;opacity:0.74"></i><i style="height:21.0%;opacity:0.76"></i><i style="height:16.6%;opacity:0.78"></i><i style="height:9.0%;opacity:0.8"></i><i style="height:11.1%;opacity:0.82"></i><i style="height:10.1%;opacity:0.83"></i><i style="height:9.9%;opacity:0.85"></i><i style="height:20.2%;opacity:0.86"></i><i style="height:24.3%;opacity:0.88"></i><i style="height:38.5%;opacity:0.89"></i><i style="height:55.5%;opacity:0.9"></i><i style="height:48.0%;opacity:0.91"></i><i style="height:63.3%;opacity:0.93"></i><i style="height:56.3%;opacity:0.94"></i><i style="height:32.9%;opacity:0.95"></i><i style="height:46.1%;opacity:0.95"></i><i style="height:35.2%;opacity:0.96"></i><i style="height:41.2%;opacity:0.97"></i><i style="height:60.6%;opacity:0.98"></i><i style="height:49.7%;opacity:0.98"></i><i style="height:59.6%;opacity:0.99"></i><i style="height:52.6%;opacity:0.99"></i><i style="height:29.8%;opacity:0.99"></i><i style="height:28.2%;opacity:1.0"></i><i style="height:16.3%;opacity:1.0"></i><i style="height:9.6%;opacity:1.0"></i><i style="height:10.1%;opacity:1.0"></i><i style="height:7.0%;opacity:1.0"></i><i style="height:7.5%;opacity:1.0"></i><i style="height:7.4%;opacity:1.0"></i><i style="height:5.8%;opacity:0.99"></i><i style="height:6.6%;opacity:0.99"></i><i style="height:6.5%;opacity:0.99"></i><i style="height:5.9%;opacity:0.98"></i><i style="height:7.3%;opacity:0.98"></i><i style="height:6.5%;opacity:0.97"></i><i style="height:7.8%;opacity:0.96"></i><i style="height:12.5%;opacity:0.95"></i><i style="height:13.0%;opacity:0.95"></i><i style="height:25.5%;opacity:0.94"></i><i style="height:34.8%;opacity:0.93"></i><i style="height:34.1%;opacity:0.91"></i><i style="height:48.4%;opacity:0.9"></i><i style="height:41.4%;opacity:0.89"></i><i style="height:34.2%;opacity:0.88"></i><i style="height:39.6%;opacity:0.86"></i><i style="height:23.9%;opacity:0.85"></i><i style="height:39.8%;opacity:0.83"></i><i style="height:53.9%;opacity:0.82"></i><i style="height:45.1%;opacity:0.8"></i><i style="height:72.7%;opacity:0.78"></i><i style="height:66.6%;opacity:0.76"></i><i style="height:51.7%;opacity:0.74"></i><i style="height:50.2%;opacity:0.72"></i><i style="height:27.7%;opacity:0.7"></i><i style="height:21.9%;opacity:0.68"></i><i style="height:20.1%;opacity:0.66"></i><i style="height:10.7%;opacity:0.64"></i><i style="height:17.4%;opacity:0.61"></i><i style="height:16.7%;opacity:0.59"></i><i style="height:13.7%;opacity:0.56"></i><i style="height:16.9%;opacity:0.54"></i><i style="height:16.1%;opacity:0.51"></i><i style="height:17.8%;opacity:0.48"></i><i style="height:21.4%;opacity:0.45"></i><i style="height:13.0%;opacity:0.42"></i><i style="height:16.4%;opacity:0.4"></i><i style="height:15.4%;opacity:0.36"></i><i style="height:9.6%;opacity:0.33"></i><i style="height:10.9%;opacity:0.3"></i><i style="height:7.0%;opacity:0.27"></i><i style="height:4.6%;opacity:0.23"></i><i style="height:3.6%;opacity:0.2"></i>
+      </div>
+      <!-- product-art -->
+    <svg class="brand-art" fill="#0b0e14" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>X</title><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" /></svg></div>
+</div>
+<div id="facts" class="figures"></div>
+<div class="coverfoot"><span class="en">Publication times are shown in UTC.</span><span class="zh">帖子发布时间统一使用 UTC。</span>
+<div class="cover-bottom"><a href="#chapter-1">Executive summary ↓</a><a href="https://openany.si/">openany.si</a></div></div>
+</section>
+<div class="layout">
+<aside class="rail"><div class="pin" id="contents"><div class="tocHead">In this report</div>
+<nav aria-label="In this report"><ol><li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Verification Summary</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Original Post &amp; Author</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Quote Accuracy</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Context &amp; Missing Information</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Timeline &amp; Corrections</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Evidence &amp; Uncertainty</span></a></li>
+<li><a href="#chapter-7"><span class="nav-number" aria-hidden="true">07</span><span class="nav-title">Recommended Citation</span></a></li>
+<li><a href="#chapter-8"><span class="nav-number" aria-hidden="true">08</span><span class="nav-title">Sources &amp; Methodology</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source register</span></a></li></ol>
+<a href="#files" class="nav-link"><span>C</span><b class="en">Downloads</b><b class="zh">数据下载</b></a>
+<a href="#closing-page" class="nav-link"><span>D</span><b class="en">Contact</b><b class="zh">联系团队</b></a><a class="back" href="#top">↑ Back to cover</a></nav></div></aside>
+<article id="reading"><div id="report-body" class="sheet">
+<section class="chapter" id="chapter-1">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 01</span></div>
+<h2 id="verification-summary">Verification Summary</h2>
+<p>This check covers the original and the recorded follow-up. It leaves open what the author posted outside the conversation.</p><p><strong>Attribution</strong> @sama · 2025-04-25 22:56:02 UTC · Post ID and account matched. <a href="https://x.com/sama/status/1915902652703248679">1915902652703248679</a></p><p><strong>Later context</strong> 2025-04-29 18:55:22 UTC · “100% rolled back for free users” <a href="https://x.com/sama/status/1917291637962858735">1917291637962858735</a></p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Review at a glance</th>
+<th align="right">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Posts in scope</td>
+<td align="right">38</td>
+</tr>
+<tr>
+<td>Reader posts</td>
+<td align="right">34</td>
+</tr>
+<tr>
+<td>Account IDs in scope</td>
+<td align="right">32</td>
+</tr>
+<tr>
+<td>Complete author posts</td>
+<td align="right">4</td>
+</tr>
+</tbody>
+</table></div><h3 id="evidence-behind-the-decision">Evidence behind the decision</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Count</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reviewed follow-ups</td>
+<td>3</td>
+<td>Later posts by this author linked to the topic.</td>
+</tr>
+<tr>
+<td>Direct replies</td>
+<td>1</td>
+<td>Follow-ups with a parent ID pointing to a reviewed post.</td>
+</tr>
+<tr>
+<td>Unresolved parents</td>
+<td>1</td>
+<td>Follow-ups in a conversation with no direct parent ID.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-2">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 02</span></div>
+<h2 id="original-post-author">Original Post &#x26; Author</h2>
+<p>Original wording from @sama · S1</p><p><strong>Source text</strong> “we updated GPT-4o today! improved both intelligence and personality.” <a href="https://x.com/sama/status/1915902652703248679">1915902652703248679</a></p><h3 id="attribution-checks">Attribution checks</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Observed value</th>
+<th>What it establishes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Post</td>
+<td>1915902652703248679</td>
+<td>The returned post ID matches the requested ID. <a href="https://x.com/sama/status/1915902652703248679">1915902652703248679</a></td>
+</tr>
+<tr>
+<td>Account</td>
+<td>@sama · 1605</td>
+<td>The ID comes from the post. No matching profile was available.</td>
+</tr>
+<tr>
+<td>Published</td>
+<td>2025-04-25 22:56:02 UTC</td>
+<td>Use this date for attribution, even if the report was prepared later.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-3">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 03</span></div>
+<h2 id="quote-accuracy">Quote Accuracy</h2>
+<p>Full text matches after whitespace and Unicode normalization.</p><p><strong>Matched text</strong> Same wording, including case and punctuation. A translation requires a separate check. <a href="https://x.com/sama/status/1915902652703248679">1915902652703248679</a></p><p><strong>What the wording supports</strong> “improved both intelligence and personality” — The post describes an improvement but gives no comparison, metrics or list of affected users. <a href="https://x.com/sama/status/1915902652703248679">1915902652703248679</a></p><p><strong>What changed later</strong> “100% rolled back for free users” — On April 29 the author reported a completed rollback for free users. Completion for paying users was still pending. <a href="https://x.com/sama/status/1917291637962858735">1917291637962858735</a></p>
+</section>
+<section class="chapter" id="chapter-4">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 04</span></div>
+<h2 id="context-missing-information">Context &#x26; Missing Information</h2>
+<p>Only a recorded parent ID establishes a direct reply. Sharing a conversation is weaker evidence.</p><p><strong>First observed author response</strong> 33 min 5 sec · “@lizardx yeah it glazes too much will fix” <a href="https://x.com/sama/status/1915910976802853126">1915910976802853126</a></p><p><strong>Reader context</strong> 34 other-account posts in the conversation. Do not treat them as statements from the author.</p><p><strong>How to read the counts</strong> 9 of 34 usable reader posts contain a question mark outside links. Each gets one label by keyword, checking evidence, scope and meaning in order, then other details.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>What readers asked about</th>
+<th align="right">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evidence</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>Meaning</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>Other details</td>
+<td align="right">2</td>
+</tr>
+</tbody>
+</table></div><h3 id="selected-questions-from-distinct-accounts">Selected questions from distinct accounts</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question about</th>
+<th>Account</th>
+<th>Original wording</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evidence</td>
+<td>@scaling01</td>
+<td>“@sama Proof? Benchmarks? Anything?” <a href="https://x.com/scaling01/status/1915903078471028776">1915903078471028776</a></td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>@btibor91</td>
+<td>“@sama ChatGPT, API, or both?” <a href="https://x.com/btibor91/status/1915902881477050533">1915902881477050533</a></td>
+</tr>
+<tr>
+<td>Meaning</td>
+<td>@elder_plinius</td>
+<td>“@sama wdym by improved personality? 👀” <a href="https://x.com/elder_plinius/status/1915903324668498027">1915903324668498027</a></td>
+</tr>
+<tr>
+<td>Other details</td>
+<td>@Kyle_L_Wiggers</td>
+<td>“@sama changelog?” <a href="https://x.com/Kyle_L_Wiggers/status/1915902706092236899">1915902706092236899</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-5">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 05</span></div>
+<h2 id="timeline-corrections">Timeline &#x26; Corrections</h2>
+<p>Dates in UTC. Topic links reflect editorial review. Native reply links are shown separately.</p><p><strong>2025-04-25 22:56:02 UTC · Original</strong> S1 · “improved both intelligence and personality” <a href="https://x.com/sama/status/1915902652703248679">1915902652703248679</a></p><p><strong>2025-04-25 23:29:07 UTC · Same conversation</strong> S2 · “@lizardx yeah it glazes too much will fix” Editorial reading · “yeah it glazes too much” — The author acknowledged excessive agreement and promised a fix. He did not say it had already shipped. <a href="https://x.com/sama/status/1915910976802853126">1915910976802853126</a> <a href="https://x.com/sama/status/1915902652703248679">1915902652703248679</a></p><p><strong>2025-04-27 22:49:56 UTC · Same topic</strong> S3 · “the last couple of GPT-4o updates have made the personality too sycophant-y and annoying (even though there are some very good parts of it), and we are working on fixes asap, some today and some this week. at some point will share our learnings from this, it's been interesting.” Editorial reading · “we are working on fixes” — The author referred to several recent updates and gave an expected schedule for fixes. This separate statement does not isolate the April 25 update as the sole cause. <a href="https://x.com/sama/status/1916625892123742290">1916625892123742290</a> <a href="https://x.com/sama/status/1915902652703248679">1915902652703248679</a></p><p><strong>2025-04-29 18:55:22 UTC · Direct reply</strong> S4 · “we started rolling back the latest update to GPT-4o last night it's now 100% rolled back for free users and we'll update again when it's finished for paid users, hopefully later today we're working on additional fixes to model personality and will share more in the coming days” <a href="https://x.com/sama/status/1917291637962858735">1917291637962858735</a> <a href="https://x.com/sama/status/1916625892123742290">1916625892123742290</a></p><p><strong>Reply link confirmed</strong> The parent ID on the post dated 2025-04-29 points to the statement from 2025-04-27. Its connection to the initial announcement is editorial. <a href="https://x.com/sama/status/1917291637962858735">1917291637962858735</a> <a href="https://x.com/sama/status/1916625892123742290">1916625892123742290</a></p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reader posts around the first observed author response</th>
+<th align="right">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before the response</td>
+<td align="right">22</td>
+</tr>
+<tr>
+<td>At or after the response</td>
+<td align="right">12</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-6">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 06</span></div>
+<h2 id="evidence-uncertainty">Evidence &#x26; Uncertainty</h2>
+<p>A shared conversation ID connects the posts. Without the direct parent ID, avoid saying exactly who the author answered.</p><p><strong>Parent missing</strong> Avoid attributing a one-to-one reply. <a href="https://x.com/sama/status/1915910976802853126">1915910976802853126</a></p><h3 id="publication-checklist">Publication checklist</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Decision</th>
+<th>Evidence or next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who said it</td>
+<td>Attribute</td>
+<td>@sama · 2025-04-25 22:56:02 UTC <a href="https://x.com/sama/status/1915902652703248679">1915902652703248679</a></td>
+</tr>
+<tr>
+<td>Submitted quote</td>
+<td>Add context</td>
+<td>Include the dated follow-up alongside the first statement. <a href="https://x.com/sama/status/1917291637962858735">1917291637962858735</a></td>
+</tr>
+<tr>
+<td>Later statements</td>
+<td>Coverage gap</td>
+<td>The dated author search was unavailable. Check the account beyond this conversation.</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>Check separately</td>
+<td>Look for dated evidence of the outcome and who it applied to before reporting it as a fact.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-7">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 07</span></div>
+<h2 id="recommended-citation">Recommended Citation</h2>
+<p>On 2025-04-25, @sama wrote on X, “we updated GPT-4o today! improved both intelligence and personality.” On April 29 the author reported a completed rollback for free users. Completion for paying users was still pending.</p><p><strong>@sama · 2025-04-25 22:56:02 UTC</strong> “we updated GPT-4o today! improved both intelligence and personality.” <a href="https://x.com/sama/status/1915902652703248679">1915902652703248679</a></p><p><strong>@sama · 2025-04-29 18:55:22 UTC</strong> “we started rolling back the latest update to GPT-4o last night it's now 100% rolled back for free users and we'll update again when it's finished for paid users, hopefully later today we're working on additional fixes to model personality and will share more in the coming days” <a href="https://x.com/sama/status/1917291637962858735">1917291637962858735</a></p>
+</section>
+<section class="chapter" id="chapter-8">
+<header class="page-masthead">
+  <a class="brand-link" href="#report-cover" aria-label="OpenAny report cover">OpenAny</a>
+  <span class="page-descriptor">B2A Gateway</span>
+</header>
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 08</span></div>
+<h2 id="sources-methodology">Sources &#x26; Methodology</h2>
+<p>This offline replay uses two archived samples to simulate four reads. 2025-04-25 ≤ UTC &#x3C; 2025-05-01 · Count unique post IDs once, including embedded posts. The register links to native records. Current access was not tested.</p><p><strong>S1 · Original post</strong> Primary records 1, embedded 0 · in scope 1 · 2026-12-23 <a href="https://x.com/sama/status/1915902652703248679">1915902652703248679</a></p><p><strong>S2 · Conversation sample</strong> Primary records 35, embedded 0 · in scope 35 · 2026-12-23 <a href="https://x.com/sama/status/1915910976802853126">1915910976802853126</a> <a href="https://x.com/btibor91/status/1915902881477050533">1915902881477050533</a> <a href="https://x.com/Straya_/status/1915902738350936189">1915902738350936189</a> <a href="https://x.com/Kyle_L_Wiggers/status/1915902706092236899">1915902706092236899</a></p><p><strong>S3 · Original post</strong> Primary records 1, embedded 0 · in scope 1 · 2026-12-17 <a href="https://x.com/sama/status/1916625892123742290">1916625892123742290</a></p><p><strong>S4 · Original post</strong> Primary records 1, embedded 0 · in scope 1 · 2026-12-17 <a href="https://x.com/sama/status/1917291637962858735">1917291637962858735</a></p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Evidence coverage</th>
+<th align="right">Posts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distinct IDs</td>
+<td align="right">38</td>
+</tr>
+<tr>
+<td>Dated and in scope</td>
+<td align="right">38</td>
+</tr>
+<tr>
+<td>Complete and consistent</td>
+<td align="right">38</td>
+</tr>
+<tr>
+<td>Complete posts by target account</td>
+<td align="right">4</td>
+</tr>
+</tbody>
+</table></div><h3 id="post-index-38-38">Post index · 38 / 38</h3><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Time (UTC)</th>
+<th>Account / source</th>
+<th>Excerpt and original</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-04-25 22:56:02</td>
+<td>@sama · S1</td>
+<td>we updated GPT-4o today! improved both intelligence and personality. <a href="https://x.com/sama/status/1915902652703248679">1915902652703248679</a></td>
+</tr>
+<tr>
+<td>2025-04-25 22:56:15</td>
+<td>@Kyle_L_Wiggers · S2</td>
+<td>@sama changelog? <a href="https://x.com/Kyle_L_Wiggers/status/1915902706092236899">1915902706092236899</a></td>
+</tr>
+<tr>
+<td>2025-04-25 22:56:23</td>
+<td>@Straya_ · S2</td>
+<td>@sama @grok is Sam that guy <a href="https://x.com/Straya_/status/1915902738350936189">1915902738350936189</a></td>
+</tr>
+<tr>
+<td>2025-04-25 22:56:57</td>
+<td>@btibor91 · S2</td>
+<td>@sama ChatGPT, API, or both? <a href="https://x.com/btibor91/status/1915902881477050533">1915902881477050533</a></td>
+</tr>
+<tr>
+<td>2025-04-25 22:57:03</td>
+<td>@nicdunz · S2</td>
+<td>@sama bro i literally noticed im so smart <a href="https://x.com/nicdunz/status/1915902908454916108">1915902908454916108</a></td>
+</tr>
+<tr>
+<td>2025-04-25 22:57:44</td>
+<td>@scaling01 · S2</td>
+<td>@sama Proof? Benchmarks? Anything? <a href="https://x.com/scaling01/status/1915903078471028776">1915903078471028776</a></td>
+</tr>
+<tr>
+<td>2025-04-25 22:57:48</td>
+<td>@ChrisGPT · S2</td>
+<td>@sama Thanks Sam! Can I also get a couple hundred more GPT 4.5 query’s <a href="https://x.com/ChrisGPT/status/1915903094963245301">1915903094963245301</a></td>
+</tr>
+<tr>
+<td>2025-04-25 22:57:53</td>
+<td>@robustus · S2</td>
+<td>@sama Too late. I use o3 for everything now. <a href="https://x.com/robustus/status/1915903117083742652">1915903117083742652</a></td>
+</tr>
+<tr>
+<td>2025-04-25 22:58:07</td>
+<td>@flavioAd · S2</td>
+<td>@sama At this rate 4o will surpass o3 <a href="https://x.com/flavioAd/status/1915903174726058162">1915903174726058162</a></td>
+</tr>
+<tr>
+<td>2025-04-25 22:58:08</td>
+<td>@s13k_ · S2</td>
+<td>@sama Noticed that he started to maintain his communication style and swear where appropriate. He's become more human. <a href="https://x.com/s13k_/status/1915903181801873862">1915903181801873862</a></td>
+</tr>
+<tr>
+<td>2025-04-25 22:58:43</td>
+<td>@elder_plinius · S2</td>
+<td>@sama wdym by improved personality? 👀 <a href="https://x.com/elder_plinius/status/1915903324668498027">1915903324668498027</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:01:17</td>
+<td>@Yuchenj_UW · S2</td>
+<td>@sama Lil Chat in the house <a href="https://x.com/Yuchenj_UW/status/1915903970964607440">1915903970964607440</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:01:23</td>
+<td>@SelfMadeMastery · S2</td>
+<td>@sama Ty for doing god’s work 🫡 <a href="https://x.com/SelfMadeMastery/status/1915903997837513145">1915903997837513145</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:01:42</td>
+<td>@drew_ponder · S2</td>
+<td>Here’s a detailed, technical, and visionary blueprint for how we could improve ChatGPT-4o (or any LLM) by integrating Frequency Wave Theory (FWT)… <a href="https://x.com/drew_ponder/status/1915904076715593987">1915904076715593987</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:03:35</td>
+<td>@btibor91 · S2</td>
+<td>@sama <a href="https://x.com/btibor91/status/1915904551372173517">1915904551372173517</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:04:52</td>
+<td>@repligate · S2</td>
+<td>@sama please at least make the earlier versions available on the API <a href="https://x.com/repligate/status/1915904875411722266">1915904875411722266</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:04:57</td>
+<td>@LizardX · S2</td>
+<td>@sama It’s been feeling very yes-man like lately Would like to see that change in future updates <a href="https://x.com/LizardX/status/1915904896798228513">1915904896798228513</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:05:41</td>
+<td>@iruletheworldmo · S2</td>
+<td>@sama oh. thanks sam. <a href="https://x.com/iruletheworldmo/status/1915905079984431243">1915905079984431243</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:07:25</td>
+<td>@pvncher · S2</td>
+<td>@sama How does it compare to 4.1 now? <a href="https://x.com/pvncher/status/1915905517853028443">1915905517853028443</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:08:12</td>
+<td>@emnode · S2</td>
+<td>@sama I think it's cool to continue tweaking performance and personality in new versions, but you should make old versions available because peop… <a href="https://x.com/emnode/status/1915905712871395416">1915905712871395416</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:08:14</td>
+<td>@apples_jimmy · S2</td>
+<td>@sama Would you like to elaborate or <a href="https://x.com/apples_jimmy/status/1915905721289609386">1915905721289609386</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:12:47</td>
+<td>@aidan_mclau · S2</td>
+<td>@btibor91 @sama just chatgpt <a href="https://x.com/aidan_mclau/status/1915906866271687153">1915906866271687153</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:24:32</td>
+<td>@CainBd · S2</td>
+<td>@sama <a href="https://x.com/CainBd/status/1915909823478010060">1915909823478010060</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:29:07</td>
+<td>@sama · S2</td>
+<td>@lizardx yeah it glazes too much will fix <a href="https://x.com/sama/status/1915910976802853126">1915910976802853126</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:34:08</td>
+<td>@DannyIO · S2</td>
+<td>@sama One improvement to UX that I’ve been wanting for a long time is a share button on mobile to share conversations. There’s one on desktop but… <a href="https://x.com/DannyIO/status/1915912238499512458">1915912238499512458</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:40:59</td>
+<td>@daniel_mac8 · S2</td>
+<td>@sama hard to find time with 4o these days I’m too busy skillmaxxing with o3 <a href="https://x.com/daniel_mac8/status/1915913965378424906">1915913965378424906</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:43:22</td>
+<td>@flavioAd · S2</td>
+<td>@sama New update, new hexagon  [link omitted] <a href="https://x.com/flavioAd/status/1915914562081083711">1915914562081083711</a></td>
+</tr>
+<tr>
+<td>2025-04-25 23:45:21</td>
+<td>@patience_cave · S2</td>
+<td>@sama terrible news! i hate change (unless it's for the worse) <a href="https://x.com/patience_cave/status/1915915063736836242">1915915063736836242</a></td>
+</tr>
+<tr>
+<td>2025-04-26 00:02:27</td>
+<td>@RodrigoVoloski · S2</td>
+<td>@sama How I imagine Sam Altman upgrading ChatGPT <a href="https://x.com/RodrigoVoloski/status/1915919364424974771">1915919364424974771</a></td>
+</tr>
+<tr>
+<td>2025-04-26 01:45:39</td>
+<td>@LeeLeepenkman · S2</td>
+<td>@sama <a href="https://x.com/LeeLeepenkman/status/1915945337396859278">1915945337396859278</a></td>
+</tr>
+<tr>
+<td>2025-04-26 04:15:10</td>
+<td>@dansemperepico · S2</td>
+<td>@sama Can you give an example of what improved intelligence and personality is? <a href="https://x.com/dansemperepico/status/1915982962237071696">1915982962237071696</a></td>
+</tr>
+<tr>
+<td>2025-04-26 06:14:52</td>
+<td>@koltregaskes · S2</td>
+<td>@sama Thanks. What do you mean by an improved personality? <a href="https://x.com/koltregaskes/status/1916013085610987830">1916013085610987830</a></td>
+</tr>
+<tr>
+<td>2025-04-26 09:25:22</td>
+<td>@dejanseo · S2</td>
+<td>@sama Do you mean GPT-4-Turbo? That's what it says it is. <a href="https://x.com/dejanseo/status/1916061028963783078">1916061028963783078</a></td>
+</tr>
+<tr>
+<td>2025-04-26 13:29:00</td>
+<td>@signulll · S2</td>
+<td>@sama i also just shipped an intelligence &#x26; personality update in myself ladies. <a href="https://x.com/signulll/status/1916122341471408400">1916122341471408400</a></td>
+</tr>
+<tr>
+<td>2025-04-27 02:59:46</td>
+<td>@nicdunz · S2</td>
+<td>@sama i made you a new pfp <a href="https://x.com/nicdunz/status/1916326376107381043">1916326376107381043</a></td>
+</tr>
+<tr>
+<td>2025-04-27 17:20:51</td>
+<td>@Ryan_Gasoline · S2</td>
+<td>@sama Can you make it stop offering to draw diagrams that it's completely incapable of drawing correctly? <a href="https://x.com/Ryan_Gasoline/status/1916543074190119262">1916543074190119262</a></td>
+</tr>
+<tr>
+<td>2025-04-27 22:49:56</td>
+<td>@sama · S3</td>
+<td>the last couple of GPT-4o updates have made the personality too sycophant-y and annoying (even though there are some very good parts of it), and … <a href="https://x.com/sama/status/1916625892123742290">1916625892123742290</a></td>
+</tr>
+<tr>
+<td>2025-04-29 18:55:22</td>
+<td>@sama · S4</td>
+<td>we started rolling back the latest update to GPT-4o last night it's now 100% rolled back for free users and we'll update again when it's finished… <a href="https://x.com/sama/status/1917291637962858735">1917291637962858735</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="source-register"><h2>Source register</h2><ol><li><a href="https://x.com/sama/status/1915902652703248679">1915902652703248679</a></li>
+<li><a href="https://x.com/sama/status/1917291637962858735">1917291637962858735</a></li>
+<li><a href="https://x.com/sama/status/1915910976802853126">1915910976802853126</a></li>
+<li><a href="https://x.com/scaling01/status/1915903078471028776">1915903078471028776</a></li>
+<li><a href="https://x.com/btibor91/status/1915902881477050533">1915902881477050533</a></li>
+<li><a href="https://x.com/elder_plinius/status/1915903324668498027">1915903324668498027</a></li>
+<li><a href="https://x.com/Kyle_L_Wiggers/status/1915902706092236899">1915902706092236899</a></li>
+<li><a href="https://x.com/sama/status/1916625892123742290">1916625892123742290</a></li>
+<li><a href="https://x.com/Straya_/status/1915902738350936189">1915902738350936189</a></li>
+<li><a href="https://x.com/nicdunz/status/1915902908454916108">1915902908454916108</a></li>
+<li><a href="https://x.com/ChrisGPT/status/1915903094963245301">1915903094963245301</a></li>
+<li><a href="https://x.com/robustus/status/1915903117083742652">1915903117083742652</a></li>
+<li><a href="https://x.com/flavioAd/status/1915903174726058162">1915903174726058162</a></li>
+<li><a href="https://x.com/s13k_/status/1915903181801873862">1915903181801873862</a></li>
+<li><a href="https://x.com/Yuchenj_UW/status/1915903970964607440">1915903970964607440</a></li>
+<li><a href="https://x.com/SelfMadeMastery/status/1915903997837513145">1915903997837513145</a></li>
+<li><a href="https://x.com/drew_ponder/status/1915904076715593987">1915904076715593987</a></li>
+<li><a href="https://x.com/btibor91/status/1915904551372173517">1915904551372173517</a></li>
+<li><a href="https://x.com/repligate/status/1915904875411722266">1915904875411722266</a></li>
+<li><a href="https://x.com/LizardX/status/1915904896798228513">1915904896798228513</a></li>
+<li><a href="https://x.com/iruletheworldmo/status/1915905079984431243">1915905079984431243</a></li>
+<li><a href="https://x.com/pvncher/status/1915905517853028443">1915905517853028443</a></li>
+<li><a href="https://x.com/emnode/status/1915905712871395416">1915905712871395416</a></li>
+<li><a href="https://x.com/apples_jimmy/status/1915905721289609386">1915905721289609386</a></li>
+<li><a href="https://x.com/aidan_mclau/status/1915906866271687153">1915906866271687153</a></li>
+<li><a href="https://x.com/CainBd/status/1915909823478010060">1915909823478010060</a></li>
+<li><a href="https://x.com/DannyIO/status/1915912238499512458">1915912238499512458</a></li>
+<li><a href="https://x.com/daniel_mac8/status/1915913965378424906">1915913965378424906</a></li>
+<li><a href="https://x.com/flavioAd/status/1915914562081083711">1915914562081083711</a></li>
+<li><a href="https://x.com/patience_cave/status/1915915063736836242">1915915063736836242</a></li>
+<li><a href="https://x.com/RodrigoVoloski/status/1915919364424974771">1915919364424974771</a></li>
+<li><a href="https://x.com/LeeLeepenkman/status/1915945337396859278">1915945337396859278</a></li>
+<li><a href="https://x.com/dansemperepico/status/1915982962237071696">1915982962237071696</a></li>
+<li><a href="https://x.com/koltregaskes/status/1916013085610987830">1916013085610987830</a></li>
+<li><a href="https://x.com/dejanseo/status/1916061028963783078">1916061028963783078</a></li>
+<li><a href="https://x.com/signulll/status/1916122341471408400">1916122341471408400</a></li>
+<li><a href="https://x.com/nicdunz/status/1916326376107381043">1916326376107381043</a></li>
+<li><a href="https://x.com/Ryan_Gasoline/status/1916543074190119262">1916543074190119262</a></li></ol></section>
+<section id="files" aria-labelledby="files-title">
+  <header class="section-intro">
+    <div class="cat"><span>C</span><b class="en">Downloads</b><b class="zh">数据下载</b></div>
+    <h2 id="files-title"><span class="en">Research files</span><span class="zh">调研文件</span></h2>
+  </header>
+  <p><span class="en">Data downloads are temporarily disabled.</span><span class="zh">数据下载暂未开放。</span></p>
+  <div class="files">
+    <button type="button" class="disabledFile" disabled aria-disabled="true"><span><b class="en">Posts and excerpts</b><b class="zh">帖子与原文摘录</b><code>posts.csv</code></span></button>
+    <button type="button" class="disabledFile" disabled aria-disabled="true"><span><b class="en">Source register</b><b class="zh">来源清单</b><code>sources.csv</code></span></button>
+    <button type="button" class="disabledFile" disabled aria-disabled="true"><span><b class="en">Timeline and corrections</b><b class="zh">时间线与更正</b><code>timeline.csv</code></span></button>
+    <button type="button" class="disabledFile" disabled aria-disabled="true"><span><b class="en">Quote comparison</b><b class="zh">引文对照</b><code>quote-comparison.csv</code></span></button>
+    <button type="button" class="disabledFile" disabled aria-disabled="true"><span><b class="en">Evidence coverage</b><b class="zh">证据覆盖范围</b><code>coverage.csv</code></span></button>
+    <button type="button" class="disabledFile" disabled aria-disabled="true"><span><b class="en">Verification results</b><b class="zh">核查结果</b><code>verification.json</code></span></button>
+  </div>
+  <p><span class="en">For a custom review, send us the original post, the quote you want to check and the date range.</span><span class="zh">如需定制核查，请提供原帖链接、待核引文和时间范围。</span></p>
+  <p class="file-links">
+    <a href="mailto:team@openany.si?subject=X%20source%20verification">team@openany.si ↗</a>
+    <a href="https://openany.si/market/"><span class="en">Market</span><span class="zh">市场</span> ↗</a>
+    <a href="https://openany.si/docs/"><span class="en">Docs</span><span class="zh">文档</span> ↗</a>
+  </p>
+</section>
+<section class="closing-page" id="closing-page" aria-labelledby="closing-title"><header class="section-intro"><div class="cat"><span>D</span><b class="zh">联系团队</b><b class="en">Contact</b></div><h2 id="closing-title">About OpenAny</h2></header>
+      <div class="closing-content">
+
+        <p>Give your agent access to models, data APIs, and tools to get real work done.</p>
+        <p class="closing-value">More capabilities. One key. Pay per use. No subscriptions.</p>
+        <p>One API key. One shared balance. Connect via MCP or REST.</p>
+        <ul class="closing-capabilities" aria-label="OpenAny capabilities">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z M9 13a4.5 4.5 0 0 0 3-4 M12 13h4m-4 5h6a2 2 0 0 1 2 2v1M12 8h8m-4 0V5a2 2 0 0 1 2-2" /></svg>Models</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1m8 0h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></svg>Data APIs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>Tools</li>
+        </ul>
+        <nav class="closing-links" aria-label="Explore OpenAny">
+          <a href="https://openany.si/">openany.si <span aria-hidden="true">↗</span></a>
+          <a href="https://openany.si/market/">Explore Market <span aria-hidden="true">→</span></a>
+          <a href="https://openany.si/docs/">Read Docs <span aria-hidden="true">→</span></a>
+        </nav>
+        <div class="closing-handoff">
+          <div>
+            <span class="closing-handoff-label">Give this to your agent</span>
+            <code id="openany-agent-instruction">Read <a href="https://openany.si/SKILL.md">https://openany.si/SKILL.md</a> and connect OpenAny.</code>
+          </div>
+          <button class="print-button closing-copy" type="button" aria-label="Copy OpenAny agent instruction">Copy</button>
+        </div>
+        <p class="closing-contact">Questions? <a href="mailto:team@openany.si">team@openany.si</a> <span class="closing-copy-status" role="status"></span></p>
+      </div>
+    </section>
+</div></article></div></main>
+<footer><div><a class="brand" href="https://openany.si/">Open<b>Any</b></a></div><div><a href="#top">Back to cover ↑</a></div></footer>
+<dialog id="nav" aria-labelledby="nav-title"><div class="dhead"><b id="nav-title">In this report</b><button aria-label="Close">✕</button></div></dialog>
+</div>
+<script>
+(()=>{
+const zh=document.documentElement.lang.startsWith('zh')
+const t=(en,cn)=>zh?cn:en
+const $=selector=>document.querySelector(selector)
+const node=(tag,text,cls)=>{
+ const el=document.createElement(tag)
+ if(text!==undefined)el.textContent=text
+ if(cls)el.className=cls
+ return el
+}
+const heading=$('h1')
+const handle=heading.textContent.match(/^(@[A-Za-z0-9_]+) · X · (.+)$/)
+const first=$('#chapter-1')
+const original=$('#chapter-2 p a')
+const summary=$('.sub p')
+const action=summary?.textContent||''
+if(handle){
+ heading.replaceChildren(node('span',handle[1]),handle[2])
+ const label=$('#original')
+ if(original){
+   label.hidden=false
+   label.querySelector('strong').textContent='X · '+handle[1]
+   const link=original.cloneNode(true)
+   link.textContent=t('Original post ↗','查看原帖 ↗')
+   label.querySelector('dd span').append(link)
+ }
+ const post=$('#chapter-2 p:nth-of-type(2)')
+ if(summary&&post&&original){
+   const copy=post.cloneNode(true)
+   copy.querySelectorAll('strong,a').forEach(el=>el.remove())
+   const words=copy.textContent.trim()
+   if(words.startsWith('“')&&words.endsWith('”')&&words.length<=175)summary.textContent=words
+ }
+}
+const windowMatch=$('#chapter-8 p')?.textContent.match(/^(\d{4}-\d\d-\d\d) ≤ UTC < (\d{4}-\d\d-\d\d)/)
+const published=$('#chapter-2 tbody tr:nth-child(3) td:nth-child(2)')
+if(windowMatch||published){
+ const line=$('#window')
+ line.hidden=false
+ if(windowMatch){
+  const last=new Date(Date.parse(windowMatch[2])-86400000).toISOString().slice(0,10)
+  line.querySelector('strong').textContent=(windowMatch[1]+' – '+last).replaceAll('-','.')
+ }else{
+  line.querySelector('dt span:not(.'+(zh?'en':'zh')+')').textContent=t('Published','原帖发布')
+  line.querySelector('strong').textContent=published.textContent.replace(' UTC','')
+ }
+}
+const nav=$('#contents nav')
+for(const a of nav.querySelectorAll('ol a'))a.classList.add('nav-link')
+const navLabels=t(
+ ['Executive summary','Attribution','Quote accuracy','Reader questions','Timeline','Evidence gaps','Citation','Methodology'],
+ ['执行摘要','原帖与作者','引述准确性','读者追问','时间线与更正','证据与缺口','引用建议','核查方法'])
+const chapterNumber=i=>i===7?'A':String(i+1).padStart(2,'0')
+const source=$('#source-register')
+const index=$('#chapter-8 h3')
+nav.querySelectorAll('ol a').forEach((a,i)=>{
+  a.querySelector('.nav-number').textContent=a.hash==='#source-register'?'B':chapterNumber(i)
+  a.querySelector('.nav-title').textContent=navLabels[i]||t('Evidence library','证据库')
+})
+if(source&&index){
+  const marker=node('div',undefined,'cat')
+  marker.append(node('span','B'),t('Evidence library','证据库'))
+  marker.id='evidence'
+  index.before(marker)
+  nav.querySelector('[href="#source-register"]').href='#evidence'
+  $('.jump').href='#evidence'
+  const details=node('details'),linkList=source.querySelector('ol')
+  const title=node('summary',t('All original links','全部原文链接')+' · '+linkList.children.length)
+  details.append(title,linkList)
+  source.replaceChildren(details)
+}
+if(!zh)$('#contents .tocHead').textContent='Contents'
+if(!source)nav.querySelector('[href="#source-register"]')?.closest('li')?.remove()
+const intro=[
+ handle && action.startsWith(t('Quote the original with the follow-up.', '引用原帖时需同时交代后续回应。'))
+   ? t('Include the follow-up when quoting '+handle[1], '引用 '+handle[1]+' 时，需同时交代后续说明')
+   : t('What can you safely attribute to the author?','哪些内容可以署名引用？'),
+ t('Who published the original statement?','原始声明由谁发布？'),
+ t('Does the quote preserve the original meaning?','引文是否保留了原意？'),
+ t('Which questions came from readers?','哪些问题来自读者？'),
+ t('What changed after the original post?','原帖发布后，作者又说了什么？'),
+ t('Which claims still need evidence?','哪些说法仍需补证？'),
+ t('How should the statement be cited?','如何准确引用这段声明？'),
+ t('What did this review cover?','本次核查覆盖了哪些材料？')
+]
+for(const [i,s] of [...document.querySelectorAll('.chapter')].entries()){
+ const h=s.querySelector('h2'),k=s.querySelector('.chapter-kicker')
+ if(!h||!k)continue
+ k.className='cat'
+ k.replaceChildren(node('span',chapterNumber(i)),navLabels[i]||h.textContent)
+ h.textContent=intro[i]||h.textContent
+ const header=node('header',undefined,'section-intro')
+ h.before(header)
+ header.append(k,h)
+}
+if(first&&action){
+ first.querySelector('.section-intro').id='executive-summary'
+ const lead=first.querySelector('p')
+ lead.className='lead'
+ lead.before(node('div',action,'note'))
+}
+if(source&&!index){
+ const h=source.querySelector('h2'),cat=node('div',undefined,'cat')
+ cat.append(node('span','B'),t('Evidence library','证据库'))
+ h.before(cat)
+ h.textContent=t('Original links by post ID','按帖子 ID 查阅原文')
+}
+const menu=$('#nav')
+menu.append(nav.cloneNode(true))
+$('#openNav').onclick=()=>menu.showModal()
+menu.onclick=e=>{if(e.target===menu||e.target.closest('button,a'))menu.close()}
+$('.printBtn').onclick=()=>window.print()
+for (const [sel,label] of [['#openNav',t('Contents','目录')],['.jump',t('Sources','来源')],['.file-jump',t('Downloads','数据下载')],['.printBtn',t('Print / PDF','打印 / PDF')],['.dhead button',t('Close','关闭')]]){
+ const el=$(sel);el.title=label;el.setAttribute('aria-label',label)
+}
+const items=[...nav.querySelectorAll('.nav-link')].map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(([,target])=>target)
+function tracking(){
+ const limit=document.documentElement.scrollHeight-innerHeight
+ const position=limit>0?Math.min(1,Math.max(0,scrollY/limit)):0
+ $('#progress').style.transform='scaleX('+position+')'
+ let active=items[0]?.[0]
+ for (const [a,target] of items)if(target.getBoundingClientRect().top<=125||position>.999)active=a
+ for(const [a] of items){
+   if(a===active)a.setAttribute('aria-current','location')
+   else a.removeAttribute('aria-current')
+ }
+}
+window.addEventListener('scroll',tracking,{passive:true})
+window.addEventListener('resize',tracking)
+const palette=['#0649ff','#1daea6','#f2b14c','#8596b4']
+const notes={
+ 4:t('One category per reader post with a question mark. Questions indicate points to check, not public opinion.','含问号的读者发言每条只计入一类，问题分布不能代表公众态度。'),
+ 5:t('Only dated reader posts in the same conversation are counted. The two intervals may differ in length.','只统计同一会话中有时间记录的读者发言，两个时段长度可能不同。'),
+ 8:t('A post may meet multiple checks. Percentages use the largest count shown.','同一条帖子可以满足多项条件，百分比以图中最大值为分母。')
+}
+const share=(value,total)=>total?(100*value/total).toFixed(1)+'%':'—'
+let fig=0
+for(const table of document.querySelectorAll('.table-frame table')){
+ const frame=table.parentElement
+ const ch=Number(table.closest('.chapter').id.slice(8))
+ const headers=[...table.tHead.rows[0].cells].map(c=>c.textContent)
+ const rows=[...table.tBodies[0].rows]
+ if(headers.length===3){
+   if(ch===1){
+     const brief=node('div',undefined,'brief')
+     for(const r of rows){
+       const part=node('div')
+       part.append(node('div',r.cells[1].textContent,'metric'),node('h3',r.cells[0].textContent),node('p',r.cells[2].textContent))
+       brief.append(part)
+     }
+     if(frame.previousElementSibling?.tagName==='H3')frame.previousElementSibling.remove()
+     frame.replaceWith(brief)
+     continue
+   }
+   table.classList.add('matrix')
+   rows.forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.label=headers[i]))
+   if(ch!==8)continue
+   const bar=node('div',undefined,'filtersInline search'),find=node('input'),select=node('select'),status=node('span')
+   find.type='search'
+   find.placeholder=t('Search text, handle or post ID','搜索原文、账号或帖子 ID')
+   find.setAttribute('aria-label',find.placeholder)
+   select.setAttribute('aria-label',t('Filter by source','按来源筛选'))
+   const source=r=>r.cells[1].textContent.split(' · ').pop()
+   select.add(new Option(t('All sources','全部来源'),''))
+   for(const s of new Set(rows.map(source)))select.add(new Option(s,s))
+   status.setAttribute('role','status')
+   const filter=()=>{
+    const key=find.value.trim().toLowerCase()
+    let visible=0
+    for(const r of rows){
+      r.hidden=!!((select.value&&select.value!==source(r))||!r.textContent.toLowerCase().includes(key))
+      if(!r.hidden)visible++
+    }
+    status.textContent=visible+' / '+rows.length
+    tracking()
+   }
+   filter()
+   find.oninput=select.onchange=filter
+   bar.append(find,select,status)
+   frame.before(bar)
+   continue
+ }
+ const values=rows.map(r=>Number(r.cells[1].textContent))
+ if(!values.every(Number.isFinite))continue
+ if(ch===1){
+   const hints=[t('After removing duplicate IDs','按帖子 ID 去重'),t('In the reviewed sample','限本次核查样本'),t('Distinct numeric IDs','按账号数字 ID 去重'),t('Within the review window','限核查时间范围内')]
+   rows.forEach((r,i)=>{
+     const card=node('div')
+     card.append(node('span',r.cells[0].textContent),node('b',values[i]),node('p',hints[i]))
+     $('#facts').append(card)
+   })
+   frame.remove()
+   continue
+ }
+ if(!notes[ch])continue
+ const total=values.reduce((a,b)=>a+b,0)
+ const chart=node('figure',undefined,'researchFig'),title=node('div',undefined,'figtitle')
+ const n=String(++fig).padStart(2,'0')
+ chart.dataset.figure=n
+ title.append(node('b',t('Fig. ','图 ')+n+'　'+headers[0]))
+ chart.append(title)
+ if(ch===4&&total){
+   const body=node('div',undefined,'breakdown'),ring=node('div',undefined,'donut'),center=node('div'),legend=node('div',undefined,'keys')
+   let edge=0
+   const stops=rows.map((r,i)=>{
+     const line=node('div'),swatch=node('i')
+     const color=palette[i%palette.length]
+     swatch.style.background=color
+     line.append(swatch,node('span',r.cells[0].textContent),node('b',values[i]),node('small',share(values[i],total)))
+     legend.append(line)
+     const start=edge
+     edge+=values[i]/total*100
+     return color+' '+start+'% '+edge+'%'
+   })
+   ring.style.background='conic-gradient('+stops.join(',')+')'
+   center.append(node('b',total),node('small',t('Posts','条发言')))
+   ring.append(center)
+   body.append(ring,legend)
+   chart.append(body)
+ }else if(ch===5&&total){
+   const rail=node('div',undefined,'split'),key=node('div',undefined,'split-labels')
+   rows.forEach((r,i)=>{
+     const part=node('i'),label=node('span'),swatch=node('i')
+     part.style.width=100*values[i]/total+'%'
+     swatch.style.background=part.style.background=palette[i]
+     label.append(swatch,r.cells[0].textContent,node('b',values[i]),node('small',share(values[i],total)))
+     rail.append(part);key.append(label)
+   })
+   chart.append(rail,key)
+ }else{
+   const max=Math.max(1,...values),plot=node('div',undefined,'funnel')
+   rows.forEach((r,i)=>{
+     const line=node('div'),rail=node('div',undefined,'track'),fill=node('i')
+     fill.style.width=100*values[i]/max+'%'
+     rail.setAttribute('aria-hidden','true')
+     rail.append(fill)
+     line.append(node('span',r.cells[0].textContent),rail,node('strong',values[i]),node('small',share(values[i],max)))
+     plot.append(line)
+   })
+   chart.append(plot)
+ }
+ chart.append(node('figcaption',notes[ch]))
+ frame.replaceWith(chart)
+}
+async function copy(button,value,root){
+ try{await navigator.clipboard.writeText(value);button.textContent=t('Copied','已复制')}
+ catch{const range=document.createRange();range.selectNodeContents(root);getSelection().removeAllRanges();getSelection().addRange(range);button.textContent=t('Selected for manual copy','已选中，请手动复制')}
+}
+const cite=$('#chapter-7')
+const quotes=[...cite.querySelectorAll('p+p')].filter(p=>p.querySelector('a')&&p.textContent.includes('“'))
+if(quotes.length&&handle){
+ const button=node('button',t('Copy citation','复制引用'))
+ button.onclick=()=>copy(button,[cite.querySelector('p').textContent,...quotes.map(p=>{
+   const excerpt=p.cloneNode(true),url=excerpt.querySelector('a').href
+   excerpt.querySelector('a').remove()
+   return excerpt.textContent.trim()+'\n'+url
+ })].join('\n\n'),cite)
+ cite.append(button)
+}
+if(zh){
+ const paragraphs=document.querySelectorAll('.closing-content>p')
+ paragraphs[0].textContent='为智能体接入模型、数据 API 和工具，完成实际任务。'
+ paragraphs[1].textContent='一个密钥，按使用量付费，无需订阅。'
+ paragraphs[2].textContent='共用一个账户余额，通过 MCP 或 REST 连接。'
+ $('#closing-title').textContent='关于 OpenAny'
+ $('.closing-capabilities').setAttribute('aria-label','OpenAny 能力')
+ $('.closing-links').setAttribute('aria-label','探索 OpenAny')
+ document.querySelectorAll('.closing-capabilities li').forEach((li,i)=>li.lastChild.textContent=['模型','数据 API','工具'][i])
+ $('.closing-links a:nth-child(2)').firstChild.textContent='探索市场 '
+ $('.closing-links a:nth-child(3)').firstChild.textContent='阅读文档 '
+ $('.closing-copy').setAttribute('aria-label','复制 OpenAny 接入指令')
+ $('.closing-handoff-label').textContent='将这条指令发给智能体'
+ $('.closing-copy').textContent='复制'
+ $('.closing-contact').firstChild.textContent='联系我们 '
+}
+const instruction=$('#openany-agent-instruction')
+$('.closing-copy').onclick=e=>copy(e.currentTarget,instruction.textContent.trim(),instruction)
+tracking()
+})()
+
+</script></body></html>
