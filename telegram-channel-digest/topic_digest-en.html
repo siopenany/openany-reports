@@ -1,0 +1,3274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Telegram Topic Brief · OpenAny</title>
+    <style>
+      :root {
+        --ink: #102535;
+        --blue: #026eaa;
+        --soft: #edf7fd;
+        --rule: #dae5ef;
+        --muted: #50677b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f1f5f9;
+        color: var(--ink);
+        font:
+          15px/1.65 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          'PingFang SC',
+          Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      main {
+        margin: auto;
+        max-width: 1160px;
+        background: white;
+        padding: 0 clamp(20px, 5vw, 72px);
+      }
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .top,
+      .inline {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .top {
+        min-height: 68px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .brand {
+        font-size: 21px;
+        font-weight: 750;
+        letter-spacing: -0.8px;
+        color: var(--ink);
+        margin-right: auto;
+      }
+      .brand b {
+        color: #04f;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        border: 1px solid var(--rule);
+        background: white;
+        border-radius: 5px;
+        cursor: pointer;
+        padding: 6px 12px;
+        max-width: 100%;
+      }
+      input[type='search'] {
+        flex: 1 1 16rem;
+        min-width: 0;
+        cursor: text;
+      }
+      .trace {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        padding: 20px;
+        background: #f6fafc;
+        margin-bottom: 18px;
+        break-inside: avoid;
+      }
+      .trace small {
+        display: block;
+        color: var(--muted);
+      }
+      .trace b {
+        font-size: 20px;
+      }
+      #shown {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      #records .frame {
+        margin-top: 8px;
+      }
+      .cover {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        align-items: center;
+        gap: 32px;
+        padding: 64px 0 42px;
+      }
+      .label,
+      .nav-number,
+      .chapter-kicker,
+      small,
+      time {
+        font:
+          600 12px/1.6 ui-monospace,
+          Menlo,
+          monospace;
+        letter-spacing: 0.06em;
+        color: var(--blue);
+      }
+      .label:before {
+        content: '';
+        display: inline-block;
+        border-top: 2px solid;
+        margin-right: 10px;
+        width: 28px;
+        vertical-align: middle;
+      }
+      h1 {
+        font-size: clamp(35px, 4.5vw, 56px);
+        line-height: 1.09;
+        letter-spacing: -0.042em;
+        margin: 25px 0;
+      }
+      h2 {
+        font-size: clamp(23px, 3vw, 31px);
+        letter-spacing: -0.03em;
+        line-height: 1.24;
+        margin: 8px 0 12px;
+      }
+      p {
+        color: var(--muted);
+        margin: 10px 0 20px;
+        max-width: 86ch;
+      }
+      .cover p {
+        font-size: 17px;
+      }
+      .art {
+        position: relative;
+        display: grid;
+        place-items: center;
+        isolation: isolate;
+      }
+      .art svg {
+        position: absolute;
+        width: 100%;
+        z-index: -1;
+      }
+      .art img[alt='Telegram'] {
+        clip-path: circle(43% at center);
+      }
+      .art img {
+        width: 38%;
+        height: auto;
+        max-width: 154px;
+        max-height: 210px;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 16px #107dc424);
+      }
+      #metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        background: var(--soft);
+        padding: 22px 26px;
+      }
+      #metrics:empty,
+      .page-masthead,
+      pre:has(code.language-telegram-v1),
+      .enhanced #source-register,
+      .enhanced a[href='#source-register'],
+      .enhanced .chapter > ul {
+        display: none;
+      }
+      #metrics strong {
+        display: block;
+        font-size: 30px;
+        line-height: 1.25;
+        letter-spacing: -0.035em;
+      }
+      #metrics span,
+      .muted,
+      figcaption {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      nav {
+        padding: 20px 0;
+      }
+      ol {
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        font-size: 14px;
+      }
+      .nav-number {
+        margin-right: 8px;
+        color: #6688a0;
+      }
+      section.chapter,
+      #contact,
+      #source-register {
+        padding: 34px 0 42px;
+        border-top: 1px solid var(--rule);
+        scroll-margin-top: 12px;
+      }
+      figure {
+        margin: 20px 0 0;
+      }
+      .chart {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .frame {
+        overflow: auto;
+        margin: 20px 0 8px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      td,
+      th {
+        padding: 12px 11px;
+        vertical-align: top;
+        border-bottom: 1px solid var(--rule);
+        min-width: 88px;
+        overflow-wrap: normal;
+      }
+      td {
+        overflow-wrap: anywhere;
+      }
+      th {
+        color: var(--muted);
+        font-size: 12px;
+        background: #f4f8fa;
+        font-weight: 600;
+      }
+      td:first-child {
+        font-weight: 550;
+        min-width: 130px;
+      }
+      .num {
+        text-align: right;
+      }
+      meter {
+        display: block;
+        appearance: none;
+        background: #e9f2f7;
+        border: 0;
+        height: 6px;
+        width: 100%;
+        margin-top: 6px;
+      }
+      meter::-webkit-meter-bar {
+        background: #e9f2f7;
+        border: 0;
+      }
+      meter::-webkit-meter-optimum-value {
+        background: #249ed4;
+      }
+      .note {
+        padding: 16px 22px;
+        background: #f1f8fd;
+        border-left: 3px solid #32a6e4;
+        margin: 14px 0 18px;
+      }
+      article {
+        padding: 17px 0;
+        border-bottom: 1px solid var(--rule);
+        display: grid;
+        grid-template-columns: minmax(98px, 1fr) 5fr;
+        gap: 15px;
+        break-inside: avoid;
+      }
+      article p {
+        margin: 4px 0;
+        color: var(--ink);
+      }
+      article a {
+        margin-right: 10px;
+        font-size: 13px;
+      }
+      details {
+        padding: 12px 0;
+        border-top: 1px solid var(--rule);
+      }
+      summary {
+        cursor: pointer;
+      }
+      #contact {
+        padding-bottom: 58px;
+      }
+      @media (max-width: 700px) {
+        .trace {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .cover {
+          grid-template-columns: 1fr;
+          gap: 10px;
+          padding: 28px 0;
+        }
+        .art {
+          grid-row: 1;
+          height: 108px;
+        }
+        .art img {
+          max-height: 90px;
+        }
+        .art svg {
+          max-width: 260px;
+        }
+        #metrics {
+          grid-template-columns: 1fr 1fr;
+          padding: 15px;
+        }
+        .top {
+          gap: 10px;
+          font-size: 13px;
+        }
+        article {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+        }
+        thead {
+          display: none;
+        }
+        tr {
+          padding: 12px 0;
+          border-top: 1px solid var(--rule);
+        }
+        td,
+        .num {
+          text-align: left;
+          padding: 4px;
+          border: 0;
+          display: grid;
+          grid-template-columns: 36% 1fr;
+          gap: 4px;
+        }
+        td:before {
+          content: attr(data-label);
+          font-size: 12px;
+          color: var(--muted);
+        }
+      }
+      @media print {
+        body {
+          font-size: 11pt;
+          background: white;
+        }
+        main {
+          padding: 0;
+          max-width: none;
+        }
+        button,
+        input,
+        select,
+        nav,
+        .top a:not(.brand) {
+          display: none;
+        }
+        figure,
+        tr,
+        h2,
+        .note {
+          break-inside: avoid;
+        }
+        h2,
+        .chapter-kicker {
+          break-after: avoid;
+        }
+        .frame {
+          overflow: visible;
+        }
+        table {
+          font-size: 10pt;
+        }
+        td,
+        th,
+        td:first-child {
+          min-width: 0;
+          padding: 6px;
+        }
+        #contact {
+          break-before: page;
+        }
+      }
+      main {
+        --g: clamp(22px, 5vw, 58px);
+        padding-inline: var(--g);
+        box-shadow: 0 0 0 1px #dee5ed;
+      }
+      .top {
+        background: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        font-size: 13px;
+      }
+      .brand:after {
+        content: 'B2A Gateway';
+        font:
+          13px ui-monospace,
+          monospace;
+        color: #67778a;
+        letter-spacing: 0;
+        border-left: 1px solid var(--rule);
+        margin-left: 15px;
+        padding-left: 15px;
+      }
+      .cover {
+        min-height: 465px;
+        padding-block: 68px 50px;
+      }
+      .art {
+        min-height: 260px;
+      }
+      .art:after,
+      .art:before {
+        content: '';
+        position: absolute;
+        width: 17px;
+        height: 17px;
+        border: 1px solid #97cbea;
+      }
+      .art:before {
+        left: 8%;
+        top: 0;
+        border-right: none;
+        border-bottom: none;
+      }
+      .art:after {
+        right: 8%;
+        bottom: 0;
+        border-left: none;
+        border-top: none;
+      }
+      #scope,
+      .meta {
+        display: block;
+        color: var(--muted);
+        font:
+          13px/1.9 ui-monospace,
+          monospace;
+      }
+      .meta {
+        margin-top: 10px;
+      }
+      #metrics {
+        border-block: 1px solid var(--rule);
+        background: #fff;
+        padding: 23px 0;
+        gap: 0;
+      }
+      #metrics > div + div {
+        border-left: 1px solid var(--rule);
+        padding-left: 20px;
+      }
+      #metrics strong {
+        font-weight: 630;
+        font-size: 32px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 182px minmax(0, 1fr);
+        gap: 44px;
+      }
+      .rail {
+        padding-top: 46px;
+      }
+      #contents {
+        position: sticky;
+        top: 86px;
+        max-height: calc(100svh - 108px);
+        overflow: auto;
+        scroll-margin-top: 85px;
+        padding: 0 0 22px;
+        scrollbar-width: thin;
+      }
+      #contents ol {
+        display: grid;
+        gap: 2px;
+        margin-top: 10px;
+        line-height: 1.4;
+        font-size: 13px;
+      }
+      #contents li a {
+        display: flex;
+        padding: 7px 6px;
+        color: var(--muted);
+        border-left: 2px solid transparent;
+      }
+      #contents a.current,
+      #contents li a:hover {
+        color: var(--blue);
+        border-color: #189ad9;
+        background: #f3f9fe;
+        text-decoration: none;
+      }
+      .nav-number {
+        flex: none;
+        white-space: nowrap;
+        font-size: 11px;
+        padding-top: 1px;
+      }
+      section.chapter {
+        padding: 45px 0;
+        scroll-margin-top: 68px;
+      }
+      section.chapter:first-of-type {
+        border-top: 0;
+      }
+      .chapter p {
+        line-height: 1.72;
+      }
+      .chapter h2 {
+        max-width: 34ch;
+      }
+      #report-body {
+        min-width: 0;
+      }
+      #report-body article {
+        grid-template-columns: 115px minmax(0, 1fr);
+      }
+      .chapter-kicker,
+      .eyebrow {
+        font:
+          600 11px/1.5 ui-monospace,
+          monospace;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--blue);
+      }
+      .finding {
+        padding: 19px 0;
+        border-top: 1px solid var(--rule);
+        break-inside: avoid;
+      }
+      .finding h3 {
+        margin: 5px 0;
+        font-size: 19px;
+        line-height: 1.4;
+        letter-spacing: -0.015em;
+      }
+      .finding p {
+        margin: 5px 0 9px;
+      }
+      .finding a,
+      .sources a {
+        display: inline-block;
+        margin-right: 12px;
+        font:
+          12px/2 ui-monospace,
+          monospace;
+      }
+      .decision {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        padding-top: 9px;
+        font-size: 14px;
+      }
+      .decision div {
+        border-left: 2px solid #b6d9ec;
+        padding-left: 14px;
+      }
+      .decision small {
+        display: block;
+        margin-bottom: 4px;
+      }
+      figure {
+        margin: 26px 0;
+        padding: 17px 0 16px;
+        border-block: 1px solid var(--rule);
+        break-inside: avoid;
+      }
+      figcaption {
+        margin-top: 12px;
+        line-height: 1.5;
+      }
+      figure h3 {
+        margin: 3px 0 16px;
+        font-weight: 620;
+        letter-spacing: -0.015em;
+        font-size: 17px;
+      }
+      .plot {
+        display: grid;
+        grid-template-columns: minmax(115px, 30%) 1fr minmax(54px, auto);
+        gap: 14px;
+        align-items: center;
+        font-size: 13px;
+        padding: 6px 0;
+      }
+      .plot b {
+        text-align: right;
+        font-size: 13px;
+        font-weight: 550;
+      }
+      .track {
+        height: 7px;
+        background: #ebf2f7;
+        position: relative;
+      }
+      .track i {
+        display: block;
+        height: 100%;
+        background: #138ac5;
+        position: absolute;
+        min-width: 1px;
+      }
+      .plot:nth-of-type(even) i {
+        background: #19688e;
+      }
+      .track.range {
+        height: 10px;
+        background: repeating-linear-gradient(
+          90deg,
+          #edf4f9 0,
+          #edf4f9 calc(25% - 1px),
+          white calc(25% - 1px),
+          white 25%
+        );
+      }
+      .track.range i {
+        opacity: 0.86;
+      }
+      .axis {
+        display: flex;
+        justify-content: space-between;
+        margin: 3px 0 0;
+        font:
+          11px ui-monospace,
+          monospace;
+        color: var(--muted);
+      }
+      .heat {
+        display: grid;
+        align-items: stretch;
+        gap: 4px;
+        font-size: 12px;
+        margin-top: 8px;
+      }
+      .heat > * {
+        padding: 7px 3px;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+      .heat > span {
+        text-align: left;
+        align-self: center;
+      }
+      .heat a {
+        font-weight: 540;
+      }
+      .heat .cell {
+        font-variant-numeric: tabular-nums;
+      }
+      .heat .dark {
+        color: white;
+      }
+      .frame th,
+      .frame td {
+        min-width: 0;
+      }
+      .frame th {
+        overflow-wrap: anywhere;
+      }
+      .frame td {
+        font-size: 13px;
+      }
+      .frame td:first-child {
+        min-width: 103px;
+      }
+      .frame td:last-child {
+        min-width: 90px;
+      }
+      #records td:last-child {
+        min-width: 122px;
+      }
+      .frame a {
+        font-size: 12px;
+      }
+      .chapter .note {
+        font-size: 14px;
+      }
+      #contact {
+        padding-top: 58px;
+        min-height: 330px;
+      }
+      @media (max-width: 1000px) {
+        .layout {
+          display: block;
+        }
+        .rail {
+          padding-top: 14px;
+        }
+        #contents {
+          position: static;
+          max-height: none;
+        }
+        #contents ol {
+          display: flex;
+        }
+      }
+      @media (max-width: 700px) {
+        #report-body article,
+        .decision {
+          grid-template-columns: 1fr;
+        }
+        .brand:after {
+          display: none;
+        }
+        .cover {
+          padding-top: 22px;
+          min-height: 0;
+        }
+        .art {
+          min-height: 110px;
+        }
+        h1 {
+          font-size: 34px;
+        }
+        #metrics > div:nth-child(odd) {
+          padding-left: 0;
+          border: none;
+        }
+        #metrics {
+          row-gap: 18px;
+        }
+        .plot {
+          grid-template-columns: 33% 1fr auto;
+          font-size: 12px;
+          gap: 7px;
+        }
+        .plot b {
+          font-size: 11px;
+        }
+        .heat {
+          font-size: 11px;
+          gap: 2px;
+        }
+        #contents ol {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        #contents li a {
+          padding: 4px;
+          font-size: 12px;
+        }
+        section.chapter {
+          padding-block: 32px;
+        }
+        td,
+        .num {
+          grid-template-columns: 32% minmax(0, 1fr);
+        }
+        .top {
+          gap: 8px;
+        }
+        .top button {
+          padding: 6px 7px;
+        }
+        #metrics strong {
+          font-size: 27px;
+        }
+      }
+      @media print {
+        .layout {
+          display: block;
+        }
+        .rail {
+          display: none;
+        }
+        .top {
+          position: static;
+        }
+        .cover {
+          min-height: 0;
+        }
+        .chapter {
+          break-before: auto;
+        }
+        #report-body {
+          break-before: page;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+        .frame td,
+        .frame th {
+          padding: 6px;
+          min-width: 0 !important;
+        }
+        figure {
+          break-inside: avoid;
+        }
+      }
+      /* Shared OpenAny report dimensions, with a separate reading column. */
+      :root {
+        --ink: #10141e;
+        --blue: #0649ff;
+        --muted: #525f73;
+        --rule: #dfe5ee;
+        --soft: #f3f7ff;
+        --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+      }
+      body {
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        line-height: 1.75;
+        background: #f1f4f8;
+      }
+      main {
+        --g: clamp(22px, 5vw, 58px);
+        padding-inline: var(--g);
+      }
+      .top,
+      .cover-end {
+        margin-inline: calc(-1 * var(--g));
+        padding-inline: var(--g);
+      }
+      .top {
+        min-height: 66px;
+        gap: 24px;
+        color: #35435b;
+      }
+      .top a,
+      .top button,
+      .brand {
+        display: flex;
+        align-items: center;
+        color: inherit;
+        gap: 7px;
+        font-weight: 550;
+      }
+      .top .brand {
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: -0.04em;
+        gap: 9px;
+      }
+      .brand:after {
+        margin-left: 6px;
+        font: 13px/18px var(--mono);
+        padding-left: 15px;
+      }
+      .top button {
+        font-size: 13px;
+        line-height: 20px;
+        border-color: #d4deef;
+      }
+      .top svg,
+      .cover-data svg {
+        width: 16px;
+        height: 16px;
+        flex: none;
+        stroke: currentColor;
+        stroke-width: 1.65;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+      .top progress {
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        appearance: none;
+        border: 0;
+        width: 100%;
+        height: 2px;
+        background: transparent;
+        color: var(--blue);
+      }
+      .top progress::-webkit-progress-bar {
+        background: transparent;
+      }
+      .top progress::-webkit-progress-value {
+        background: var(--blue);
+      }
+      .cover {
+        grid-template-columns: minmax(0, 1fr) 44%;
+        gap: 4%;
+        min-height: 495px;
+        padding: 70px 0 60px;
+      }
+      .label,
+      .eyebrow,
+      .chapter-kicker {
+        font: 600 11px/1.6 var(--mono);
+        letter-spacing: 0.08em;
+      }
+      h1,
+      h2,
+      h3 {
+        color: var(--ink);
+        text-wrap: pretty;
+        font-weight: 650;
+      }
+      h1 {
+        font-size: clamp(39px, 4.2vw, 52px);
+        letter-spacing: -0.045em;
+        line-height: 1.1;
+        margin: 24px 0 10px;
+      }
+      .subject {
+        font-size: 25px;
+        letter-spacing: -0.03em;
+        line-height: 1.35;
+        font-weight: 650;
+      }
+      .cover p {
+        font-size: 16px;
+        line-height: 1.65;
+        margin: 20px 0 25px;
+      }
+      .cover-data {
+        font-size: 13px;
+        display: grid;
+        gap: 9px;
+        line-height: 1.55;
+      }
+      .cover-data > div {
+        display: grid;
+        grid-template-columns: minmax(128px, 27%) minmax(0, 1fr) auto;
+        align-items: baseline;
+        column-gap: 10px;
+        color: var(--muted);
+      }
+      .cover-data span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .cover-data b {
+        color: var(--ink);
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .cover-data svg {
+        color: #657897;
+      }
+      .art {
+        min-height: 355px;
+      }
+      .art svg {
+        width: 114%;
+        opacity: 0.62;
+      }
+      .art img {
+        width: 42%;
+        max-width: 185px;
+        filter: none;
+      }
+      .art:before,
+      .art:after,
+      .art i {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-color: #a9bfff;
+      }
+      .art i:first-of-type {
+        top: 0;
+        right: 8%;
+        border-top: 1px solid #a9bfff;
+        border-right: 1px solid #a9bfff;
+      }
+      .art i:last-of-type {
+        bottom: 0;
+        left: 8%;
+        border-bottom: 1px solid #a9bfff;
+        border-left: 1px solid #a9bfff;
+      }
+      #metrics,
+      .signals {
+        display: grid;
+        padding: 27px 0 25px;
+        border-block: 1px solid var(--rule);
+        gap: 0;
+      }
+      #metrics > div,
+      .signals > div {
+        min-width: 0;
+        padding-right: 12px;
+      }
+      #metrics > div + div,
+      .signals > div + div {
+        border-left: 1px solid var(--rule);
+        padding-left: clamp(16px, 2.9vw, 36px);
+      }
+      #metrics b,
+      .signals b {
+        display: block;
+        font-size: 14px;
+        font-weight: 550;
+      }
+      #metrics strong,
+      .signals strong {
+        display: block;
+        color: var(--blue);
+        font-size: clamp(31px, 3.2vw, 39px);
+        line-height: 1.14;
+        margin: 3px 0 7px;
+        letter-spacing: -0.025em;
+        font-weight: 650;
+      }
+      #metrics span,
+      .signals span {
+        display: block;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .cover-end {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding-block: 17px 22px;
+        border-bottom: 1px solid var(--rule);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .cover-end span {
+        margin-right: auto;
+      }
+      .cover-end a {
+        font-weight: 550;
+        white-space: nowrap;
+      }
+      .layout {
+        grid-template-columns: 176px minmax(0, 1fr);
+        gap: 50px;
+      }
+      #contents strong {
+        font-size: 13px;
+        padding-left: 12px;
+      }
+      #contents a.current {
+        background: #f1f6ff;
+        color: var(--blue);
+        font-weight: 600;
+        border-color: var(--blue);
+      }
+      #contents li a {
+        padding: 7px 10px;
+        align-items: baseline;
+      }
+      .nav-number {
+        min-width: 18px;
+        font: 10px var(--mono);
+        color: inherit;
+      }
+      #contents ol {
+        margin: 8px 0;
+      }
+      #contents > a {
+        display: block;
+        padding: 11px 12px;
+        font-size: 13px;
+        border-top: 1px solid var(--rule);
+      }
+      .chapter-kicker {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 14px;
+        line-height: 1.5;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      .chapter-kicker .chapter-number {
+        border-right: 1px solid #bad0fc;
+        padding-right: 10px;
+        font: 600 11px var(--mono);
+      }
+      .chapter-kicker > span + span {
+        font:
+          550 14px/1.5 Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+      }
+      .chapter h2 {
+        font-size: 25px;
+        letter-spacing: -0.018em;
+        max-width: unset;
+        line-height: 1.4;
+        margin: 11px 0 18px;
+      }
+      .chapter p,
+      .frame td,
+      article {
+        color: #34435a;
+      }
+      .frame th {
+        font-size: 14px;
+        background: #f5f7fb;
+        color: var(--ink);
+      }
+      .frame td {
+        font-size: 14px;
+        line-height: 1.65;
+      }
+      .frame td,
+      .frame th {
+        padding: 12px 14px;
+      }
+      .frame a,
+      .sources a {
+        font: 12px/1.7 var(--mono);
+      }
+      .chapter .note {
+        border-color: var(--blue);
+        background: #f4f7ff;
+        color: #354b76;
+        padding: 16px 20px;
+      }
+      .signals {
+        grid-template-columns: repeat(3, 1fr);
+        margin: 22px 0;
+      }
+      .signals strong {
+        font-size: 33px;
+      }
+      .signals em {
+        font-style: normal;
+        font-size: 18px;
+        color: #607390;
+        letter-spacing: 0;
+      }
+      .signals b {
+        font-size: 15px;
+        margin: 10px 0 4px;
+      }
+      .chapter h3 {
+        font-size: 17px;
+        line-height: 1.45;
+        margin: 16px 0 10px;
+      }
+      .chapter .eyebrow + h3 {
+        margin-top: 4px;
+      }
+      .chapter .sources {
+        margin: 8px 0;
+      }
+      .duo {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+        margin: 24px 0 12px;
+      }
+      .duo figure {
+        margin: 0;
+        border: 0;
+        padding: 0;
+      }
+      .duo .plot {
+        grid-template-columns: 35% minmax(0, 1fr) auto;
+        gap: 8px;
+        font-size: 12px;
+      }
+      .duo .track {
+        height: 6px;
+      }
+      .plot .track i {
+        background: var(--blue);
+      }
+      .plot:nth-of-type(even) .track i {
+        background: #4877ed;
+      }
+      .duo figure + figure .plot .track i {
+        background: #07898b;
+      }
+      .top [hidden] {
+        display: none;
+      }
+      #records summary {
+        font-size: 14px;
+        color: var(--blue);
+      }
+      #records td:last-child {
+        min-width: 140px;
+      }
+      .appendix {
+        scroll-margin-top: 70px;
+        padding-block: 49px;
+        border-top: 1px solid var(--rule);
+      }
+      .appendix .chapter-number {
+        font-size: 13px;
+      }
+      .appendix h2 {
+        font-size: 24px;
+        line-height: 1.4;
+        letter-spacing: -0.03em;
+        margin: 11px 0 24px;
+      }
+      .appendix p {
+        margin: 10px 0;
+        line-height: 1.7;
+      }
+      .research-files {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 30px;
+        margin: 20px 0 24px;
+      }
+      .research-files button:disabled {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        background: #f9fbfd;
+        border: 0;
+        border-top: 1px solid var(--rule);
+        border-radius: 0;
+        padding: 16px 8px;
+        color: #627087;
+        opacity: 1;
+        cursor: not-allowed;
+      }
+      .research-files button::after {
+        content: '—';
+      }
+      .research-files code, .connect code {
+        display: block;
+        font: 12px/1.8 var(--mono);
+      }
+      .research-links, .closing-capabilities, .closing-links, .connect {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .closing-value {
+        font-weight: 650;
+      }
+      .closing-capabilities, .closing-links {
+        padding: 18px 0;
+        list-style: none;
+        margin: 0;
+      }
+      .closing-capabilities li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .closing-capabilities svg {
+        width: 18px;
+        height: 18px;
+      }
+      .connect {
+        justify-content: space-between;
+        padding: 17px;
+        color: var(--muted);
+        background: #f6f8fb;
+        margin-block: 18px;
+      }
+      .connect div > span {
+        font: 12px var(--mono);
+        text-transform: uppercase;
+      }
+      #copy-contact {
+        font-size: 13px;
+        border: 0;
+        padding: 6px 0;
+        background: transparent;
+      }
+      #copy-contact:hover {
+        color: var(--blue);
+      }
+      dialog {
+        color: var(--ink);
+        max-width: min(380px, 86vw);
+        max-height: 78vh;
+        width: 100%;
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        padding: 20px;
+      }
+      dialog::backdrop {
+        background: #10141e4d;
+      }
+      dialog a {
+        display: block;
+        padding: 6px 4px;
+      }
+      dialog button {
+        float: right;
+      }
+      @media (max-width: 1000px) {
+        .layout {
+          display: block;
+        }
+        .cover-data > div {
+          grid-template-columns: 1fr 2fr;
+        }
+        .cover-data small {
+          display: none;
+        }
+        .cover {
+          grid-template-columns: 56% 40%;
+        }
+        .rail {
+          padding-top: 18px;
+        }
+        #contents li a {
+          padding-inline: 5px;
+        }
+      }
+      @media (max-width: 700px) {
+        .top {
+          gap: 12px;
+          min-height: 56px;
+        }
+        .top .brand {
+          font-size: 18px;
+          gap: 6px;
+        }
+        .top .brand img {
+          width: 22px;
+          height: 22px;
+        }
+        .top a svg + span,
+        .top button span,
+        .division,
+        .cover-end a:last-child,
+        .brand:after {
+          display: none;
+        }
+        .cover {
+          grid-template-columns: 1fr;
+          padding: 30px 0;
+          min-height: 0;
+          gap: 18px;
+        }
+        .cover-data > div {
+          grid-template-columns: 40% minmax(0, 1fr);
+          font-size: 12px;
+        }
+        .art {
+          min-height: 135px;
+        }
+        .art svg {
+          max-width: 285px;
+        }
+        .art img {
+          max-height: 106px;
+        }
+        h1 {
+          font-size: 37px;
+          margin-top: 15px;
+        }
+        .subject {
+          font-size: 21px;
+        }
+        .cover p {
+          font-size: 15px;
+          margin: 15px 0;
+        }
+        #metrics {
+          gap: 19px 0;
+          padding-block: 21px;
+        }
+        #metrics > div:nth-child(odd) {
+          border-left: 0;
+          padding-left: 0;
+        }
+        #metrics strong {
+          font-size: 30px;
+        }
+        #metrics span,
+        .signals span {
+          font-size: 12px;
+        }
+        .cover-end {
+          font-size: 12px;
+          align-items: baseline;
+          flex-wrap: wrap;
+          gap: 4px 12px;
+        }
+        .signals > div + div {
+          padding-left: 9px;
+        }
+        .signals > div {
+          padding-right: 6px;
+        }
+        .signals strong {
+          font-size: 23px;
+        }
+        .signals b {
+          font-size: 12px;
+        }
+        .signals em {
+          font-size: 13px;
+        }
+        .duo {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .chapter h2 {
+          font-size: 22px;
+        }
+        .frame td,
+        .frame td:first-child,
+        .frame td:last-child {
+          padding: 5px 0;
+          font-size: 13px;
+          min-width: 0;
+        }
+        .frame td > div {
+          min-width: 0;
+        }
+        .research-files {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .research-files button:disabled {
+          padding-block: 10px;
+        }
+        .appendix {
+          padding-block: 32px;
+        }
+        .appendix h2 {
+          font-size: 21px;
+          margin-bottom: 18px;
+        }
+      }
+      @media print {
+        main {
+          --g: 0px;
+          box-shadow: none;
+        }
+        .top {
+          height: 50px;
+          min-height: 0;
+        }
+        .top progress,
+        .cover-end a,
+        .top a:not(.brand),
+        .top button,
+        .connect button {
+          display: none;
+        }
+        .cover {
+          min-height: 0;
+          padding-block: 42px;
+        }
+        .art {
+          min-height: 235px;
+        }
+        .cover-data > div {
+          grid-template-columns: 110px 1fr;
+        }
+        .cover-data small {
+          display: none;
+        }
+        .layout {
+          display: block;
+        }
+        .chapter h2 {
+          font-size: 21px;
+        }
+        .frame th,
+        .frame td {
+          font-size: 10pt;
+          padding: 6px;
+        }
+        .signals,
+        .event-sample,
+        .duo,
+        .appendix,
+        .connect {
+          break-inside: avoid;
+        }
+        #report-body {
+          break-before: page;
+        }
+        .chapter-kicker,
+        h3 {
+          break-after: avoid;
+        }
+      }
+      .cover-data small,
+      #scope {
+        font: inherit;
+        color: var(--muted);
+        letter-spacing: 0;
+      }
+      .enhanced #contents li:has(a[href='#source-register']) {
+        display: none;
+      }
+      #report-body .signals > div + div {
+        padding-left: clamp(10px, 2vw, 26px);
+      }
+      .cover .art svg {
+        max-width: calc(100% + var(--g) * 2);
+      }
+      .sources a {
+        margin-right: 8px;
+      }
+      .frame .sources a {
+        display: inline-block;
+      }
+      .chapter .sources:empty {
+        display: none;
+      }
+      .summary-check td:first-child {
+        width: 19%;
+      }
+      .summary-check td:nth-child(2) {
+        width: 44%;
+      }
+      .event-sample {
+        border-left: 2px solid #bad0fc;
+        padding-left: 14px;
+        margin: 10px 0;
+      }
+      .event-sample small {
+        display: block;
+        font: 12px/1.6 var(--mono);
+        color: var(--muted);
+      }
+      .event-sample p {
+        margin: 4px 0;
+      }
+      @media (max-width: 700px) {
+        .summary-check td:first-child,
+        .summary-check td:nth-child(2) {
+          width: auto;
+        }
+        .signals b,
+        .signals span {
+          overflow-wrap: normal;
+        }
+        .signals {
+          grid-template-columns: 1fr;
+        }
+        .signals > div {
+          display: grid;
+          grid-template-columns: 104px minmax(0, 1fr);
+          padding: 7px 0;
+        }
+        .signals > div + div {
+          border: 0;
+          border-top: 1px solid var(--rule);
+        }
+        #report-body .signals > div + div {
+          padding-left: 0;
+        }
+        .signals strong {
+          grid-row: 1/3;
+          align-self: center;
+        }
+        .signals b {
+          margin: 0;
+        }
+        .signals span {
+          grid-column: 2;
+        }
+        .cover .art svg {
+          max-width: min(270px, 100%);
+        }
+      }
+      .report-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 74px;
+        margin-inline: calc(-1 * var(--g));
+        padding: 18px var(--g);
+        border-top: 1px solid var(--rule);
+        font-size: 13px;
+      }
+      .report-footer .wordmark {
+        color: var(--ink);
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+      .wordmark span {
+        color: var(--blue);
+        margin-inline-start: 0.26em;
+      }
+      @media print {
+        .report-footer {
+          break-before: avoid;
+          break-inside: avoid;
+        }
+        .report-footer a[href="#report-cover"] {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="report-cover">
+      <header class="top">
+        <a class="brand" href="#report-cover" aria-label="OpenAny"
+          ><img
+            alt=""
+            width="26"
+            height="26"
+            src="data:image/png;base64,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"
+          /><span>Open<b>Any</b></span></a
+        >
+        <a href="#contents" aria-label="In this report" id="open-nav"
+          ><svg viewBox="0 0 24 24">
+            <path d="M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13" /></svg
+          ><span>In this report</span></a
+        >
+        <a href="#source-register" id="jump-evidence" hidden
+          ><svg viewBox="0 0 24 24">
+            <path d="M3 5h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 7v15" /></svg
+          ><span></span
+        ></a>
+        <button aria-label="Print report / PDF" onclick="window.print()">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z" /></svg
+          ><span>Print report / PDF</span>
+        </button>
+        <progress aria-label="In this report" value="0" max="1"></progress>
+      </header>
+      <dialog id="chapter-menu" aria-label="In this report">
+        <form method="dialog"><button aria-label="Close">×</button></form>
+        <strong>In this report</strong>
+      </dialog>
+      <div class="cover">
+        <div>
+          <div class="label">TELEGRAM CHANNEL RESEARCH</div>
+          <h1>Telegram Topic Brief</h1>
+          <div id="executive-summary"><p>Across 4 of 4 channels, 22 of 217 posts in the window qualified. They map to 21 events. The most frequent term matched 22 posts.</p></div>
+          <div class="cover-data" id="cover-meta">
+            <time>2026-12-23 · UTC</time>
+          </div>
+        </div>
+        <div class="art">
+          <i></i><i></i> <svg viewBox="0 0 400 240" aria-hidden="true"></svg
+          ><img
+            id="logo"
+            alt="Telegram"
+            src="data:image/png;base64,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"
+          />
+        </div>
+      </div>
+      <div id="metrics"></div>
+      <div class="cover-end">
+        <span id="scope"></span
+        ><a id="go-summary" href="#chapter-1">In this report ↓</a
+        ><a href="https://openany.si/">openany.si</a>
+      </div>
+      <div class="layout">
+        <aside class="rail">
+          <nav id="contents">
+            <strong>In this report</strong>
+            <ol>
+              <li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Keyword matches</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Priority events</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Publishing activity</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Channel coverage</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">What to verify</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Evidence and method</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source register</span></a></li>
+              <li><a href="#files"><span class="nav-number">C</span><span data-zh="数据下载">Downloads</span></a></li>
+              <li><a href="#contact"><span class="nav-number">D</span><span data-zh="联系团队">Contact</span></a></li>
+            </ol>
+            <a href="#report-cover">↑ Back to cover</a>
+          </nav>
+        </aside>
+        <div id="report-body">
+          <section class="chapter" id="chapter-1">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 01</span></div>
+<h2 id="keyword-matches">Keyword matches</h2>
+<p>A post can match multiple terms. Counts overlap.</p>
+</section>
+<section class="chapter" id="chapter-2">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 02</span></div>
+<h2 id="priority-events">Priority events</h2>
+<p>Showing 8 of 21 groups. Review discrepancies first, then terms and actions, breadth and recency.</p>
+</section>
+<section class="chapter" id="chapter-3">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 03</span></div>
+<h2 id="publishing-activity">Publishing activity</h2>
+<p>Counts reflect the selected posts only. A gap may mean missing coverage.</p>
+</section>
+<section class="chapter" id="chapter-4">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 04</span></div>
+<h2 id="channel-coverage">Channel coverage</h2>
+<p>1 of 4 channels reached the boundary or exhausted the returned history. 235 unique records inspected.</p>
+</section>
+<section class="chapter" id="chapter-5">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 05</span></div>
+<h2 id="what-to-verify">What to verify</h2>
+<p>Inspect the context of each match and separate mentions from explicit announcements.</p>
+</section>
+<section class="chapter" id="chapter-6">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 06</span></div>
+<h2 id="evidence-and-method">Evidence and method</h2>
+<p>22 of 22 selected posts have matching source links. Dates use UTC and exclude the end instant. Excerpts preserve the original language.</p><ul>
+<li>
+<p><a href="https://t.me/tginfo/4464">M19</a></p>
+</li>
+<li>
+<p><a href="https://t.me/tginfo/4466">M21</a></p>
+</li>
+<li>
+<p><a href="https://t.me/tginfoen/2221">M22</a></p>
+</li>
+<li>
+<p><a href="https://t.me/tginfoen/2219">M20</a></p>
+</li>
+<li>
+<p><a href="https://t.me/betainfoen/2394">M13</a></p>
+</li>
+<li>
+<p><a href="https://t.me/betainfoen/2397">M18</a></p>
+</li>
+</ul><pre><code class="language-telegram-v1">H4sIAAAAAAACE81aW28jtxX\+K8TkJQFoZa6WNE/dbpMmQJs0WTUBIhgGPUNbxI6GwgwlrxsEsJ2mm2C3NXJ5KZr0kof2IS9aZ73R\+iID\+QWcv7C/pDiHI2nGkjfZIAnyIoxIDslz4fedczjvWiLOrbBrKTkQUW5Ri494quCBRUqMhNqzqJVHcsAtamV8JPguNMhhFvHc2qCW3Mp5NuKxFVqu7a6vOe6a63VsJ3Td0Asaru\+8A5OlLNnLRW6F6TBJqNUTuZLZ3k05TJUVOh7MPcxhlu58GqfZcdzQd0PPbbRd/x2Lmnd/uv5f3Ks/Zxdus/6zQa14OEhExBR/NY0FmDzsejSgLeo41GlRp01dm7rOBrVyxTI18wK7veb6FS/wWrA4T691EzMgkiOesR1uhd13SyfbFPDOLQd6eyxNeWKFltoR6bbkqYXLqmFuhdauSGO5u5lxFvV4bFFrwHZgvy61OMsSwfPF7oI1x\+44fuh5YbDesG0bFk\+Yqoxx3DW71XHs0F8P/dZszMLbfZtaIt00q1qh61Ir5wmPFHQG1OJ3omQYwx\+nSa1hGjPssam1zfoi2ZtLYb1Hr8jq1mTd4ootSztgmRIsWYjpLIvp2GsuiunYoe1eK6bT7thuGLih7y\+L2fJqYsLfhZjrVTGb14k5E2BZUG\+FUZ9VSPC0Ngjp26FjXy9k0LGboe2Egb0spOfUhIS/1wjpBs9oS3\+lLX\+IJf2O0wztZui3rxey1XHaodsK3WCFJetCtpxrHba5/p2W3KBWn6sMKCPsdruB79s02KBdx2vSYGODdrsIIvYGnT1Am\+c5tk39DdpdbzcbAfVXj9ygMzoKu13rDxnvi2Hfoq5LfYCaDWolnMXY\+ZLrWLQL\+ONQZ4NCgw0N9qLBaVu067QrDS1oaFUaPGhwqeNBm2vamtDWrAxah4b1SkMADYFp2KBWJnfNho0rvOj7vjsHXBsBtxnadhh4pW0car0EsKY/IR2e8J2M9Ym\+1NPiSB/riT7Tk\+KguE\+Kg\+KguKfP9KmeEP1QnxVHRD/QJ8WBvtRnelwc6oviXvEBKQ70VE/1g\+IjfaIv9EQ/JvDGVD/QF3qqj/VZ8bG\+gMH6MSn29Yl\+qMf6tDjU02KfvPHmmj7VU/0QhhL9Cfk1V2xNH\+uTYr840JPiqPigsk\+zD/H6LeJ4Dbvh0KW\+PovKXtjG1d4baZxJEUO/U\+7xyf5/LdDsDNxfdF3bX9Zge3GEQYOg4/nkr6Yqk/Ew4jl5OeOc/J7nOdvh5HcivZ0TlsaEpeSPA3Rt8sab5KaMOXkpFkpmpNPjZMCzXKYsIYNMbouEw5gIxuRRxnlKeiwnW/AwLOcQKVE9jroiI57lQqY5kdsLcbdltlpLdWnBW6qyug7Qs2eHbrsiq1eVta5IiqvoSan2itUXngS2JQuL6glqnxI9XmzrNzy/reSAPNn/bMX4ZsNruET/E7ymONIPiv3ifnGAfnNS87TSA0\+IPgdPLQ6w4aF\+BJPpMdGXxb6e6At04zNYBl8s7sErx3qqv9HneqofQXNxUBzqCQX/Pi6O9Dd6XHrxCSkOiJ4WfwYH1uew6iofal7Rqxc66ws\+BL36Vb2CxapKpeg3Rq2vsBEYmy\+cSMlSiTBoSYtKlioD53o9UnKLZ4tRxonIVibSnZykfJdsc6aGGc9JxpPZ9NEwV7Iv/iTSHfS138Krb7Mk4Wom7SJEeNH1lvzID4NW6FblDaryou9Wj2PDJs83XW/9BXKzx9IdnsidkKyRWO6miWQx7GMkYi7NeRrGQhLRH2RyxPuQOpDnWZJL4t8hWyyNd0WseqjTLal6JJUpGRhAx9fnz1EEqUD\+AnlutpXn2OB2/YQECzx11hyn47RC16ujwTrg6ed6jC5nHOoxOM4DPQU4RK9DkNWnxfv6Up/qk4U9SqYh\+l96qs\+K\+/obdGZA2BM4RHTmtgCy\+/qkONTj4m/FR8bRLxE8L\+GsweSkuIu\+fqK/AbiewmDyq1LeLamoeeOseL\+4i9McgisfwkE40V/r6TKcwwkjgNb6nJLiLjxdWXV2sKDJHMGxOcQOKY70BcqyXxwRp920CSyiH151oRddv\+1U1RwA6MKZqToQHCn9JZxkfYHiglYe6HHxFyCKlUxUJbaxgaPjlXyyTD0r6AMHouwGOc5R11N9Dh7skee9ptdqvbB61WV0geZLtJWx7NhYvrhnrA8kDOa\+azaN7nAK7xljXeIkyKcIVcco9IXBTvhZpWO/qmMkNsD7amjQerqO0XxnsLTZ6jUBALjA7ER9L83OB1\+v3V\+GVrHvHDQBjGBOwGSZVter3uy6HWc99ILQrYJG\+3paBUYVz8SnHtH/LvHnFEQ24sJWKcGWU3OUDd99iOwI0o0JPoxhdpwZVQgYdVHcm2HFFUgqjvT5XB0YxqGRYDDMdrf4GKbAta6w9fkqtp5cw9YhebL/JdGfVh3O4OnxsnMjB7XsqtK9jhOEbnORX2LkC0NuDTiPeqSTsTSPMjFQQqbkRpaJEc8htloKo1bFVYvjnspdknCVkz05JJFMRzxTJDdrKEkUv6NILDIeqWSP7PYgwMt4JDPkNEZGUkSc9E3M2CAdSYY5R84teZmSXLHVAjvfLTAMeQuXmIWldblB9NLrVgUjRlSxiHBhY2xLJELtYZzwE8mbrYipIBm6Iq5vh0GzKq57TVCFvA\+mq4RQb5nQ2Yj4Cs/4k/2/52S3xxQ\+QGhURtqwW57u8Aw7ch7JNCavQewBoZWJqIy/GlWLdDBUuHwpZx5iMMYGg5xELEWfmaluTw6zuf5W2rmG224TClhes47bjve06MrH6Mpbb9eiK9gvCHnFdjlXCmPDsj8n25zHlCjeH8iMZSLZQ9FmUdQw51m\+IoJaEE\+Au1sWILgqwFL297QMriKU/k8JxVN9SvQEOeEEAR0J6WcVNaiL6tih54dBNaFyfCTZEoQniJ/HmF8sMLpMQC4M4iFWFocAyT8\+tfpAhLj4I1SZ4W/knK8N8eupIUETUY1x1FkZ0l6lZAg5HyJN3IdpgCmP9Sn064cYK377lf6iIuHk27N5fQGjyOIACL04nGVs7\+sHsJg\+XQ5ogjoiYEDje6FfQwSwh1nR5HkXuNNDlP\+xKW\+siBeMOSCqxGgBRtWjhR9J9eWKqLH63k7AlX/Izh5A3QbWNInApDwL5asw\+tuvahwAFphpASYq9uFls58TTGLOivvFh8Y7rxyu4qhB9P9MVrDomhjKLu6XJP4Z8v54zvpjCAQuwbVW491Vs7Ygea6lXGj5Ds/VLEF9DU7vy5zH34fRfIOQFVpjJOcDlkFm/GT/c5jsyf4XRLGtGQVsSaVkn6RsJHYYMucWy3BeuJ2CXZQFVzKQucI4gpFhKrYFjxFVGuTmMMt4qpI9SoQiIicyTfbISORiK\+GASUs5YT7cAitt8SynJOODhEWrFdZcVhiU/aoKgyGv8V1iop81Jdc6AIG3ZhD4avod6qKoh3z\+eh1Bcx6hVubFqoynrG\+I9sn\+5zWHA9UCH8PYjEdcjHhM\+iKVGSpxh\+cN8naPqfJfjE50I445VtKkCVyUJLHIGaquFtEshRzL0blfuZOy3Y5rw52MU1NX62k10hLrIGz\+GgPgSXGoz/UEs28MwQHOStQGb69iOiDstUhRi/iLA5hmVbzvN9x6Ba2Soc6LaI7XCMh1Mpi5a2htyhZ/xaQPkOIHI3XJGo8REkz\+cYHKwiLvMZnXzjCjIFgTnixxXYPof5jnVbFge8mEgRPatYiifU2RlqXkRrIjM6F6fRFVkGOl/y9VX5WcFV3nlqiV4WZJAtjBFOqCxqIXppvjTkwYiXmMV51xFXjKyu8zwUsHQ2goD\+fLHr9eVRfeMHrroVeNSuAKo5KQzio6kH09glQSqAVLWIv8cp5OlwR/Dmnf8dMimCslK6AvnPB8UQb7FKc6Rnc8n88FSR/6SVmVKhNOrONC86x\+tZxgVoPIebI7ftrpbEA8eaIfY4kMar3zktYiO4bM\+bDMjk\+vlMSWpaK4RmUf70OWS8zRmyn3uDgoPp7V2IDFa/n3ijPgOktGrV4bo1GdqlFvylSJdMhzcqsn0aluxPmM4BbHQMm5NW4tCAj9q89ESnpip5eInZ6COwd41VwJLpWYd5lJF\+eB9QoKZCMmEgRxJMPK0jXu2\+OV6eG1JOMs3iOxBCn4iGd7qgePQhFDkRvUSs0FOX5bUn7z4TrUSkR6G29VXVpe3\+M/uDDPB5m543Nt6sDtoFXyEV6xMYMIFrVMwdo8\+PDgU/iapISFTahICwk357gPhswIc8Ado\+jzRKTwsUHXvLUtk0Tubg4H84tTVr69WBCnot0mdQJqDWQior3NKGEZnn\+4lBW3eQIfzdSosBElchg3ymkaEDJYeMnKIxGbrxUSAJV4s0xwNsEIsJDTgi8srC2e8m2hNmMBgDRgabRXXYzFm5EELEvyRl/c4XFjh6c8w2vlRd9MHbhgxgcyU7BieQENi7Up2OXnWGxj/jlR2DVCztZHQ8UjEXErtF5N8wGPFHovTAyRjtwm8JEH6TMV9RDx5xFjuWZOtjPZJ/wOfLwiFGFpKodpZC4oGnjVbrYRqmzI3/s//NubZQYlAAA=
+</code></pre>
+</section>
+          <section id="source-register">
+            <h2>Source register</h2>
+            <ol><li><a href="https://t.me/tginfo/4464">M19</a></li>
+<li><a href="https://t.me/tginfo/4466">M21</a></li>
+<li><a href="https://t.me/tginfoen/2221">M22</a></li>
+<li><a href="https://t.me/tginfoen/2219">M20</a></li>
+<li><a href="https://t.me/betainfoen/2394">M13</a></li>
+<li><a href="https://t.me/betainfoen/2397">M18</a></li></ol>
+          </section>
+          <section class="appendix" id="files" aria-labelledby="files-title">
+            <div class="chapter-kicker"><span class="chapter-number">C</span><span data-zh="数据下载">Downloads</span></div>
+            <h2 id="files-title" data-zh="研究文件">Research files</h2>
+            <p data-zh="数据下载功能暂未开放。">Data downloads are temporarily disabled.</p>
+            <div class="research-files">
+              <button type="button" disabled><span><b data-zh="消息摘录">Message excerpts</b><code>messages.csv</code></span></button>
+              <button type="button" disabled><span><b data-zh="事件清单">Event register</b><code>events.csv</code></span></button>
+              <button type="button" disabled><span><b data-zh="变更与更新">Changes and updates</b><code>changes.csv</code></span></button>
+              <button type="button" disabled><span><b data-zh="来源清单">Source register</b><code>sources.csv</code></span></button>
+              <button type="button" disabled><span><b data-zh="频道覆盖">Channel coverage</b><code>coverage.csv</code></span></button>
+              <button type="button" disabled><span><b data-zh="事件时间线">Event timeline</b><code>timeline.csv</code></span></button>
+            </div>
+            <p data-zh="如需定制对比分析，请告诉我们你要做的决策、目标频道、时间范围和预算上限。">For a custom comparison, send us the decision, channels, time window and budget ceiling.</p>
+            <div class="research-links">
+              <a href="mailto:team@openany.si?subject=Telegram%20research%20inquiry">team@openany.si ↗</a>
+              <a href="https://openany.si/market/" data-zh="市场 ↗">Market ↗</a>
+              <a href="https://openany.si/docs/" data-zh="文档 ↗">Docs ↗</a>
+            </div>
+          </section>
+          <section class="appendix" id="contact" aria-labelledby="closing-title">
+            <div class="chapter-kicker"><span class="chapter-number">D</span><span data-zh="联系团队">Contact</span></div>
+            <h2 id="closing-title" data-zh="关于 OpenAny">About OpenAny</h2>
+            <div class="closing-content">
+              <p data-zh="让你的智能体接入模型、数据 API 和工具，完成实际工作。">Give your agent access to models, data APIs, and tools to get real work done.</p>
+              <p data-zh="一个密钥，更多能力。按使用量付费，无需订阅。" class="closing-value">More capabilities. One key. Pay per use. No subscriptions.</p>
+              <p data-zh="一个 API 密钥，共享账户余额，通过 MCP 或 REST 接入。">One API key. One shared balance. Connect via MCP or REST.</p>
+              <ul class="closing-capabilities">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z M9 13a4.5 4.5 0 0 0 3-4 M12 13h4m-4 5h6a2 2 0 0 1 2 2v1M12 8h8m-4 0V5a2 2 0 0 1 2-2"></path></svg><span data-zh="模型">Models</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1m8 0h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg><span data-zh="数据 API">Data APIs</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg><span data-zh="工具">Tools</span></li>
+              </ul>
+              <div class="closing-links">
+                <a href="https://openany.si/">openany.si ↗</a>
+                <a href="https://openany.si/market/" data-zh="探索市场 →">Explore Market →</a>
+                <a href="https://openany.si/docs/" data-zh="阅读文档 →">Read Docs →</a>
+              </div>
+              <div class="connect">
+                <div>
+                  <span data-zh="将以下指令发送给你的智能体">Give this to your agent</span>
+                  <code><span data-zh="阅读 ">Read </span><a href="https://openany.si/SKILL.md">https://openany.si/SKILL.md</a><span data-zh=" 并接入 OpenAny。"> and connect OpenAny.</span></code>
+                </div>
+                <button type="button" id="copy-contact" aria-live="polite" data-zh="复制">Copy</button>
+              </div>
+              <p><span data-zh="有疑问？">Questions? </span><a href="mailto:team@openany.si">team@openany.si</a></p>
+            </div>
+          </section>
+        </div>
+      </div>
+      <footer class="report-footer">
+        <a class="wordmark" href="https://openany.si/" aria-label="OpenAny">Open <span>Any</span></a>
+        <a href="#report-cover">Back to cover ↑</a>
+      </footer>
+    </main>
+    <script>
+      const $ = (s) => document.querySelector(s)
+      const zh = document.documentElement.lang.startsWith('zh')
+      const t = (en, cn) => (zh ? cn : en)
+      const esc = (x) =>
+        String(x ?? '—')
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+      const date = (x) => (x ? x.slice(0, 10) : '—')
+      const fmt = (x) =>
+        x == null
+          ? '—'
+          : typeof x === 'number'
+            ? x.toLocaleString('en-US')
+            : esc(x)
+      if (zh) {
+        for (const el of document.querySelectorAll('[data-zh]'))
+          el.textContent = el.dataset.zh
+      }
+      const dialog = $('#chapter-menu')
+      $('#open-nav').onclick = (event) => {
+        if (!dialog.showModal) return
+        event.preventDefault()
+        dialog.querySelectorAll('a').forEach((a) => a.remove())
+        for (const item of document.querySelectorAll('#contents a')) {
+          if (
+            document.body.classList.contains('enhanced') &&
+            item.hash === '#source-register'
+          )
+            continue
+          const a = item.cloneNode(true)
+          a.onclick = () => dialog.close()
+          dialog.append(a)
+        }
+        dialog.showModal()
+      }
+      $('#copy-contact').onclick = async (e) => {
+        const text = $('.connect code').textContent
+        try {
+          await navigator.clipboard.writeText(text)
+          e.target.textContent = t('Copied', '已复制')
+        } catch {
+          window.prompt(t('Copy instruction', '复制指令'), text)
+        }
+      }
+      const meterEl = $('.top progress')
+      function trackScroll() {
+        meterEl.value =
+          scrollY /
+          Math.max(1, document.documentElement.scrollHeight - innerHeight)
+      }
+      addEventListener('scroll', trackScroll, { passive: true })
+      let wave = ''
+      for (let i = 0; i <= 80; i++) {
+        const h = Math.floor(
+          (1 - Math.abs(40 - i) / 42) *
+            (11 + 6 * Math.cos(i * 0.39) + 3 * Math.sin(i * 0.85)),
+        )
+        for (let j = -h; j <= h; j++)
+          wave +=
+            '<circle cx="' +
+            i * 5 +
+            '" cy="' +
+            (120 + j * 6) +
+            '" r="1.35" fill="#477cff" opacity="' +
+            (0.18 + 0.5 * (1 - Math.abs(j) / 18)) +
+            '"/>'
+      }
+      $('.art svg').innerHTML = wave
+      function table(headers, rows, nums = []) {
+        if (!rows.length)
+          return (
+            '<p>' +
+            t('No matching evidence in this sample.', '样本中没有匹配证据。') +
+            '</p>'
+          )
+        return (
+          '<div class="frame"><table><thead><tr>' +
+          headers
+            .map(
+              (h, i) =>
+                '<th class="' +
+                (nums.includes(i) ? 'num' : '') +
+                '">' +
+                h +
+                '</th>',
+            )
+            .join('') +
+          '</tr></thead><tbody>' +
+          rows
+            .map(
+              (r) =>
+                '<tr>' +
+                r
+                  .map(
+                    (v, i) =>
+                      '<td data-label="' +
+                      headers[i] +
+                      '" class="' +
+                      (nums.includes(i) ? 'num' : '') +
+                      '"><div>' +
+                      v +
+                      '</div></td>',
+                  )
+                  .join('') +
+                '</tr>',
+            )
+            .join('') +
+          '</tbody></table></div>'
+        )
+      }
+      function activity(d) {
+        const a = Date.parse(d.start),
+          b = Date.parse(d.end),
+          n = Math.min(12, Math.ceil((b - a) / 86400000)),
+          span = (b - a) / n
+        const counts = Array(n).fill(0)
+        d.rows.forEach(
+          (r) =>
+            counts[
+              Math.min(n - 1, Math.floor((Date.parse(r[1]) - a) / span))
+            ]++,
+        )
+        const top = Math.max(1, ...counts),
+          width = innerWidth < 700 ? 340 : 880,
+          gap = (width - 44) / n
+        const x = (i) => 30 + gap * (i + 0.5),
+          y = (v) => 154 - (120 * v) / top
+        let g =
+          '<svg class="chart" viewBox="0 0 ' +
+          width +
+          ' 192" role="img" aria-label="' +
+          counts.join(', ') +
+          '">'
+        for (let v of new Set([0, Math.ceil(top / 2), top]))
+          g +=
+            '<path stroke="#dae5ef" d="M30 ' +
+            y(v) +
+            ' H' +
+            (width - 8) +
+            '"/><text x="22" y="' +
+            (y(v) + 4) +
+            '" text-anchor="end" fill="#526d81" font-size="11">' +
+            v +
+            '</text>'
+        g +=
+          '<polyline points="' +
+          counts.map((c, i) => x(i) + ',' + y(c)).join(' ') +
+          '" stroke="#058bd3" stroke-width="1.7" fill="none"/>'
+        counts.forEach((c, i) => {
+          const label = new Date(a + span * i).toISOString().slice(5, 10)
+          g +=
+            '<circle cx="' +
+            x(i) +
+            '" cy="' +
+            y(c) +
+            '" r="3" fill="#058bd3"><title>' +
+            label +
+            ' · ' +
+            c +
+            '</title></circle>'
+          if (i % Math.ceil(50 / gap) === 0)
+            g +=
+              '<text x="' +
+              x(i) +
+              '" y="178" text-anchor="middle" fill="#516879" font-size="11">' +
+              label +
+              '</text>'
+          if (c === top && counts.indexOf(c) === i)
+            g +=
+              '<text x="' +
+              x(i) +
+              '" y="22" text-anchor="middle" fill="#026eaa" font-size="13">' +
+              c +
+              '</text>'
+        })
+        return g + '</svg>'
+      }
+      async function show() {
+        const code = $('code.language-telegram-v1')
+        const bytes = Uint8Array.from(
+          atob(code.textContent.replace(/[\\\s]/g, '')),
+          (c) => c.charCodeAt(0),
+        )
+        const stream = new Blob([bytes])
+          .stream()
+          .pipeThrough(new DecompressionStream('gzip'))
+        const d = JSON.parse(await new Response(stream).text())
+        if (d.inline) {
+          code.parentElement.remove()
+          document.body.classList.add('basic')
+          return
+        }
+        const ref = (i) => {
+          const r = d.rows[i]
+          if (!r) return '—'
+          const key = esc(r[0])
+          return r[2] && /^[a-z][a-z0-9_]{3,31}\/[1-9]\d*$/.test(r[0])
+            ? '<a target="_blank" rel="noopener noreferrer" href="https://t.me/' +
+                key +
+                '">' +
+                key +
+                ' ↗</a>'
+            : key
+        }
+        const pair = (i, j) => ref(i) + (i === j ? '' : '<br>' + ref(j))
+        const meter = (v, max) =>
+          fmt(v) +
+          (v != null && max
+            ? '<meter value="' +
+              Number(v) +
+              '" min="0" max="' +
+              Number(max) +
+              '"></meter>'
+            : '')
+        const channel = t('Channel', '频道'),
+          selected = t('Selected', '入选'),
+          sources = t('Sources', '原文'),
+          when = t('Published · UTC', '发布时间 · UTC')
+        const names = {
+          promotion: '促销',
+          quoted_price: '报价对照',
+          version_mention: '版本提及',
+          ad_control_mentioned: '提及广告控制',
+          reported_partial: '部分生效反馈',
+          planned_premium_only: '计划仅限会员',
+          undecided: '尚未确定',
+          confirmed_change: '明确变化',
+          window_reached: '已到起始日',
+          exhausted: '已读完',
+          partial: '部分覆盖',
+          empty: '空页',
+          missing: '缺失',
+          failed: '未取得',
+          unknown: '未知',
+          budget: '未覆盖',
+          supplied: '提供材料',
+          confirmed: '明确前后值',
+          observation: '观察值',
+          likely: '可能相关',
+          reference: '引用',
+          price: '价格',
+          date: '日期',
+          price_adjusted: '价格调整',
+          rescheduled: '改期',
+          follow_up: '后续公告',
+          repeated_announcement: '重复公告',
+          related_announcement: '相关公告',
+          policy_clarified: '政策说明',
+          benefit_discrepancy: '权益差异',
+        }
+        const termsByName = {
+          'ad_controls.mixed.general': t('Ad controls', '广告控制'),
+          android: 'Android',
+          ios: 'iOS',
+        }
+        function readable(v) {
+          if (typeof v !== 'string') return '—'
+          if (v.startsWith('transcription.cloud.'))
+            return (
+              t('Cloud transcription', '云端转写') +
+              ' · ' +
+              v
+                .split('.')
+                .slice(2)
+                .map((x) => termsByName[x] ?? x)
+                .join(' · ')
+            )
+          return v.replaceAll('_', ' ')
+        }
+        const label = (v) =>
+          esc(
+            Object.hasOwn(termsByName, v)
+              ? termsByName[v]
+              : zh && Object.hasOwn(names, v)
+                ? names[v]
+                : readable(v),
+          )
+        const views = t('Median views · n', '浏览中位数 · 样本数'),
+          react = t('Median reactions · n', '反应中位数 · 样本数')
+        const values = (x) => fmt(x[0]) + ' · ' + x[1]
+        const totalRead = d.coverage.reduce(
+          (sum, c) => sum + (c.observed ?? 0),
+          0,
+        )
+        const trace = [
+          [t('Unique posts', '去重消息'), totalRead],
+          [t('In window', '时间窗内'), d.windowed],
+          [t('Selected', '符合条件'), d.n],
+          [t('With original links', '有原文链接'), d.linked],
+        ]
+        const full = d.coverage.filter((c) =>
+          ['exhausted', 'window_reached', 'empty'].includes(c.status),
+        ).length
+        const analysis = d.analysis
+        const refs = (indices) =>
+          '<div class="sources">' +
+          [...new Set(indices)].map(ref).join(' ') +
+          '</div>'
+        const findings = analysis?.findings ?? []
+        const actionRows = () =>
+          findings
+            .map(
+              (x) =>
+                '<div class="finding"><div class="eyebrow">' +
+                esc(x.owner) +
+                ' · ' +
+                x.families +
+                t(
+                  x.families === 1 ? ' source group' : ' source groups',
+                  ' 个来源组',
+                ) +
+                '</div>' +
+                '<h3>' +
+                esc(x.action) +
+                '</h3><div class="decision"><div><small>' +
+                t('Risk', '风险') +
+                '</small>' +
+                esc(x.risk) +
+                '</div><div><small>' +
+                t('Decision rule', '判断条件') +
+                '</small>' +
+                esc(x.check) +
+                '</div></div>' +
+                refs(x.refs) +
+                '</div>',
+            )
+            .join('')
+        function summaryBody() {
+          const lead = findings[0]
+          if (!lead) return ''
+          const largest = analysis.sensitivity[0]
+          const status =
+            t('Scope check', '覆盖检查') +
+            ' · ' +
+            full +
+            ' / ' +
+            d.coverage.length +
+            t(
+              ' channels reached the start of the window or exhausted available history.',
+              ' 个频道触达起始日或读完可见历史。',
+            )
+          const insight =
+            t('Source check', '来源检查') +
+            ' · ' +
+            t(
+              'Excluding @' + largest[0] + ' and its editions leaves ',
+              '移除 @' + largest[0] + ' 及其各语言版本后，保留 ',
+            ) +
+            '<b>' +
+            largest[2] +
+            ' / ' +
+            d.eventCount +
+            '</b>' +
+            t(' event groups.', ' 个事件组。')
+          const signal = (amount, base, name, description) =>
+            '<div><strong>' +
+            fmt(amount) +
+            '<em> / ' +
+            fmt(base) +
+            '</em></strong><b>' +
+            name +
+            '</b><span>' +
+            description +
+            '</span></div>'
+          return (
+            '<div class="note">' +
+            status +
+            '<br>' +
+            insight +
+            '</div><p>' +
+            esc(lead.detail) +
+            '</p>' +
+            refs(lead.refs) +
+            '<p>' +
+            esc(lead.check) +
+            '</p>' +
+            '<div class="signals">' +
+            signal(
+              d.spread[0],
+              d.eventCount,
+              t('Single channel', '单一频道'),
+              t('Events seen in one channel', '仅在一个频道出现的事件'),
+            ) +
+            signal(
+              d.spread[1],
+              d.eventCount,
+              t('Shared coverage', '同源多频道'),
+              t('Multiple editions of one family', '多个频道属于同一来源组'),
+            ) +
+            signal(
+              d.spread[2],
+              d.eventCount,
+              t('Across families', '跨来源组'),
+              t(
+                'Independent confirmation still needed',
+                '仍需核实是否独立报道',
+              ),
+            ) +
+            '</div><h3>' +
+            t('Decisions and supporting evidence', '决策与原文依据') +
+            '</h3>' +
+            table(
+              [
+                t('Owner', '负责人'),
+                t('Evidence', '证据'),
+                t('Next step', '下一步'),
+              ],
+              findings.map((x, i) => [
+                esc(x.owner),
+                esc(i ? x.detail : x.risk) + refs(x.refs),
+                esc(x.action),
+              ]),
+            )
+          )
+        }
+        function explainTopics() {
+          const row = analysis?.matrix?.[0]
+          if (!row) return ''
+          const [topic, counts, i] = row
+          const max = Math.max(...counts),
+            idx = counts.indexOf(max),
+            total = counts.reduce((a, b) => a + b, 0)
+          const c = d.coverage[idx],
+            family = c.family || c.channel
+          const other = counts.reduce(
+            (n, count, j) =>
+              n +
+              ((d.coverage[j].family || d.coverage[j].channel) === family
+                ? 0
+                : count),
+            0,
+          )
+          return (
+            '<div class="note"><b>' +
+            esc(topic) +
+            '</b> · ' +
+            t(
+              '@' +
+                esc(c.channel) +
+                ' accounted for ' +
+                max +
+                ' of ' +
+                total +
+                ' matching posts. Excluding its source family leaves ' +
+                other +
+                '.',
+              '@' +
+                esc(c.channel) +
+                ' 贡献了 ' +
+                total +
+                ' 条命中消息中的 ' +
+                max +
+                ' 条。移除该频道所在的来源组后，还剩 ' +
+                other +
+                ' 条。',
+            ) +
+            ' ' +
+            ref(i) +
+            '</div>'
+          )
+        }
+        function peak() {
+          if (!d.rows.length || d.limited) return ''
+          const byDay = new Map()
+          d.rows.forEach((r, i) => {
+            const day = date(r[1])
+            if (!byDay.has(day)) byDay.set(day, [])
+            byDay.get(day).push(i)
+          })
+          const [day, rows] = [...byDay].sort(
+            (a, b) => b[1].length - a[1].length,
+          )[0]
+          const unique = new Set(rows.map((i) => d.rows[i][3]).filter(Boolean))
+          const channels = new Set(rows.map((i) => d.rows[i][0].split('/')[0]))
+          return (
+            '<div class="note"><b>' +
+            t('Daily peak', '单日峰值') +
+            ' · ' +
+            day +
+            ' UTC</b><br>' +
+            t('Selected posts', '入选消息') +
+            ' ' +
+            rows.length +
+            ' · ' +
+            t('Channels', '频道') +
+            ' ' +
+            channels.size +
+            (unique.size
+              ? ' · ' + t('Event groups', '事件组') + ' ' + unique.size
+              : '') +
+            refs(rows.slice(-2)) +
+            '</div>'
+          )
+        }
+        let fig = 0
+        function figure(title, body, caption) {
+          return (
+            '<figure><div class="eyebrow">FIG. ' +
+            String(++fig).padStart(2, '0') +
+            '</div><h3>' +
+            esc(title) +
+            '</h3>' +
+            body +
+            '<figcaption>' +
+            esc(caption) +
+            '</figcaption></figure>'
+          )
+        }
+        function bars(title, items, caption, max) {
+          if (!items.some((r) => Number.isFinite(r[1]))) return ''
+          const high = max || Math.max(1, ...items.map((r) => r[1] ?? 0))
+          return figure(
+            title,
+            items
+              .map(
+                ([name, v]) =>
+                  '<div class="plot"><span>' +
+                  esc(name) +
+                  '</span><div class="track">' +
+                  (v > 0
+                    ? '<i style="width:' + (100 * v) / high + '%"></i>'
+                    : '') +
+                  '</div><b>' +
+                  fmt(v) +
+                  '</b></div>',
+              )
+              .join(''),
+            caption,
+          )
+        }
+        function windowPlot() {
+          const start = Date.parse(d.start),
+            duration = Date.parse(d.end) - start
+          const plots = d.coverage.map((c) => {
+            const times = d.rows
+              .filter((r) => r[0].startsWith(c.channel + '/'))
+              .map((r) => Date.parse(r[1]))
+            const lo = Math.min(...times),
+              hi = Math.max(...times)
+            return (
+              '<div class="plot"><span>@' +
+              esc(c.channel) +
+              '</span><div class="track range">' +
+              (times.length
+                ? '<i style="left:' +
+                  (100 * (lo - start)) / duration +
+                  '%;width:' +
+                  (100 * (hi - lo)) / duration +
+                  '%"></i>'
+                : '') +
+              '</div><b>' +
+              times.length +
+              '</b></div>'
+            )
+          })
+          return figure(
+            t('Observed publication spans', '各频道消息跨度'),
+            '<div class="plot"><span></span><div class="axis"><span>' +
+              date(d.start) +
+              '</span><span>' +
+              date(d.end) +
+              '</span></div><b>' +
+              selected +
+              '</b></div>' +
+              plots.join(''),
+            t(
+              'First to last selected post per channel. Gaps inside the span may remain.',
+              '色条从最早入选消息延伸到最近一条，区间内部仍可能存在缺口。',
+            ),
+          )
+        }
+        function matrix() {
+          return (
+            Array.from({ length: Math.ceil(d.coverage.length / 4) }, (_, k) => {
+              const start = k * 4,
+                cs = d.coverage.slice(start, start + 4)
+              const max = Math.max(1, ...analysis.matrix.flatMap((r) => r[1]))
+              return figure(
+                t('Topic mentions by channel', '频道与主题的交叉分布'),
+                '<div class="heat" style="grid-template-columns:1.55fr repeat(' +
+                  cs.length +
+                  ',minmax(0,1fr))"><span>' +
+                  t('Topic', '主题') +
+                  '</span>' +
+                  cs.map((c) => '<div>@' + esc(c.channel) + '</div>').join('') +
+                  analysis.matrix
+                    .map(
+                      ([topic, counts]) =>
+                        '<span>' +
+                        esc(topic) +
+                        '</span>' +
+                        counts
+                          .slice(start, start + 4)
+                          .map(
+                            (n) =>
+                              '<div class="cell ' +
+                              (n / max > 0.64 ? 'dark' : '') +
+                              '" style="background:rgba(0,103,164,' +
+                              (0.04 + (0.96 * n) / max) +
+                              ')">' +
+                              n +
+                              '</div>',
+                          )
+                          .join(''),
+                    )
+                    .join('') +
+                  '</div>',
+                t(
+                  'Absolute post counts. Stronger blue indicates more matches.',
+                  '按命中消息条数统计，颜色越深表示条数越多。',
+                ),
+              )
+            }).join('') +
+            analysis.matrix
+              .map(
+                ([name, counts, index]) =>
+                  '<div class="muted">' +
+                  esc(name) +
+                  ' · ' +
+                  counts.reduce((a, b) => a + b, 0) +
+                  ' · ' +
+                  ref(index) +
+                  '</div>',
+              )
+              .join('')
+          )
+        }
+        function sensitivity() {
+          const largest = analysis.sensitivity[0]
+          return (
+            '<div class="note">' +
+            t('Removing the ', '移除 ') +
+            esc(largest[0]) +
+            t(' source family leaves ', ' 来源组后，保留 ') +
+            largest[2] +
+            ' / ' +
+            d.eventCount +
+            t(' event groups.', ' 个事件组。') +
+            '</div>' +
+            bars(
+              t(
+                'Event groups remaining after removal',
+                '移除各来源组后保留的事件组',
+              ),
+              analysis.sensitivity.map((r) => [r[0], r[2]]),
+              t(
+                'Each bar excludes one family. The scale shows all event groups.',
+                '每根条形仅移除一个来源组，满刻度为全部事件组。',
+              ),
+              d.eventCount,
+            ) +
+            table(
+              [
+                t('Removed family', '移除来源组'),
+                t('Present in', '涉及事件'),
+                t('Retained', '保留'),
+                t('Lost', '消失'),
+              ],
+              analysis.sensitivity.map(([name, ...r]) => [esc(name), ...r]),
+              [1, 2, 3],
+            )
+          )
+        }
+        function provenance() {
+          if (!d.historyCount && !d.duplicateIndices?.length) return ''
+          const repeats = d.duplicateIndices.length
+          return (
+            '<div class="note">' +
+            t('Current sample ', '本轮入选 ') +
+            (d.n - d.historyCount) +
+            t(' · new to this archive ', ' · 相对历史新增 ') +
+            (d.n - d.historyCount - repeats) +
+            t(' · seen previously ', ' · 历史重复 ') +
+            repeats +
+            t(' · archive additions ', ' · 历史补充 ') +
+            d.historyCount +
+            t(
+              '. Older links have not been rechecked.',
+              '。历史链接未重新联网复核。',
+            ) +
+            '</div>'
+          )
+        }
+
+        function timelinePlot() {
+          if (!d.timeline?.length) return ''
+          const grouped = new Map()
+          for (const [i, j, kind] of d.timeline) {
+            const month = d.rows[j]?.[1]?.slice(0, 7)
+            if (!month) continue
+            if (!grouped.has(month)) grouped.set(month, new Set())
+            grouped.get(month).add(j)
+          }
+          return bars(
+            t('Follow-up posts by month', '每月关联后续消息'),
+            [...grouped]
+              .sort(([a], [b]) => a.localeCompare(b))
+              .map(([k, v]) => [k, v.size]),
+            t(
+              'Counts unique later post IDs in the pairs shown below. Translations may share a source.',
+              '按下表后续消息编号去重，翻译版本可能来自同一来源。',
+            ),
+          )
+        }
+        function eventText(indices) {
+          const rows = indices
+            .filter((i) => d.rows[i]?.[4])
+            .sort((a, b) => d.rows[a][1].localeCompare(d.rows[b][1]))
+          if (!rows.length)
+            return (
+              '<p>' +
+              t(
+                'See the source post for the full text.',
+                '请打开原文查看完整内容。',
+              ) +
+              '</p>'
+            )
+          const first = d.rows[rows[0]]
+          const later = rows
+            .filter(
+              (i) =>
+                d.rows[i][3] !== first[3] &&
+                d.rows[i][0].split('/')[0] === first[0].split('/')[0],
+            )
+            .at(-1)
+          if (later === undefined) return '<p>' + esc(first[4]) + '</p>'
+          return [rows[0], later]
+            .map(
+              (i, k) =>
+                '<div class="event-sample"><small>' +
+                (k
+                  ? t('Follow-up', '后续消息')
+                  : t('Earlier post', '较早消息')) +
+                ' · ' +
+                date(d.rows[i][1]) +
+                ' · ' +
+                ref(i) +
+                '</small><p>' +
+                esc(d.rows[i][4]) +
+                '</p></div>',
+            )
+            .join('')
+        }
+        function sharedPosts() {
+          const groups = new Map()
+          const family = new Map(
+            d.coverage.map((c) => [c.channel, c.family || c.channel]),
+          )
+          d.rows.forEach(([key, at, , id], index) => {
+            if (!id) return
+            const channel = key.split('/')[0]
+            if (!groups.has(id)) groups.set(id, new Map())
+            const channels = groups.get(id)
+            if (!channels.has(channel) || d.rows[channels.get(channel)][1] > at)
+              channels.set(channel, index)
+          })
+          const examples = [...groups.values()]
+            .filter((g) => g.size > 1)
+            .map((g) => {
+              const refs = [...g.values()].sort((a, b) =>
+                d.rows[a][1].localeCompare(d.rows[b][1]),
+              )
+              const families = new Set([...g.keys()].map((k) => family.get(k)))
+              return {
+                refs,
+                count: families.has(undefined) ? null : families.size,
+              }
+            })
+            .sort(
+              (a, b) =>
+                b.count - a.count ||
+                b.refs.length - a.refs.length ||
+                d.rows[b.refs[0]][1].localeCompare(d.rows[a.refs[0]][1]),
+            )
+            .slice(0, 5)
+          if (!examples.length)
+            return (
+              '<p>' +
+              t(
+                'No matched event spans two selected channels. A single post alone cannot confirm an announcement.',
+                '入选消息中未发现跨频道的同一事件。单条消息不足以独立核实公告。',
+              ) +
+              '</p>'
+            )
+          return (
+            '<p>' +
+            t(
+              'Up to five examples, ordered by source families and channels. Each link points to the earliest selected post in that channel. Translations can repeat one announcement.',
+              '按来源组数量和频道数排序，最多展示五例。每个频道列出入选范围内最早的一条，译文可能来自同一公告。',
+            ) +
+            '</p>' +
+            table(
+              [
+                t('First observed post', '最早入选原文'),
+                t('Source families', '来源组数'),
+                t('Channel posts', '各频道原文'),
+              ],
+              examples.map(({ refs, count }) => [
+                date(d.rows[refs[0]][1]) +
+                  '<br>' +
+                  esc(d.rows[refs[0]][4].slice(0, 125)) +
+                  (d.rows[refs[0]][4].length > 125 ? '…' : ''),
+                count ?? '—',
+                refs.map(ref).join('<br>'),
+              ]),
+              [1],
+            )
+          )
+        }
+        const parts = {
+          briefing: summaryBody,
+          decisions: actionRows,
+          risk: sensitivity,
+          matrix: () => explainTopics() + matrix(),
+          scope: () =>
+            provenance() +
+            (!d.limited
+              ? bars(
+                  t('From collection to linked evidence', '采集与入选漏斗'),
+                  trace,
+                  t(
+                    'Each stage counts messages before event grouping.',
+                    '按消息计数，尚未按事件合并。',
+                  ),
+                ) + windowPlot()
+              : '') +
+            table(
+              [
+                channel,
+                t('First / last seen', '最早 / 最晚可见'),
+                t('Read', '已读'),
+                t('In window', '窗内'),
+                selected,
+                t('Coverage', '覆盖'),
+              ],
+              d.coverage.map((c) => [
+                '@' + esc(c.channel),
+                date(c.earliest) + ' / ' + date(c.latest),
+                fmt(c.observed),
+                fmt(c.in_window),
+                meter(c.selected, d.n),
+                label(c.status),
+              ]),
+              [2, 3, 4],
+            ),
+          compare: () =>
+            '<div class="duo">' +
+            [views, react]
+              .map((name, j) =>
+                bars(
+                  name.split(' · ')[0],
+                  d.coverage.map((c, i) => [
+                    '@' + c.channel,
+                    d.metrics[i][j][0],
+                  ]),
+                  t(
+                    'Only visible counters contribute to the median.',
+                    '中位数只统计可见计数。',
+                  ),
+                ),
+              )
+              .join('') +
+            '</div>' +
+            table(
+              [channel, selected, views, react],
+              d.coverage.map((c, i) => [
+                '@' + esc(c.channel),
+                fmt(c.selected),
+                ...d.metrics[i].map(values),
+              ]),
+              [1, 2, 3],
+            ),
+          topics: () =>
+            table(
+              [
+                t('Keyword', '关键词'),
+                selected,
+                t('Channels', '频道数'),
+                t('Example', '示例'),
+              ],
+              d.topics.map(([k, n, c, i]) => [
+                esc(k),
+                meter(n, d.n),
+                c,
+                ref(i),
+              ]),
+              [1, 2],
+            ),
+          activity: () =>
+            d.rows.length
+              ? peak() +
+                figure(
+                  t('Posts by publication interval', '各时间段的入选消息'),
+                  activity(d),
+                  t(
+                    'Equal intervals in UTC. Gaps may reflect missing pages.',
+                    '按 UTC 等距分段，低值也可能来自缺页。',
+                  ),
+                )
+              : '',
+          spread: () =>
+            bars(
+              t('Event groups by reach', '各类来源覆盖的事件组'),
+              [
+                t('One channel', '单一频道'),
+                t('Same family', '同组多频道'),
+                t('Different families', '跨来源组'),
+              ].map((k, i) => [k, d.spread[i]]),
+              t('Each event appears in one group.', '每个事件只归入一类。'),
+              d.eventCount,
+            ) + sharedPosts(),
+          events: () =>
+            d.lead
+              .map(
+                ([id, refs, family, count]) =>
+                  '<article><div><small>' +
+                  esc(id) +
+                  '</small><br>' +
+                  date(d.rows[refs[0]]?.[1]) +
+                  '</div><div>' +
+                  (d.notes?.[id]
+                    ? '<strong>' + esc(d.notes[id]) + '</strong>'
+                    : '') +
+                  eventText(refs) +
+                  '<div class="muted">' +
+                  count +
+                  t(
+                    count === 1 ? ' mention · ' : ' mentions · ',
+                    ' 次提及 · ',
+                  ) +
+                  family +
+                  t(
+                    family === 1 ? ' channel family' : ' channel families',
+                    ' 个频道组',
+                  ) +
+                  '</div>' +
+                  refs.map(ref).join(' ') +
+                  (d.suggestions?.[id]
+                    ? '<div class="note">' +
+                      Object.entries(d.suggestions[id])
+                        .map(
+                          ([k, v]) =>
+                            '<div><b>' +
+                            esc(
+                              {
+                                risk: t('Potential risk', '潜在风险'),
+                                opportunity: t(
+                                  'Possible opportunity',
+                                  '潜在机会',
+                                ),
+                                action: t('Suggested check', '建议核查'),
+                              }[k],
+                            ) +
+                            '</b> · ' +
+                            esc(v) +
+                            '</div>',
+                        )
+                        .join('') +
+                      '</div>'
+                    : '') +
+                  '</div></article>',
+              )
+              .join(''),
+          updates: () =>
+            table(
+              [
+                t('Field / scope', '字段及范围'),
+                t('From', '原值'),
+                t('To', '对照值'),
+                t('Evidence', '证据强度'),
+                sources,
+              ],
+              d.changes.map(([field, a, b, i, j, c, obj]) => [
+                label(field) + '<div class="muted">' + esc(obj) + '</div>',
+                esc(a),
+                esc(b),
+                label(c),
+                pair(i, j),
+              ]),
+            ) +
+            (d.actions.length
+              ? table(
+                  [
+                    t('Action', '行动'),
+                    t('Stated value', '原文值'),
+                    t('Scope / exclusions', '范围及例外'),
+                    sources,
+                  ],
+                  d.actions.map(([kind, v, k, ...terms]) => [
+                    label(kind),
+                    esc(v),
+                    esc(terms.filter(Boolean).join(' · ') || '—'),
+                    ref(k),
+                  ]),
+                )
+              : ''),
+          timeline: () =>
+            timelinePlot() +
+            table(
+              [when, t('Relation', '关系'), t('Basis', '依据'), sources],
+              d.timeline.map(([i, j, r, c, ...terms]) => [
+                date(d.rows[i]?.[1]) + ' → ' + date(d.rows[j]?.[1]),
+                label(r),
+                label(c) +
+                  '<br>' +
+                  terms.filter(Boolean).map(label).join(' · '),
+                pair(i, j),
+              ]),
+            ),
+          review: () =>
+            (d.example
+              ? '<div class="note"><strong>' +
+                label(d.example[4]) +
+                '</strong> · ' +
+                label(d.example[2]) +
+                ' → ' +
+                label(d.example[3]) +
+                '<br>' +
+                [...new Set(d.example.slice(0, 2))].map(ref).join(' · ') +
+                '</div>'
+              : '') +
+            '<div class="inline"><button id="copy">' +
+            t('Copy briefing', '复制简报') +
+            '</button>' +
+            (d.review || [])
+              .filter(([a, b]) => a !== d.example?.[0] || b !== d.example?.[1])
+              .map((r) => '<div>' + pair(...r) + '</div>')
+              .join(' ') +
+            '</div>',
+          sources: () =>
+            '<div class="note">' +
+            t(
+              'Posts are deduplicated by channel and message ID. Related posts may describe one event. Translations are grouped with their publisher when the relationship is known. A source link identifies the original message and does not verify its claims.',
+              '按频道和消息编号去重。多条消息可对应同一事件，已知的翻译频道与原发布方归为同一来源组。原文链接用于定位消息，不能单独证明消息内容属实。',
+            ) +
+            '</div>' +
+            '<div class="inline"><select id="channel" aria-label="' +
+            channel +
+            '"><option value="">' +
+            t('All channels', '全部频道') +
+            '</option>' +
+            d.coverage
+              .map((c) => '<option>' + esc(c.channel) + '</option>')
+              .join('') +
+            '</select><input id="find" type="search" aria-label="' +
+            t('Find evidence', '搜索证据') +
+            '" placeholder="' +
+            t('Event ID, post link or excerpt', '事件编号、原文链接或节选') +
+            '"><span id="shown" aria-live="polite"></span></div><div id="records"></div>',
+        }
+        const chapters = [...document.querySelectorAll('.chapter')]
+        // Some host versions move an executive heading to the cover.
+        if (chapters.length === d.ids.length - 1 && d.ids[0] === 'briefing')
+          d.ids.shift()
+        if (chapters.length !== d.ids.length) throw Error('chapter count')
+        const additions = d.ids.map((id) => {
+          if (
+            d.limited &&
+            !['scope', 'compare', 'review', 'sources'].includes(id)
+          )
+            return ''
+          try {
+            return parts[id]()
+          } catch {
+            return ''
+          }
+        })
+        chapters.forEach((el, i) =>
+          el.insertAdjacentHTML('beforeend', additions[i]),
+        )
+        if (d.art && /^data:image\/(png|jpeg|webp);base64,/.test(d.art)) {
+          const logo = $('#logo'),
+            fallback = logo.src
+          logo.onerror = () => {
+            logo.onerror = null
+            logo.src = fallback
+            logo.alt = 'Telegram'
+          }
+          logo.alt = t('Product', '产品')
+          logo.src = d.art
+        }
+        if (analysis && findings.length) {
+          const destination = chapters[d.ids.indexOf('decisions')]
+          const intro = destination?.querySelector('p')
+          if (intro) intro.remove()
+        }
+        if (findings.length && d.ids.includes('briefing')) {
+          const intro = chapters[d.ids.indexOf('briefing')]
+          if (intro.querySelector('.signals')) {
+            intro.querySelector(':scope > p')?.remove()
+            intro.querySelector('table')?.classList.add('summary-check')
+          }
+        }
+        const menu = [...document.querySelectorAll('#contents a')]
+        if ('IntersectionObserver' in window) {
+          const tracker = new IntersectionObserver(
+            (entries) => {
+              const active = entries.find((e) => e.isIntersecting)
+              if (active)
+                menu.forEach((a) =>
+                  a.classList.toggle(
+                    'current',
+                    a.hash === '#' + active.target.id,
+                  ),
+                )
+            },
+            { rootMargin: '-10% 0px -65% 0px' },
+          )
+          for (const el of [...chapters, $('#files'), $('#contact')])
+            tracker.observe(el)
+        }
+        const section = (id) => chapters[d.ids.indexOf(id)]
+        const heading = $('h1')
+        const subtitle = heading.textContent.trim()
+        const publishers = d.coverage.filter((c) => c.selected > 0)
+        const groups = new Set(publishers.map((c) => c.family || c.channel))
+        const from = new Date(d.start).toISOString()
+        const until = new Date(d.end).toISOString()
+        const days = (Date.parse(until) - Date.parse(from)) / 86400000
+        const period = Number.isInteger(days)
+          ? days + t(days === 1 ? ' day' : ' days', ' 天')
+          : 'UTC'
+        const stamp = (s) => s.slice(0, 10) + ' ' + s.slice(11, 16)
+        const glyphs = {
+          calendar: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M8 14h1M15 14h1M8 17h1',
+          clock: 'M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0M12 6v6l4 2',
+          broadcast:
+            'M12 12h.01M9 19l3-7 3 7M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14',
+        }
+        const detail = (icon, key, value, unit) =>
+          '<div><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="' +
+          glyphs[icon] +
+          '"/></svg>' +
+          key +
+          '</span><b>' +
+          esc(value) +
+          '</b><small>' +
+          esc(unit) +
+          '</small></div>'
+        const roster =
+          d.coverage
+            .slice(0, 4)
+            .map((c) => '@' + c.channel)
+            .join(' · ') +
+          (d.coverage.length > 4 ? ' +' + (d.coverage.length - 4) : '')
+        const sub = document.createElement('div')
+        sub.className = 'subject'
+        heading.textContent = 'Telegram'
+        sub.textContent = subtitle.replace(/^Telegram\s+/, '')
+        heading.after(sub)
+        const summary = $('#executive-summary p')
+        if (summary && findings.length)
+          summary.textContent =
+            findings[0].title.replace(/[.。]$/, '') + t('.', '。')
+        const captured = d.observed ? stamp(d.observed) : stamp(until)
+        $('#cover-meta').innerHTML =
+          detail(
+            'calendar',
+            t('Publication window', '内容发布期'),
+            date(from) + ' – ' + date(until),
+            period,
+          ) +
+          detail(
+            'clock',
+            d.observed
+              ? t('Last observed', '最后观察时间')
+              : t('Window ends', '截止时间'),
+            captured,
+            'UTC',
+          ) +
+          detail(
+            'broadcast',
+            t('Sources', '调研来源'),
+            roster,
+            t(
+              d.coverage.length === 1
+                ? '1 channel'
+                : d.coverage.length + ' channels',
+              d.coverage.length + ' 个频道',
+            ),
+          )
+        const metrics = [
+          [
+            t('Posts in window', '窗内消息'),
+            d.windowed,
+            t(
+              'From ' + totalRead + ' unique posts',
+              '共核对 ' + totalRead + ' 条去重消息',
+            ),
+          ],
+          [
+            t('Selected posts', '入选消息'),
+            d.n,
+            t(
+              publishers.length + ' contributing channels',
+              publishers.length + ' 个频道有入选消息',
+            ),
+          ],
+          [
+            t('Event groups', '归并事件'),
+            d.eventCount,
+            t(
+              groups.size === 1
+                ? 'One source family'
+                : groups.size + ' source families',
+              groups.size + ' 个来源组',
+            ),
+          ],
+          [
+            t('Original links', '原文直链'),
+            d.linked,
+            t('Matched by channel and ID', '按频道和消息编号匹配'),
+          ],
+        ]
+        $('#metrics').innerHTML = metrics
+          .map(
+            ([name, value, context]) =>
+              '<div><b>' +
+              name +
+              '</b><strong>' +
+              fmt(value) +
+              '</strong><span>' +
+              context +
+              '</span></div>',
+          )
+          .join('')
+        const note = d.limited
+          ? t('Partial evidence appendix.', '原文附录仅展示部分记录。')
+          : d.partial
+            ? t(
+                'Partial coverage. ' +
+                  full +
+                  ' of ' +
+                  d.coverage.length +
+                  ' channels reached the start or exhausted available posts.',
+                '部分覆盖。' +
+                  d.coverage.length +
+                  ' 个频道中有 ' +
+                  full +
+                  ' 个已到起始日或读完可见消息。',
+              )
+            : t(
+                'The window ends at ' + until.slice(11, 16) + ' UTC.',
+                '统计截止至 ' + until.slice(11, 16) + ' UTC。',
+              )
+        $('#scope').textContent = note
+        const firstChapter = chapters[0]
+        $('#go-summary').href = '#' + firstChapter.id
+        $('#go-summary').textContent = findings.length
+          ? t('Executive summary ↓', '执行摘要 ↓')
+          : t('Read report ↓', '阅读报告 ↓')
+        const titles = {
+          briefing: t('Executive summary', '执行摘要'),
+          scope: t('Sample coverage', '样本覆盖'),
+          compare: t('Channel comparison', '频道对比'),
+          events: t('Key developments', '重点事件'),
+          activity: t('Publishing activity', '发布节奏'),
+          matrix: t('Topic analysis', '主题分析'),
+          spread: t('Source overlap', '来源重叠'),
+          updates: t('Terms and changes', '条款变化'),
+          timeline: t('Timeline', '公告时间线'),
+          risk: t('Source sensitivity', '来源依赖'),
+          decisions: t('Action plan', '行动计划'),
+          review: t('Verification', '核查清单'),
+          sources: t('Evidence library', '原文证据库'),
+          topics: t('Keyword matches', '关键词命中'),
+        }
+        const questions = {
+          briefing: findings[0]?.action,
+          scope: t(
+            'How much of the requested window is visible?',
+            '实际覆盖了多长的时间范围？',
+          ),
+          compare: t(
+            'How do typical views and reactions differ?',
+            '各频道的典型浏览量和反应数有何差异？',
+          ),
+          spread: t(
+            'Which posts appeared in multiple channels?',
+            '哪些消息出现在多个频道？',
+          ),
+          decisions: t(
+            'Who should act, and what needs to be checked first?',
+            '由谁跟进，行动前要核实什么？',
+          ),
+          activity: t(
+            'When were the selected posts published?',
+            '入选消息集中在哪些时段？',
+          ),
+          updates: t(
+            'Which terms can be compared directly?',
+            '哪些条款可以直接比较？',
+          ),
+          review: t(
+            'What should be verified before sharing?',
+            '转述前还需核实什么？',
+          ),
+          sources: t('Read the original posts', '查阅原文'),
+        }
+        chapters.forEach((el, i) => {
+          const id = d.ids[i],
+            nav = $('#contents a[href="#' + el.id + '"]')
+          if (!nav || !titles[id]) return
+          const number = String(i + 1).padStart(2, '0')
+          nav.querySelector('.nav-title').textContent = titles[id]
+          el.querySelector('.chapter-kicker').innerHTML =
+            '<span class="chapter-number">' +
+            number +
+            '</span><span>' +
+            titles[id] +
+            '</span>'
+          if (questions[id]) el.querySelector('h2').textContent = questions[id]
+        })
+        const sourcesLink = $('#jump-evidence')
+        sourcesLink.href = '#' + section('sources').id
+        sourcesLink.querySelector('span').textContent = t('Evidence', '原文')
+        sourcesLink.setAttribute('aria-label', t('Evidence', '原文'))
+        sourcesLink.hidden = false
+        for (const el of chapters) {
+          const chartPair = el.querySelectorAll(':scope > figure')
+          if (chartPair.length === 2 && el === section('scope')) {
+            const grid = document.createElement('div')
+            grid.className = 'duo'
+            chartPair[0].before(grid)
+            grid.append(...chartPair)
+          }
+        }
+        function render() {
+          const value = $('#channel').value
+          const query = $('#find')
+            .value.trim()
+            .toLowerCase()
+            .replace(/^https:\/\/t\.me\/(?:s\/)?/, '')
+            .replace(/^@/, '')
+          const rows = d.rows
+            .map((r, i) => [r, i])
+            .filter(([r]) => !value || r[0].startsWith(value + '/'))
+            .filter(([r]) => {
+              if (!query) return true
+              if (/^e\d+$/.test(query)) return r[3]?.toLowerCase() === query
+              if (/^[a-z0-9_]+\/\d+$/.test(query)) return r[0] === query
+              return (r[0] + ' ' + r[4]).toLowerCase().includes(query)
+            })
+            .reverse()
+          $('#shown').textContent = rows.length + ' / ' + d.n
+          let html = ''
+          for (let j = 0; j < rows.length; j += 20)
+            html +=
+              '<details ' +
+              (j ? '' : 'open') +
+              '><summary>' +
+              (j + 1) +
+              ' – ' +
+              Math.min(j + 20, rows.length) +
+              '</summary>' +
+              table(
+                [
+                  when,
+                  t('Event', '事件'),
+                  t('Original excerpt', '原文节选'),
+                  sources,
+                ],
+                rows
+                  .slice(j, j + 20)
+                  .map(([r, i]) => [
+                    date(r[1]) + ' ' + r[1].slice(11, 16),
+                    esc(r[3]) +
+                      (d.historyCount || d.duplicateIndices?.length
+                        ? '<div class="muted">' +
+                          (d.reused?.[i]
+                            ? t('Archived ', '历史 ') + date(d.reused[i])
+                            : d.duplicateIndices?.includes(i)
+                              ? t('Reobserved', '本轮重复')
+                              : t('New to archive', '本轮新增')) +
+                          '</div>'
+                        : ''),
+                    esc(r[4]),
+                    ref(i),
+                  ]),
+              ) +
+              '</details>'
+          $('#records').innerHTML =
+            html ||
+            '<p>' +
+              t(
+                'No matching posts in this selection.',
+                '当前筛选范围没有匹配消息。',
+              ) +
+              '</p>'
+        }
+        $('#channel').onchange = render
+        $('#find').oninput = render
+        render()
+        let previousOpen = [],
+          previousFilter
+        window.addEventListener('beforeprint', () => {
+          if (previousFilter) return
+          previousOpen = [...document.querySelectorAll('#records details')].map(
+            (el) => el.open,
+          )
+          previousFilter = [$('#channel').value, $('#find').value]
+          $('#channel').value = $('#find').value = ''
+          render()
+          document
+            .querySelectorAll('#records details')
+            .forEach((el) => (el.open = true))
+        })
+        window.addEventListener('afterprint', () => {
+          if (!previousFilter) return
+          $('#channel').value = previousFilter[0]
+          $('#find').value = previousFilter[1]
+          previousFilter = null
+          render()
+          document
+            .querySelectorAll('#records details')
+            .forEach((el, i) => (el.open = previousOpen[i]))
+        })
+        $('#copy').onclick = async (e) => {
+          const text = [
+            subtitle,
+            $('#executive-summary').innerText,
+            ...findings.map((f) => f.title + ' — ' + f.check),
+            d.advice,
+            ...(d.lead || []).slice(0, 3).map(([, refs]) => {
+              const r = d.rows[refs[0]]
+              return r[4] + ' ' + (r[2] ? 'https://t.me/' : '') + r[0]
+            }),
+          ].join('\n')
+          try {
+            await navigator.clipboard.writeText(text)
+            e.target.textContent = t('Copied', '已复制')
+          } catch {
+            window.prompt(t('Copy briefing', '复制简报'), text)
+          }
+        }
+        document.body.classList.add('enhanced')
+        trackScroll()
+        code.parentElement.remove()
+      }
+      show().catch(() => {
+        document.body.classList.add('basic')
+      })
+    </script>
+  </body>
+</html>
