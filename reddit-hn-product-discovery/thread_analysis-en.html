@@ -1,0 +1,2240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Discussion analysis · onboarding · OpenAny</title>
+    <style>
+      :root {
+        --ink: #101520;
+        --muted: #586882;
+        --body: #32435b;
+        --blue: #004cff;
+        --line: #dbe2ee;
+        --wash: #f4f7ff;
+        --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+        --gutter: clamp(24px, 4.6vw, 58px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 86px;
+        background: #f1f4f8;
+      }
+      body {
+        max-width: 1160px;
+        margin: 0 auto;
+        background: white;
+        border-inline: 1px solid #d8e0ed;
+        font:
+          15px/1.72 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          'PingFang SC',
+          Arial,
+          sans-serif;
+        color: var(--body);
+        overflow-wrap: anywhere;
+        font-variant-numeric: tabular-nums;
+      }
+      html[lang^='zh'] .en,
+      html:not([lang^='zh']) .zh,
+      [hidden],
+      pre {
+        display: none !important;
+      }
+      a {
+        color: var(--blue);
+        text-underline-offset: 4px;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      p,
+      h1,
+      h2,
+      h3,
+      ol,
+      ul,
+      blockquote {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3,
+      summary,
+      strong {
+        color: var(--ink);
+      }
+      h1 {
+        font-size: clamp(36px, 4.2vw, 52px);
+        font-weight: 720;
+        letter-spacing: -0.025em;
+        line-height: 1.12;
+        margin: 24px 0 12px;
+      }
+      h2,
+      h3,
+      .subtitle {
+        font-size: 25px;
+        font-weight: 660;
+        line-height: 1.32;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+        text-wrap: pretty;
+      }
+      :lang(zh) :is(h1, h2, h3) {
+        letter-spacing: 0;
+      }
+      h3 {
+        font-size: 18px;
+        margin: 34px 0 10px;
+      }
+      header,
+      .tools,
+      .brand,
+      .line,
+      footer,
+      .meta > div,
+      .metrics,
+      .bar,
+      .evidence-link,
+      .prompt {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      .line,
+      footer,
+      .prompt {
+        justify-content: space-between;
+      }
+      header,
+      footer,
+      .hero,
+      .reader {
+        padding-inline: var(--gutter);
+      }
+      header {
+        height: 66px;
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        background: #fff;
+        z-index: 10;
+      }
+      #progress {
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        height: 2px;
+        background: var(--blue);
+        width: 0;
+      }
+      .brand {
+        font-size: 21px;
+        color: var(--ink);
+        font-weight: 740;
+        letter-spacing: -0.025em;
+      }
+      .brand b {
+        color: var(--blue);
+      }
+      header .brand:before {
+        content: '✳';
+        display: grid;
+        place-items: center;
+        background: #090a0c;
+        color: white;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        font: 18px/1 system-ui;
+        margin-right: 9px;
+      }
+      .brand small {
+        font: 13px var(--mono);
+        color: var(--muted);
+        border-left: 1px solid var(--line);
+        padding-left: 16px;
+        margin-left: 16px;
+        letter-spacing: 0;
+      }
+      .tools {
+        gap: 24px;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .tools > * {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--body);
+      }
+      button,
+      select,
+      input {
+        border: 1px solid #cdd8ea;
+        background: white;
+        border-radius: 5px;
+        padding: 8px 12px;
+        font: inherit;
+        color: var(--body);
+        min-width: 0;
+      }
+      button,
+      summary,
+      select {
+        cursor: pointer;
+      }
+      button:hover {
+        color: var(--blue);
+        border-color: #98b4fd;
+      }
+      svg {
+        height: 16px;
+        width: 16px;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        fill: none;
+        flex: none;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 55% 45%;
+        min-height: 496px;
+        align-items: center;
+        padding-block: 56px;
+        overflow: hidden;
+      }
+      .kicker,
+      .chapter-kicker,
+      .number,
+      .eyebrow {
+        font: 600 12px/1.5 var(--mono);
+        letter-spacing: 0.04em;
+        color: var(--blue);
+      }
+      .kicker {
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .kicker:before {
+        content: '';
+        width: 32px;
+        height: 2px;
+        background: currentColor;
+      }
+      #question {
+        font-size: 17px;
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 500px;
+        margin: 19px 0 26px;
+      }
+      #question:empty,
+      .meta:empty {
+        display: none;
+      }
+      .meta > div {
+        gap: 10px;
+        margin-top: 9px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .meta b {
+        font-size: 14px;
+        color: #233047;
+        font-weight: 590;
+      }
+      .meta span {
+        min-width: 128px;
+      }
+      .meta small {
+        font-size: 12px;
+        margin-left: 10px;
+      }
+      .art {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 80%;
+        height: 354px;
+        justify-self: center;
+        translate: 8% 0;
+      }
+      .art:before,
+      .art:after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(#a5bbfa, #a5bbfa) left top / 14px 1px,
+          linear-gradient(#a5bbfa, #a5bbfa) right top / 14px 1px,
+          linear-gradient(#a5bbfa, #a5bbfa) left top / 1px 14px,
+          linear-gradient(#a5bbfa, #a5bbfa) right top / 1px 14px;
+        background-repeat: no-repeat;
+      }
+      .art:after {
+        transform: rotate(180deg);
+      }
+      .wave {
+        position: absolute;
+        inset: 0 -19%;
+        display: flex;
+        align-items: center;
+        mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 25%,
+          #000 75%,
+          transparent
+        );
+      }
+      .wave i {
+        flex: 1;
+        height: var(--peak);
+        background: radial-gradient(circle, #3e79ff 1.2px, transparent 1.6px)
+          center/100% 6px;
+        opacity: 0.38;
+      }
+      .logos {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        width: 100%;
+      }
+      .logos img {
+        width: 31%;
+        max-width: 134px;
+        height: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 12px 16px #1d34651a);
+      }
+      .logos img:only-child,
+      .logos img:not([hidden]):has(+ [hidden]),
+      .logos img[hidden] + img {
+        width: 48%;
+        max-width: 196px;
+      }
+      .logos img.product:only-child {
+        width: 95%;
+        max-width: 100%;
+        max-height: 336px;
+      }
+      .metrics,
+      .line {
+        margin-inline: var(--gutter);
+        padding: 0;
+        list-style: none;
+      }
+      .metrics {
+        padding-block: 26px;
+        border-block: 1px solid var(--line);
+        align-items: stretch;
+      }
+      .metrics li {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        padding: 0 18px 0 34px;
+        border-left: 1px solid var(--line);
+        font-size: 14px;
+        font-weight: 510;
+        color: #1e2a3b;
+      }
+      .metrics li:first-child {
+        border: none;
+        padding-left: 0;
+      }
+      .metrics li:last-child {
+        padding-right: 0;
+      }
+      .metrics strong {
+        font-size: 40px;
+        color: var(--blue);
+        font-weight: 630;
+        line-height: 1.13;
+        letter-spacing: -0.028em;
+        margin: 4px 0 6px;
+        order: 1;
+      }
+      .metrics small {
+        order: 2;
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 400;
+        line-height: 1.5;
+      }
+      .line,
+      footer {
+        gap: 12px;
+        padding-block: 18px;
+        color: var(--muted);
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+      .line a:first-of-type {
+        margin-left: auto;
+      }
+      .reader {
+        display: grid;
+        grid-template-columns: 182px minmax(0, 1fr);
+        gap: 44px;
+        border-top: 1px solid var(--line);
+        padding-top: 48px;
+        align-items: start;
+      }
+      nav {
+        position: sticky;
+        top: 90px;
+        max-height: calc(100vh - 112px);
+        overflow: auto;
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+      nav summary {
+        font-weight: 600;
+        margin: 5px 12px 12px;
+      }
+      nav ol {
+        list-style: none;
+        padding: 0;
+      }
+      nav a {
+        display: flex;
+        align-items: baseline;
+        padding: 8px 10px;
+        gap: 10px;
+        color: var(--body);
+        border-left: 2px solid transparent;
+      }
+      nav a[aria-current],
+      nav a:hover {
+        background: var(--wash);
+        border-left-color: var(--blue);
+        color: var(--blue);
+        text-decoration: none;
+      }
+      .nav-number {
+        font: 11px var(--mono);
+        min-width: 16px;
+      }
+      nav > a {
+        margin-top: 14px;
+        color: var(--muted);
+      }
+      .reader > div,
+      main {
+        min-width: 0;
+      }
+      .chapter {
+        padding: 0 0 44px;
+        margin: 0 0 44px;
+        border-bottom: 1px solid var(--line);
+      }
+      .chapter-kicker {
+        display: inline-block;
+        padding-right: 10px;
+        border-right: 1px solid #b3c8fc;
+        margin: 0 9px 14px 0;
+        line-height: 1.1;
+      }
+      .chapter h2:has(+ h3) {
+        display: inline;
+        color: var(--blue);
+        font-size: 14px;
+        letter-spacing: 0;
+        font-weight: 560;
+      }
+      .chapter h2 + h3 {
+        font-size: 25px;
+        margin: 3px 0 19px;
+      }
+      .chapter h2:not(:has(+ h3)) {
+        margin: 6px 0 16px;
+      }
+      .chapter p,
+      #executive-summary p {
+        margin-bottom: 16px;
+        text-wrap: pretty;
+        line-height: 1.83;
+      }
+      .chapter h3 + p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      #executive-summary p,
+      .inset {
+        background: var(--wash);
+        border-left: 3px solid var(--blue);
+        padding: 16px 19px;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      #executive-summary ol {
+        padding-left: 22px;
+      }
+      .ref {
+        font: 600 12px var(--mono);
+        white-space: nowrap;
+      }
+      .ref:before {
+        content: '[';
+      }
+      .ref:after {
+        content: ']';
+      }
+      .table-frame {
+        overflow: auto;
+        margin: 12px 0 22px;
+        max-width: 100%;
+      }
+      .chapter > :last-child {
+        margin-bottom: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        min-width: 540px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 12px 11px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 560;
+        background: #f5f7fa;
+      }
+      td:first-child {
+        color: #172337;
+        font-weight: 520;
+      }
+      .bars td {
+        vertical-align: middle;
+      }
+      .bars td:nth-child(2),
+      .bars th:nth-child(2) {
+        width: 31%;
+        text-align: right;
+      }
+      .bars td:nth-child(3),
+      .bars th:nth-child(3) {
+        width: 16%;
+        text-align: right;
+      }
+      .track {
+        display: inline-block;
+        vertical-align: middle;
+        background: #edf1f7;
+        width: calc(100% - 48px);
+        height: 6px;
+        margin-right: 10px;
+      }
+      .track i {
+        display: block;
+        background: #497ff3;
+        height: 100%;
+      }
+      .bars tr:first-child i {
+        background: #074ef4;
+      }
+      .evidence {
+        min-width: 680px;
+      }
+      .evidence th:first-child {
+        width: 12%;
+      }
+      .evidence th:nth-child(2) {
+        width: 13%;
+      }
+      .evidence th:nth-child(3) {
+        width: 16%;
+      }
+      .evidence th:last-child {
+        width: 15%;
+      }
+      .evidence td:nth-child(4) {
+        font-size: 13px;
+      }
+      .evidence td:first-child,
+      .evidence td:last-child {
+        font: 12px/1.65 var(--mono);
+      }
+      .evidence a {
+        text-decoration: underline;
+      }
+      .evidence tr:target {
+        background: #fff8dc;
+      }
+      .bar {
+        gap: 10px;
+        background: #f5f7fc;
+        padding: 12px;
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+      .bar input {
+        flex: 1;
+        min-width: 120px;
+      }
+      .bar span {
+        margin-left: auto;
+        font: 12px var(--mono);
+      }
+      #source-register {
+        margin: 0 0 40px;
+      }
+      #source-register ol {
+        columns: 2;
+        list-style-position: inside;
+        padding: 0;
+        font-size: 12px;
+      }
+      #source-register summary {
+        font-weight: 550;
+        margin-bottom: 12px;
+      }
+
+      .appendix {
+        padding: 49px 0;
+        border-top: 1px solid var(--line);
+      }
+      .appendix-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--blue);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+      .appendix-label b {
+        font: 600 13px var(--mono);
+        border-right: 1px solid #bac9ef;
+        padding-right: 10px;
+      }
+      .appendix h2 {
+        margin-bottom: 24px;
+      }
+      .appendix p + p {
+        margin-top: 12px;
+      }
+      .files {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 30px;
+        margin: 20px 0 24px;
+      }
+      .files button:disabled {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        justify-content: space-between;
+        gap: 8px;
+        background: #f8fafd;
+        color: #60708b;
+        opacity: 1;
+        cursor: default;
+        border: none;
+        border-top: 1px solid var(--line);
+        border-radius: 0;
+        padding: 16px 8px;
+        line-height: 1.55;
+      }
+      .files button:after {
+        content: '—';
+        font-weight: 600;
+      }
+      .files b,
+      .files code {
+        display: block;
+      }
+      .files b {
+        font-weight: 600;
+      }
+      .files code {
+        font: 12px/1.55 var(--mono);
+        margin-top: 2px;
+      }
+      .capabilities,
+      .appendix-links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+      }
+      .capabilities {
+        margin: 18px 0 36px;
+        padding: 0;
+        list-style: none;
+        color: var(--ink);
+      }
+      .capabilities li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .capabilities svg {
+        width: 18px;
+        height: 18px;
+      }
+      .prompt {
+        background: #f6f8fb;
+        font: 13px/1.6 var(--mono);
+        padding: 18px;
+        gap: 12px;
+        margin: 36px 0 18px;
+      }
+      .prompt > div {
+        min-width: 0;
+      }
+      .prompt .eyebrow {
+        color: var(--muted);
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .prompt button {
+        flex: none;
+        padding: 0;
+        border: none;
+        color: var(--muted);
+        background: transparent;
+        font: 13px/1.6 system-ui;
+      }
+      .prompt button:hover {
+        color: var(--blue);
+        text-decoration: underline;
+      }
+      @media screen and (max-width: 730px) {
+        .files {
+          grid-template-columns: 1fr;
+        }
+        .appendix {
+          padding: 35px 0;
+        }
+        .appendix h2 {
+          font-size: 21px;
+          margin-bottom: 19px;
+        }
+        .capabilities,
+        .appendix-links {
+          gap: 8px 12px;
+        }
+        .prompt {
+          padding: 14px;
+          font-size: 12px;
+        }
+        .tools .evidence-link {
+          display: none;
+        }
+      }
+      @media screen and (max-width: 440px) {
+        .tools .download-link {
+          display: none;
+        }
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding-block: 26px;
+        break-inside: avoid;
+      }
+      footer .brand {
+        gap: 9px;
+        font-size: 18px;
+        font-weight: 650;
+        letter-spacing: normal;
+        line-height: 1;
+        text-decoration: none;
+      }
+      footer .brand b {
+        font-weight: inherit;
+      }
+      @media screen and (max-width: 440px) {
+        footer {
+          padding-block: 20px;
+        }
+      }
+      .voices article {
+        margin: 12px 0;
+        padding: 22px 0;
+        display: grid;
+        grid-template-columns: 55% 1fr;
+        gap: 28px;
+        border-bottom: 1px solid var(--line);
+      }
+      .voices article:first-child {
+        background: var(--wash);
+        padding: 22px;
+        border: 0;
+        border-left: 3px solid var(--blue);
+      }
+      .voices blockquote {
+        font-size: 17px;
+        line-height: 1.62;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+      .voices small {
+        display: block;
+        color: var(--muted);
+        margin-top: 14px;
+      }
+      .voices aside {
+        font-size: 14px;
+      }
+      .voices aside strong {
+        display: block;
+        color: var(--blue);
+        margin-bottom: 6px;
+        font-size: 13px;
+      }
+      .signals {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        padding-block: 20px;
+        border-block: 1px solid var(--line);
+      }
+      .signals b {
+        display: block;
+        font-size: 29px;
+        font-weight: 620;
+        line-height: 1.25;
+        color: var(--ink);
+      }
+      .signals small {
+        display: block;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+      .paired {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        margin: 28px 0;
+      }
+      .paired h4 {
+        margin: 0 0 14px;
+        font-size: 15px;
+        color: var(--ink);
+      }
+      .plot {
+        display: grid;
+        grid-template-columns: 40% auto 32px;
+        gap: 12px;
+        align-items: center;
+        font-size: 12px;
+        line-height: 1.4;
+        padding-block: 6px;
+      }
+      .plot i {
+        display: block;
+        height: 5px;
+        background: #004cff;
+      }
+      .plot span:nth-child(2) {
+        background: #edf1f7;
+      }
+      .plot b {
+        text-align: right;
+        font-family: var(--mono);
+        font-weight: 500;
+      }
+      .paired small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      @media (max-width: 990px) {
+        .reader {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
+          padding-top: 26px;
+        }
+        nav {
+          position: static;
+          max-height: none;
+          background: #f7f9fd;
+          padding: 9px 5px;
+        }
+        nav summary {
+          margin: 5px 10px;
+        }
+        nav ol {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .art {
+          height: 290px;
+        }
+        .hero {
+          min-height: 420px;
+        }
+        .meta small {
+          margin-left: 0;
+          font-size: 10px;
+        }
+        .metrics li {
+          padding-inline: 16px;
+        }
+        .metrics strong {
+          font-size: 34px;
+        }
+      }
+      @media (max-width: 730px) {
+        :root {
+          --gutter: 20px;
+        }
+        body {
+          font-size: 14px;
+          border: none;
+        }
+        header {
+          height: 58px;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .brand small,
+        .tools svg,
+        .line a:last-child {
+          display: none;
+        }
+        header .brand:before {
+          height: 21px;
+          width: 21px;
+          font-size: 14px;
+          margin-right: 6px;
+        }
+        .tools {
+          font-size: 12px;
+          gap: 11px;
+        }
+        .tools button {
+          padding: 6px;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          padding-block: 36px 24px;
+          gap: 24px;
+        }
+        .art {
+          height: 160px;
+          width: 74%;
+          translate: none;
+        }
+        .logos img {
+          max-height: 110px;
+        }
+        .logos img.product:only-child {
+          max-height: 158px;
+        }
+        .subtitle,
+        .chapter h2 + h3,
+        .chapter h2:not(:has(+ h3)) {
+          font-size: 21px;
+        }
+        #question {
+          font-size: 15px;
+          margin: 12px 0 16px;
+        }
+        .meta > div {
+          font-size: 12px;
+          gap: 7px;
+        }
+        .meta span {
+          min-width: 88px;
+        }
+        .meta b {
+          font-size: 12px;
+        }
+        .metrics {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          row-gap: 18px;
+          padding-block: 20px;
+        }
+        .metrics li:nth-child(odd) {
+          border: none;
+          padding-left: 0;
+        }
+        .metrics strong {
+          font-size: 30px;
+        }
+        .metrics small {
+          font-size: 11px;
+        }
+        .line {
+          font-size: 11px;
+        }
+        .paired,
+        .voices article {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        .signals {
+          gap: 8px;
+          font-size: 12px;
+        }
+        .signals small {
+          font-size: 11px;
+        }
+        .bar input {
+          flex-basis: 100%;
+        }
+        .bar select {
+          max-width: 46%;
+          padding: 6px;
+        }
+        #source-register ol,
+        nav ol {
+          columns: 1;
+          grid-template-columns: 1fr;
+        }
+        .chapter {
+          padding-bottom: 28px;
+          margin-bottom: 28px;
+        }
+      }
+      @media print {
+        @page {
+          size: A4;
+          margin: 14mm;
+        }
+        :root {
+          --gutter: 0px;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+        body,
+        html {
+          background: white;
+          border: 0;
+          font-size: 10pt;
+        }
+        header {
+          position: static;
+        }
+        nav,
+        .tools,
+        .bar,
+        .line,
+        footer a[href='#report-cover'],
+        #source-register,
+        .prompt button {
+          display: none;
+        }
+        .reader {
+          display: block;
+          break-before: page;
+          padding-top: 0;
+          border: 0;
+        }
+        .table-frame {
+          overflow: visible;
+        }
+        table,
+        .evidence {
+          font-size: 8pt;
+          min-width: 0;
+        }
+        td,
+        th {
+          padding: 5px;
+        }
+        .evidence td:nth-child(4),
+        .evidence td:is(:first-child, :last-child) {
+          font-size: 8pt;
+        }
+        h2,
+        h3,
+        .chapter-kicker {
+          break-after: avoid;
+        }
+        tr,
+        article,
+        .paired,
+        .signals {
+          break-inside: avoid;
+        }
+        .evidence tr[hidden] {
+          display: table-row !important;
+        }
+        .hero {
+          min-height: 440px;
+        }
+        .metrics li {
+          padding-inline: 9px;
+        }
+        .appendix {
+          break-before: page;
+          padding-block: 19px;
+        }
+      }
+    </style>
+  </head>
+  <body id="report-cover">
+    <header>
+      <a href="#report-cover" class="brand"
+        >Open<b>Any</b><small>B2A Gateway</small></a
+      >
+      <div class="tools">
+        <a href="#toc" id="toc-link"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 5h2m3 0h15M2 12h2m3 0h15M2 19h2m3 0h15" /></svg
+          ><span class="en">Contents</span><span class="zh">目录</span></a
+        >
+        <a href="#source-register" class="evidence-link"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3ZM12 6v15" /></svg
+          ><span class="en">Evidence</span><span class="zh">证据</span></a
+        >
+        <a class="download-link" href="#files"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M3 14v6h18v-6" /></svg
+          ><span class="en">Downloads</span><span class="zh">数据下载</span></a
+        >
+        <button type="button" id="print-report">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 8V3h12v5M6 16H3V8h18v8h-3M6 13h12v8H6Z" /></svg
+          >Print report
+        </button>
+      </div>
+      <div id="progress"></div>
+    </header>
+    <div class="hero">
+      <div>
+        <div class="kicker">REDDIT &amp; HACKER NEWS RESEARCH</div>
+        <h1>Discussion analysis · onboarding</h1>
+        <div class="subtitle"></div>
+        <p id="question"></p>
+        <div class="meta"></div>
+        <div id="executive-summary"><p>23 reviewed records across 1 thread. Read replies in context. A single discussion cannot establish recurrence.</p>
+<ul>
+<li><strong>26</strong> Records</li>
+<li><strong>23</strong> Reviewed</li>
+<li><strong>1</strong> Threads</li>
+<li><strong>1</strong> Independent cases</li>
+</ul>
+<ol>
+<li>How did the replies challenge or refine the original claim?</li>
+<li>2026-11-18 – 2026-12-17 UTC</li>
+<li>2026-12-17 12:38</li>
+<li>Reddit</li>
+</ol></div>
+      </div>
+      <div class="art">
+        <div class="wave" aria-hidden="true"></div>
+        <div class="logos">
+          <img
+            alt="Reddit"
+            src="data:image/png;base64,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"
+          /><img
+            alt="Hacker News"
+            src="data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjE4IiB2aWV3Qm94PSI0IDQgMTg4IDE4OCIgd2lkdGg9IjE4IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Im00IDRoMTg4djE4OGgtMTg4eiIgZmlsbD0iI2Y2MCIvPjxwYXRoIGQ9Im03My4yNTIxNzU2IDQ1LjAxIDIyLjc0NzgyNDQgNDcuMzkxMzAwODMgMjIuNzQ3ODI0NC00Ny4zOTEzMDA4M2gxOS41NjU2OTYzMWwtMzQuMzIzNTIwNzEgNjQuNDg2NjE0Njh2NDEuNDkzMzg1MzJoLTE1Ljk4di00MS40OTMzODUzMmwtMzQuMzIzNTIwNzEtNjQuNDg2NjE0Njh6IiBmaWxsPSIjZmZmIi8+PC9zdmc+"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="line">
+      <span
+        ><span class="en">Report date</span
+        ><span class="zh">报告日期</span>　2026-12-17 UTC</span
+      ><a href="#chapter-1"
+        ><span class="en">Executive summary ↓</span
+        ><span class="zh">研究摘要 ↓</span></a
+      ><a href="https://openany.si/">openany.si ↗</a>
+    </div>
+    <div class="reader">
+      <nav id="toc">
+        <details open>
+          <summary>In this report</summary>
+          <ol>
+            <li><a href="#chapter-1"><span class="nav-number" aria-hidden="true">01</span><span class="nav-title">Decision brief</span></a></li>
+<li><a href="#chapter-2"><span class="nav-number" aria-hidden="true">02</span><span class="nav-title">Community voices</span></a></li>
+<li><a href="#chapter-3"><span class="nav-number" aria-hidden="true">03</span><span class="nav-title">Discussion sequence</span></a></li>
+<li><a href="#chapter-4"><span class="nav-number" aria-hidden="true">04</span><span class="nav-title">Contrary evidence</span></a></li>
+<li><a href="#chapter-5"><span class="nav-number" aria-hidden="true">05</span><span class="nav-title">Research coverage</span></a></li>
+<li><a href="#chapter-6"><span class="nav-number" aria-hidden="true">06</span><span class="nav-title">Evidence and limitations</span></a></li>
+<li><a href="#source-register"><span class="nav-number" aria-hidden="true">A</span><span class="nav-title">Source register</span></a></li>
+            <li>
+              <a href="#files"
+                ><span class="nav-number" aria-hidden="true">C</span
+                ><span class="nav-title"
+                  ><span class="en">Downloads</span
+                  ><span class="zh">数据下载</span></span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="#closing-page"
+                ><span class="nav-number" aria-hidden="true">D</span
+                ><span class="nav-title"
+                  ><span class="en">Contact</span
+                  ><span class="zh">联系我们</span></span
+                ></a
+              >
+            </li>
+          </ol>
+        </details>
+        <a href="#report-cover">↑ Back to cover</a>
+      </nav>
+      <div>
+        <main id="report-body"><section class="chapter" id="chapter-1">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 01</span></div>
+<h2 id="decision-brief">Decision brief</h2>
+<h3 id="start-with-one-task-first-catalogue">Start with one task — first catalogue</h3><p>Use these cases to recruit interviewees. Ranking features by comment volume would give extra weight to long reply chains.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Decision signal</th>
+<th>Records</th>
+<th>Threads</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reported obstacles or actions</td>
+<td>1</td>
+<td>1</td>
+<td>E001</td>
+</tr>
+<tr>
+<td>Contrary evidence</td>
+<td>4</td>
+<td>1</td>
+<td>E004</td>
+</tr>
+<tr>
+<td>Buyer signals</td>
+<td>0</td>
+<td>0</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-2">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 02</span></div>
+<h2 id="community-voices">Community voices</h2>
+<h3 id="read-the-exchange-behind-the-numbers">Read the exchange behind the numbers</h3><p>Excerpts preserve the original language. The questions and tests are editorial suggestions.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Perspective</th>
+<th>Original words</th>
+<th>Source</th>
+<th>Follow-up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starting point</td>
+<td>60 never created anything 56 created a site or widget but never connected a spreadsheet 67 connected a data source 30 published a page or widget</td>
+<td>E001 · Reddit · 2026-12-17 · Problem</td>
+<td>Compare preview before authorization with immediate authorization. Measure real task completion.</td>
+</tr>
+<tr>
+<td>Challenge</td>
+<td>The number that jumps out to me isn't 183, it's the 4 who received orders. Those people got real, money-shaped value out of it and still didn't pay, which points at the free tier more than onboarding. 1 published site and 2 widgets is basically the whole job for a small seller. Unless the branding really bothers them,</td>
+<td>E004 · Reddit · 2026-12-17 · Counterexample</td>
+<td>Ask what result would distinguish this explanation from the one in E001.</td>
+</tr>
+<tr>
+<td>Another perspective</td>
+<td>the free tier being too generous is exactly what i was thinking reading this. if someone can run their whole shop on 2 widgets and 1 published site then the upgrade is just for removing a tiny badge most customers wont even notice id ask those 4 what made them stop short of paying and whether they even knew the paid pl</td>
+<td>E005 · Reddit · 2026-12-17 · Counterexample</td>
+<td>Check whether both accounts refer to separate events before treating them as corroboration.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-3">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 03</span></div>
+<h2 id="discussion-sequence">Discussion sequence</h2>
+<h3 id="reply-context">Reply context</h3><p>Follow the parent before interpreting a reply. Only the supplied discussion is in scope.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Parent</th>
+<th>Role</th>
+<th>Original passage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E001</td>
+<td>—</td>
+<td>Problem</td>
+<td>60 never created anything 56 created a site or widget but never connected a spreadsheet 67 connected a data source 30 p…</td>
+</tr>
+<tr>
+<td>E004</td>
+<td>E001</td>
+<td>Counterexample</td>
+<td>The number that jumps out to me isn't 183, it's the 4 who received orders. Those people got real, money-shaped value ou…</td>
+</tr>
+<tr>
+<td>E002</td>
+<td>E001</td>
+<td>Advice</td>
+<td>The 60 who never created anything is the leak i'd look at first. what does someone see right after signup, a blank dash…</td>
+</tr>
+<tr>
+<td>E003</td>
+<td>E002</td>
+<td>Context</td>
+<td>Good question. Right now, they land on a dashboard with options for widgets, sites, APIs, and portals.</td>
+</tr>
+<tr>
+<td>E006</td>
+<td>E001</td>
+<td>Advice</td>
+<td>Narrowing to one use case doesn't mean deleting features, it means making the first screen keep the promise of the SEO…</td>
+</tr>
+<tr>
+<td>E007</td>
+<td>E001</td>
+<td>Advice</td>
+<td>a lot of people here have covered the onboarding side, so one angle on the seo question: 4 blog posts bringing daily si…</td>
+</tr>
+<tr>
+<td>E008</td>
+<td>E001</td>
+<td>Advice</td>
+<td>The line about sellers living on Instagram and WhatsApp might explain the "3 embedded" number. Most of those shops don'…</td>
+</tr>
+<tr>
+<td>E009</td>
+<td>E001</td>
+<td>Advice</td>
+<td>That 56 who created something but never connected a sheet is where I'd start, not the pricing. Sharing a private sheet…</td>
+</tr>
+<tr>
+<td>E010</td>
+<td>E001</td>
+<td>Advice</td>
+<td>pre-filling a sample sheet so they see the live site immediately will definitely help the onboarding dropoff. also, ask…</td>
+</tr>
+<tr>
+<td>E011</td>
+<td>E001</td>
+<td>Advice</td>
+<td>try to see why the 60 never connected anything, possibly see if there is an improvement there? also see why the 56 stop…</td>
+</tr>
+<tr>
+<td>E012</td>
+<td>E001</td>
+<td>Advice</td>
+<td>Before you touch the first screen, read what the 60 who never created anything actually asked. Chat widget, DM, contact…</td>
+</tr>
+<tr>
+<td>E013</td>
+<td>E001</td>
+<td>Context</td>
+<td>Your users are literally telling you the answer.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-4">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 04</span></div>
+<h2 id="contrary-evidence">Contrary evidence</h2>
+<h3 id="what-could-overturn-the-hypothesis">What could overturn the hypothesis?</h3><p>Test whether the same task succeeds without a new tool. Lack of disagreement does not imply agreement.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Theme</th>
+<th>Counterexample</th>
+<th>Platform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E004</td>
+<td>first catalogue</td>
+<td>The number that jumps out to me isn't 183, it's the 4 who received orders. Those people got real, money-shaped value out of it and still didn't pay, which points at the free…</td>
+<td>Reddit</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-5">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 05</span></div>
+<h2 id="research-coverage">Research coverage</h2>
+<h3 id="evidence-mix">Evidence mix</h3><p>One role per reviewed record. Advice and background do not increase the case count.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Records</th>
+<th>Threads</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Advice</td>
+<td>16</td>
+<td>1</td>
+<td>E002 · E006 · E007</td>
+</tr>
+<tr>
+<td>Counterexample</td>
+<td>4</td>
+<td>1</td>
+<td>E004 · E005 · E017</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>2</td>
+<td>1</td>
+<td>E003 · E013</td>
+</tr>
+<tr>
+<td>Problem</td>
+<td>1</td>
+<td>1</td>
+<td>E001</td>
+</tr>
+</tbody>
+</table></div><h3 id="platform-coverage">Platform coverage</h3><p>Reddit  /  2026-11-18 – 2026-12-17 UTC. Unique posts and replies after ID deduplication. Search snippets do not count as evidence.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Records</th>
+<th>Reviewed</th>
+<th>Threads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reddit</td>
+<td>26</td>
+<td>23</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div><h3 id="from-collection-to-evidence">From collection to evidence</h3><p>Each record has one screening outcome. Missing parents and title-only results cannot support a claim.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Records</th>
+<th>Reddit</th>
+<th>Hacker News</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reviewed</td>
+<td>23</td>
+<td>23</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Empty or removed</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Off topic or excluded</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="chapter" id="chapter-6">
+
+<div class="chapter-kicker" aria-hidden="true"><span class="chapter-number">Section 06</span></div>
+<h2 id="evidence-and-limitations">Evidence and limitations</h2>
+<p>Showing 23 of 23 reviewed or pending records. Links identify original items. Access can vary. This sample cannot establish market size.</p><div class="table-frame" tabindex="0"><table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Platform</th>
+<th>Role</th>
+<th>Original passage</th>
+<th>Original ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E001</td>
+<td>Reddit</td>
+<td>Problem</td>
+<td>2026-12-17 · 60 never created anything 56 created a site or widget but never connected a spreadsheet 67 connected a data source 30 published a page or widget</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/183_signups_30_published_0_paying_where_is_my/">1ymos4x</a></td>
+</tr>
+<tr>
+<td>E002</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · The 60 who never created anything is the leak i'd look at first. what does someone see right after signup, a blank dashboard or a template already fi…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8i1tr3p2f4/">19u8i1tr3p2f4</a></td>
+</tr>
+<tr>
+<td>E003</td>
+<td>Reddit</td>
+<td>Context</td>
+<td>2026-12-17 · Good question. Right now, they land on a dashboard with options for widgets, sites, APIs, and portals.</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8iltduuo3o/">19u8iltduuo3o</a></td>
+</tr>
+<tr>
+<td>E004</td>
+<td>Reddit</td>
+<td>Counterexample</td>
+<td>2026-12-17 · The number that jumps out to me isn't 183, it's the 4 who received orders. Those people got real, money-shaped value out of it and still didn't pay,…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8hsz7442v4/">19u8hsz7442v4</a></td>
+</tr>
+<tr>
+<td>E005</td>
+<td>Reddit</td>
+<td>Counterexample</td>
+<td>2026-12-17 · the free tier being too generous is exactly what i was thinking reading this. if someone can run their whole shop on 2 widgets and 1 published site t…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u99l3o66buo/">19u99l3o66buo</a></td>
+</tr>
+<tr>
+<td>E006</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · Narrowing to one use case doesn't mean deleting features, it means making the first screen keep the promise of the SEO page that brought someone in.…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8j8oeyy1s4/">19u8j8oeyy1s4</a></td>
+</tr>
+<tr>
+<td>E007</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · a lot of people here have covered the onboarding side, so one angle on the seo question: 4 blog posts bringing daily signups means the demand is real…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8jykb0zj40/">19u8jykb0zj40</a></td>
+</tr>
+<tr>
+<td>E008</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · The line about sellers living on Instagram and WhatsApp might explain the "3 embedded" number. Most of those shops don't have a website to embed anyt…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8k3ccv7lhd/">19u8k3ccv7lhd</a></td>
+</tr>
+<tr>
+<td>E009</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · That 56 who created something but never connected a sheet is where I'd start, not the pricing. Sharing a private sheet with a tool you've known for 4…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8m2pklz4p0/">19u8m2pklz4p0</a></td>
+</tr>
+<tr>
+<td>E010</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · pre-filling a sample sheet so they see the live site immediately will definitely help the onboarding dropoff. also, asking people to share with a ser…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8mczudvm9v/">19u8mczudvm9v</a></td>
+</tr>
+<tr>
+<td>E011</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · try to see why the 60 never connected anything, possibly see if there is an improvement there? also see why the 56 stopped mid way and didn't connect…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8qrf3yl7k4/">19u8qrf3yl7k4</a></td>
+</tr>
+<tr>
+<td>E012</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · Before you touch the first screen, read what the 60 who never created anything actually asked. Chat widget, DM, contact form, whatever they used. If…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8sv5xqygsl/">19u8sv5xqygsl</a></td>
+</tr>
+<tr>
+<td>E013</td>
+<td>Reddit</td>
+<td>Context</td>
+<td>2026-12-17 · Your users are literally telling you the answer.</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8uk0zdvlhc/">19u8uk0zdvlhc</a></td>
+</tr>
+<tr>
+<td>E017</td>
+<td>Reddit</td>
+<td>Counterexample</td>
+<td>2026-12-17 · tbh I think you might be looking at 2 different problems as if they’re one funnel getting 30 people to publish is an onboarding problem. getting 4 pe…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u93in6eer9d/">19u93in6eer9d</a></td>
+</tr>
+<tr>
+<td>E014</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · I’m not sure onboarding is your biggest problem here. The fact that most users are building product catalogues, while your homepage promotes director…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8wkhxu8ghs/">19u8wkhxu8ghs</a></td>
+</tr>
+<tr>
+<td>E015</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · Lots of good advice here already, so one founder-to-founder thing: for the next 10–20 signups, I'd do onboarding manually. Message them right after s…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8xgdu966is/">19u8xgdu966is</a></td>
+</tr>
+<tr>
+<td>E016</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · You have a classic case of feature bloat killing your conversion flow. When you present six different paths, users get stuck in analysis paralysis in…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8y9cuyu6pu/">19u8y9cuyu6pu</a></td>
+</tr>
+<tr>
+<td>E018</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · instagram and whatsapp sellers aren't trying to embed widgets on a website, they just want a clean link to drop in their bio or DMs. preloading a fak…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u93ss20pda9/">19u93ss20pda9</a></td>
+</tr>
+<tr>
+<td>E019</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · I'd look at the 60 who did nothing and the 56 who never connected a sheet before touching pricing. Connecting a sheet is a big ask on day one, so I'd…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u9593wif7uo/">19u9593wif7uo</a></td>
+</tr>
+<tr>
+<td>E020</td>
+<td>Reddit</td>
+<td>Counterexample</td>
+<td>2026-12-17 · honestly your biggest problem is the free plan, not the onboarding. you're giving away 1 published site for free and most small insta/whatsapp shops…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u96tp281cw2/">19u96tp281cw2</a></td>
+</tr>
+<tr>
+<td>E021</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · Stop asking them to connect a sheet immediately. Give them a pre-populated template they can play with first, let them see their own catalog live bef…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u97dt6gmnb5/">19u97dt6gmnb5</a></td>
+</tr>
+<tr>
+<td>E023</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · yes, flip it - let them publish with sample data first, and move the sheet connection to step two. the wall is the private-sheet handoff, and it shou…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u9aosdtxe9s/">19u9aosdtxe9s</a></td>
+</tr>
+<tr>
+<td>E024</td>
+<td>Reddit</td>
+<td>Advice</td>
+<td>2026-12-17 · Have you considered letting users publish a sample catalogue with dummy data before asking them to connect their spreadsheet? Also, the four users wh…</td>
+<td><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u9c00sy2hl1/">19u9c00sy2hl1</a></td>
+</tr>
+</tbody>
+</table></div>
+</section></main>
+        <section id="source-register">
+          <details>
+            <summary>Source register</summary>
+            <ol><li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/183_signups_30_published_0_paying_where_is_my/">1ymos4x</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8i1tr3p2f4/">19u8i1tr3p2f4</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8iltduuo3o/">19u8iltduuo3o</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8hsz7442v4/">19u8hsz7442v4</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u99l3o66buo/">19u99l3o66buo</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8j8oeyy1s4/">19u8j8oeyy1s4</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8jykb0zj40/">19u8jykb0zj40</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8k3ccv7lhd/">19u8k3ccv7lhd</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8m2pklz4p0/">19u8m2pklz4p0</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8mczudvm9v/">19u8mczudvm9v</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8qrf3yl7k4/">19u8qrf3yl7k4</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8sv5xqygsl/">19u8sv5xqygsl</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8uk0zdvlhc/">19u8uk0zdvlhc</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u93in6eer9d/">19u93in6eer9d</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8wkhxu8ghs/">19u8wkhxu8ghs</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8xgdu966is/">19u8xgdu966is</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u8y9cuyu6pu/">19u8y9cuyu6pu</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u93ss20pda9/">19u93ss20pda9</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u9593wif7uo/">19u9593wif7uo</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u96tp281cw2/">19u96tp281cw2</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u97dt6gmnb5/">19u97dt6gmnb5</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u9aosdtxe9s/">19u9aosdtxe9s</a></li>
+<li><a href="https://www.reddit.com/r/SaaS/comments/1ymos4x/comment/19u9c00sy2hl1/">19u9c00sy2hl1</a></li></ol>
+          </details>
+        </section>
+        <section class="appendix" id="files" aria-labelledby="files-title">
+          <div class="appendix-label">
+            <b>C</b><span class="en">Downloads</span
+            ><span class="zh">数据下载</span>
+          </div>
+          <h2 id="files-title">
+            <span class="en">Research files</span
+            ><span class="zh">调研文件</span>
+          </h2>
+          <p>
+            <span class="en">Data downloads are temporarily disabled.</span
+            ><span class="zh">数据下载暂未开放。</span>
+          </p>
+          <div class="files">
+            <button type="button" disabled aria-disabled="true">
+              <span
+                ><b
+                  ><span class="en">Evidence and excerpts</span
+                  ><span class="zh">证据与原文摘录</span></b
+                ><code>evidence.csv</code></span
+              ></button
+            ><button type="button" disabled aria-disabled="true">
+              <span
+                ><b
+                  ><span class="en">Screening ledger</span
+                  ><span class="zh">筛选记录</span></b
+                ><code>records.csv</code></span
+              ></button
+            ><button type="button" disabled aria-disabled="true">
+              <span
+                ><b
+                  ><span class="en">Aspect-level feedback</span
+                  ><span class="zh">分维度反馈</span></b
+                ><code>aspects.csv</code></span
+              ></button
+            ><button type="button" disabled aria-disabled="true">
+              <span
+                ><b
+                  ><span class="en">Source register</span
+                  ><span class="zh">来源清单</span></b
+                ><code>sources.csv</code></span
+              ></button
+            ><button type="button" disabled aria-disabled="true">
+              <span
+                ><b
+                  ><span class="en">Batch metrics</span
+                  ><span class="zh">批次指标</span></b
+                ><code>metrics.csv</code></span
+              ></button
+            ><button type="button" disabled aria-disabled="true">
+              <span
+                ><b
+                  ><span class="en">Experiment worksheet</span
+                  ><span class="zh">实验工作表</span></b
+                ><code>experiment.csv</code></span
+              >
+            </button>
+          </div>
+          <p>
+            <span class="en"
+              >For a custom comparison, send us the decision, markets, time
+              window and budget ceiling.</span
+            ><span class="zh"
+              >如需定制对比研究，请告诉我们待决策的问题、目标市场、调研时段和预算上限。</span
+            >
+          </p>
+          <p class="appendix-links">
+            <a
+              href="mailto:team@openany.si?subject=Product%20discovery%20inquiry"
+              >team@openany.si ↗</a
+            >
+            <a href="https://openany.si/market/"
+              ><span class="en">Market ↗</span><span class="zh">市场 ↗</span></a
+            >
+            <a href="https://openany.si/docs/"
+              ><span class="en">Docs ↗</span><span class="zh">文档 ↗</span></a
+            >
+          </p>
+        </section>
+        <section
+          class="appendix"
+          id="closing-page"
+          aria-labelledby="closing-page-title"
+        >
+          <div class="appendix-label">
+            <b>D</b><span class="en">Contact</span
+            ><span class="zh">联系我们</span>
+          </div>
+          <h2 id="closing-page-title">
+            <span class="en">About OpenAny</span
+            ><span class="zh">关于 OpenAny</span>
+          </h2>
+          <p>
+            <span class="en"
+              >Give your agent access to models, data APIs, and tools to get
+              real work done.</span
+            ><span class="zh"
+              >为你的 Agent 接入模型、数据 API 和工具，完成实际任务。</span
+            >
+          </p>
+          <p>
+            <strong
+              ><span class="en"
+                >More capabilities. One key. Pay per use. No
+                subscriptions.</span
+              ><span class="zh"
+                >一个密钥，接入更多能力。按量付费，无需订阅。</span
+              ></strong
+            >
+          </p>
+          <p>
+            <span class="en"
+              >One API key. One shared balance. Connect via MCP or REST.</span
+            ><span class="zh"
+              >一个 API 密钥，共享账户余额。通过 MCP 或 REST 接入。</span
+            >
+          </p>
+          <ul class="capabilities">
+            <li>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z M9 13a4.5 4.5 0 0 0 3-4 M12 13h4m-4 5h6a2 2 0 0 1 2 2v1M12 8h8m-4 0V5a2 2 0 0 1 2-2"
+                ></path></svg
+              ><span class="en">Models</span><span class="zh">模型</span>
+            </li>
+            <li>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1m8 0h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"
+                ></path></svg
+              ><span class="en">Data APIs</span><span class="zh">数据 API</span>
+            </li>
+            <li>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                ></path></svg
+              ><span class="en">Tools</span><span class="zh">工具</span>
+            </li>
+          </ul>
+          <div class="appendix-links">
+            <a href="https://openany.si/">openany.si ↗</a>
+            <a href="https://openany.si/market/"
+              ><span class="en">Explore Market →</span
+              ><span class="zh">探索市场 →</span></a
+            >
+            <a href="https://openany.si/docs/"
+              ><span class="en">Read Docs →</span
+              ><span class="zh">阅读文档 →</span></a
+            >
+          </div>
+          <div class="prompt">
+            <div>
+              <div class="eyebrow">
+                <span class="en">GIVE THIS TO YOUR AGENT</span
+                ><span class="zh">复制给你的 Agent</span>
+              </div>
+              <div id="agent-text">
+                <span class="en">Read</span><span class="zh">阅读</span>
+                <a href="https://openany.si/SKILL.md"
+                  >https://openany.si/SKILL.md</a
+                >
+                <span class="en">and connect OpenAny.</span
+                ><span class="zh">并连接 OpenAny。</span>
+              </div>
+            </div>
+            <button type="button" id="copy" aria-live="polite">
+              <span class="en">Copy</span><span class="zh">复制</span>
+            </button>
+          </div>
+          <p>
+            <span class="en">Questions?</span><span class="zh">有疑问？</span>
+            <a href="mailto:team@openany.si">team@openany.si</a>
+          </p>
+        </section>
+      </div>
+    </div>
+    <footer>
+      <a class="brand" href="https://openany.si/" aria-label="OpenAny">Open<b>Any</b></a>
+      <a href="#report-cover">Back to cover ↑</a>
+    </footer>
+    <script>
+      const cn = document.documentElement.lang.startsWith('zh')
+      const el = (tag, text) => {
+        const node = document.createElement(tag)
+        if (text) node.textContent = text
+        return node
+      }
+      document.querySelector('#print-report').onclick = () => window.print()
+      const art = document.querySelector('main pre code')
+      if (art) {
+        const value = art.textContent.trim().replace(/\\/g, '')
+        if (
+          /^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(value)
+        ) {
+          const img = el('img')
+          img.alt = document.querySelector('h1').textContent
+          img.className = 'product'
+          img.onload = () =>
+            document.querySelector('.logos').replaceChildren(img)
+          img.src = value
+        }
+        art.closest('pre').remove()
+      }
+
+      const $ = (s) => document.querySelector(s)
+      const tr = (en, zh) => (cn ? zh : en)
+      const metrics = $('#executive-summary ul')
+      if (metrics) {
+        metrics.className = 'metrics'
+        $('.line').before(metrics)
+        const notes = tr(
+          [
+            'Unique posts and replies',
+            'With reviewed context',
+            'Grouped by parent post',
+            'Repeated accounts merged',
+          ],
+          [
+            '去重后的帖子与回复',
+            '已审核且上下文完整',
+            '按所属原帖归并',
+            '合并重复描述',
+          ],
+        )
+        Array.from(metrics.children).forEach((li, i) =>
+          li.append(el('small', notes[i])),
+        )
+      }
+      const title = $('h1'),
+        [type, ...topic] = title.textContent.split(' · ')
+      if (topic.length) {
+        const label = topic.join(' · ')
+        title.textContent = /^[a-z][a-z ]+$/.test(label)
+          ? label[0].toUpperCase() + label.slice(1)
+          : label
+        $('.subtitle').textContent = type + tr(' report', '报告')
+      }
+      const brief = $('#executive-summary')
+      const metadata = brief.querySelector('ol')
+      if (metadata) {
+        const [goal, period, stamp, sites] = [...metadata.children].map(
+          (node) => node.textContent,
+        )
+        $('#question').textContent = goal
+        const fields = [
+          [
+            tr('Publication window', '内容发布期'),
+            period.replace(/ UTC$/, ''),
+            'UTC',
+            'M4 5h16v16H4ZM4 10h16M8 2v6m8-6v6',
+          ],
+          [
+            tr('Last collection', '最后采集时间'),
+            stamp,
+            'UTC',
+            'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+          ],
+          [
+            tr('Sources', '采集来源'),
+            sites,
+            '',
+            'M4 4q-7 8 0 16M8 7q-5 5 0 10M20 4q7 8 0 16M16 7q5 5 0 10M12 10v4',
+          ],
+        ]
+        for (const [label, value, unit, path] of fields) {
+          const row = el('div'),
+            svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'),
+            icon = document.createElementNS(svg.namespaceURI, 'path')
+          svg.setAttribute('viewBox', '0 0 24 24')
+          icon.setAttribute('d', path)
+          svg.append(icon)
+          row.append(
+            svg,
+            el('span', label),
+            el('b', value),
+            el('small', /\d/.test(value) ? unit : ''),
+          )
+          $('.meta').append(row)
+        }
+        if (sites !== '—')
+          for (const logo of document.querySelectorAll('.logos img'))
+            logo.hidden = !sites.includes(logo.alt)
+        metadata.remove()
+      }
+      const intro = $('.chapter h3') || $('.chapter h2')
+      if (intro) intro.after(brief)
+      for (let i = 0; i < 91; i++) {
+        const dot = el('i'),
+          x = i / 90
+        const amplitude = 0.13 + 0.85 * Math.pow(Math.sin(Math.PI * x), 0.85)
+        const signal =
+          0.25 +
+          0.46 * Math.abs(Math.sin(i * 0.143)) +
+          0.25 * Math.sin(i * 2.36)
+        dot.style.setProperty(
+          '--peak',
+          Math.max(3, signal * amplitude * 100) + '%',
+        )
+        $('.wave').append(dot)
+      }
+      const menu = $('#toc details')
+      menu.open = innerWidth > 990
+      $('#toc-link').onclick = () => {
+        menu.open = true
+      }
+      const links = [...document.querySelectorAll('nav ol a')]
+      const chapters = links.map((a) =>
+        document.getElementById(a.hash.slice(1)),
+      )
+      let active = -1
+      function scrollUpdate() {
+        const top = document.documentElement.scrollTop
+        $('#progress').style.width =
+          (100 * top) /
+            Math.max(1, document.documentElement.scrollHeight - innerHeight) +
+          '%'
+        let index = 0
+        chapters.forEach((section, i) => {
+          if (section && section.getBoundingClientRect().top <= 112) index = i
+        })
+        if (top + innerHeight >= document.documentElement.scrollHeight - 1)
+          index = links.length - 1
+        if (index === active) return
+        links[active]?.removeAttribute('aria-current')
+        active = index
+        links[index]?.setAttribute('aria-current', 'location')
+      }
+      addEventListener('scroll', scrollUpdate, { passive: true })
+      scrollUpdate()
+      $('#copy').onclick = async (e) => {
+        const button = e.currentTarget
+        try {
+          await navigator.clipboard.writeText($('#agent-text').innerText)
+          button.textContent = tr('Copied', '已复制')
+        } catch {
+          const range = document.createRange()
+          range.selectNodeContents($('#agent-text'))
+          getSelection().removeAllRanges()
+          getSelection().addRange(range)
+          button.textContent = tr('Selected', '已选中')
+        }
+      }
+      for (const [i, k] of [
+        ...document.querySelectorAll('.chapter-number'),
+      ].entries())
+        k.textContent = String(i + 1).padStart(2, '0')
+      // The final generated chapter holds evidence and limitations.
+      const evidenceChapter = $('main .chapter:last-child')
+      if (evidenceChapter) {
+        if ($('.evidence-link'))
+          $('.evidence-link').href = '#' + evidenceChapter.id
+        const link = links.find((a) => a.hash === '#' + evidenceChapter.id)
+        if (link) {
+          link.querySelector('.nav-number').textContent = 'A'
+          evidenceChapter.querySelector('.chapter-number').textContent = 'A'
+        }
+      }
+      const register = $('#source-register details')
+      const registerLink = $('nav a[href="#source-register"]')
+      if (register && registerLink) {
+        registerLink.querySelector('.nav-number').textContent = 'B'
+        registerLink.onclick = () => {
+          register.open = true
+        }
+      }
+      function present(t, rows) {
+        const label = t.tHead.rows[0].cells[0].textContent
+        const data = rows.map((r) => [...r.cells].map((c) => c.textContent))
+        const replace = (box) => t.closest('.table-frame').replaceWith(box)
+        if (label === tr('Perspective', '视角')) {
+          const box = el('div')
+          box.className = 'voices'
+          for (const [tag, quote, source, ask] of data) {
+            const article = el('article'),
+              left = el('div'),
+              right = el('aside')
+            left.append(
+              el('blockquote', '“' + quote + '”'),
+              el('small', source),
+            )
+            right.append(el('strong', tag), el('div', ask))
+            article.append(left, right)
+            box.append(article)
+          }
+          replace(box)
+          return true
+        }
+        if (label === tr('Decision signal', '决策信号')) {
+          const box = el('div')
+          box.className = 'signals'
+          for (const [name, n, threads, ref] of data) {
+            const stat = el('div')
+            stat.append(
+              el('b', n),
+              el('span', name),
+              el(
+                'small',
+                threads +
+                  tr(threads === '1' ? ' thread' : ' threads', ' 个讨论串') +
+                  (ref === '—' ? '' : ' · ' + ref),
+              ),
+            )
+            box.append(stat)
+          }
+          replace(box)
+          return true
+        }
+        if (label === tr('Measure', '指标')) {
+          const box = el('div')
+          box.className = 'paired'
+          const max = data.map((d) => Math.max(1, Number(d[1])))
+          for (const col of [1, 2]) {
+            const panel = el('div')
+            panel.append(el('h4', t.tHead.rows[0].cells[col].textContent))
+            data.forEach(([measure], i) => {
+              const row = el('div'),
+                track = el('span'),
+                fill = el('i'),
+                v = data[i][col]
+              row.className = 'plot'
+              fill.style.width = (100 * parseInt(v, 10)) / max[i] + '%'
+              if (col === 2) fill.style.background = '#008685'
+              track.append(fill)
+              row.append(el('span', measure), track, el('b', v))
+              panel.append(row)
+            })
+            panel.append(
+              el(
+                'small',
+                col === 1
+                  ? tr(
+                      'Each row uses its full count as the scale.',
+                      '每行以全部样本的对应计数为基准。',
+                    )
+                  : tr('Excluded thread · ', '移除对象 · ') + data[0][3],
+              ),
+            )
+            box.append(panel)
+          }
+          if (!data.some((d) => d[2].includes('–'))) {
+            replace(box)
+            return true
+          }
+        }
+        return false
+      }
+      for (const t of document.querySelectorAll('.chapter table')) {
+        const rows = Array.from(t.tBodies[0]?.rows || [])
+        if (!rows.length || present(t, rows)) continue
+        if (
+          !/ID/.test(t.tHead.rows[0].cells[1].textContent) &&
+          rows.every((r) => /^\d+$/.test(r.cells[1].textContent.trim()))
+        ) {
+          t.className = 'bars'
+          const max = Math.max(
+            1,
+            ...rows.map((r) => Number(r.cells[1].textContent)),
+          )
+          for (const r of rows) {
+            const cell = r.cells[1],
+              bar = el('span'),
+              fill = el('i')
+            bar.className = 'track'
+            fill.style.width = (Number(cell.textContent) / max) * 100 + '%'
+            bar.append(fill)
+            cell.prepend(bar)
+          }
+        }
+        if (rows[0].cells.length !== 5) continue
+        t.className = 'evidence'
+        const tools = el('div'),
+          q = el('input'),
+          filter = el('select'),
+          kind = el('select'),
+          result = el('span')
+        tools.className = 'bar'
+        q.type = 'search'
+        q.placeholder = cn ? '搜索证据、原生 ID' : 'Search evidence or ID'
+        q.setAttribute('aria-label', q.placeholder)
+        filter.setAttribute(
+          'aria-label',
+          cn ? '按平台筛选' : 'Filter by platform',
+        )
+        filter.add(new Option(cn ? '全部平台' : 'All platforms', ''))
+        for (const s of new Set(rows.map((r) => r.cells[1].textContent)))
+          filter.add(new Option(s, s))
+        kind.setAttribute('aria-label', cn ? '按类型筛选' : 'Filter by role')
+        kind.add(new Option(cn ? '全部类型' : 'All roles', ''))
+        for (const s of new Set(rows.map((r) => r.cells[2].textContent)))
+          kind.add(new Option(s, s))
+        for (const r of rows) r.id = 'ref-' + r.cells[0].textContent
+        const apply = () => {
+          let n = 0
+          for (const r of rows) {
+            r.hidden = !!(
+              (kind.value && kind.value !== r.cells[2].textContent) ||
+              (filter.value && filter.value !== r.cells[1].textContent) ||
+              !r.textContent
+                .toLowerCase()
+                .includes(q.value.trim().toLowerCase())
+            )
+            if (!r.hidden) n++
+          }
+          result.textContent = n + ' / ' + rows.length
+        }
+        tools.append(q, filter, kind, result)
+        t.closest('.table-frame').before(tools)
+        q.oninput = filter.onchange = kind.onchange = apply
+        apply()
+        for (const node of document.querySelectorAll(
+          '.chapter p,.chapter table:not(.evidence) td,.voices small,.voices aside div,.signals small,.paired small',
+        )) {
+          if (!node.childElementCount && /\bE\d{3,}\b/.test(node.textContent)) {
+            const parts = node.textContent.split(/(\bE\d{3,}\b)/)
+            node.replaceChildren(
+              ...parts.map((s, i) => {
+                if (i % 2 === 0 || !document.getElementById('ref-' + s))
+                  return s
+                const link = el('a', s)
+                link.href = '#ref-' + s
+                link.className = 'ref'
+                link.onclick = () => {
+                  q.value = ''
+                  filter.value = ''
+                  kind.value = ''
+                  apply()
+                }
+                return link
+              }),
+            )
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
